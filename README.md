@@ -12,7 +12,7 @@ Hero → The Drift product card (photos, price, colours, Add to cart) → Strive
 (out of stock) → Reviews → Inside the band → How it works → What it does → A day with Strive → Corporate gifting →
 FAQ → closing call to action → footer (privacy notice).
 
-**Products right now:** The Drift is the band on sale (PKR 15,000, Onyx, Glacier, Azure). The Loop is out of stock and shown as such.
+**Products right now:** The Drift is the band on sale (PKR 12,500, Onyx, Glacier, Azure). The Loop is out of stock and shown as such.
 One Strive Arise (Carbon, PKR 14,000) is left and can be added to the cart.
 
 ## Logo and icons
