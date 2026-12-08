@@ -10,6 +10,10 @@ labelled as such on the page.
 | Butt Karahi | WhatsApp 0335 4005826, Instagram @buttkarahipakistan | Message below |
 | Cafe Aylanto | WhatsApp 0313 2952686, phone 042-35712580 | Message below |
 | Arcadian Cafe | WhatsApp 0321 9555400, Instagram | Message below |
+| Fazal Sweets & Bakers | Emailed fazalsweetspk@gmail.com (from yourwebsitepakistan@gmail.com) | Follow up: WhatsApp 0322 8444717 |
+| Rahat Since 1950 | Emailed info@rahatsince1950.com | Follow up: WhatsApp 0300 4383800, or 042 3665 2211 |
+| Z Galleria | Emailed zgalleria4@gmail.com | No phone found; visit 12-J Gulberg III, Mon-Sat 2-9pm |
+| Alle'nora Annie's Salons | Emailed allenorasalons@gmail.com | Follow up: WhatsApp 0321 4003123 |
 
 How to send on WhatsApp: send the message, then `desktop-hero.jpg` and `mobile.jpg` from that brand's folder,
 then `index.html` as a document (rename it to e.g. `ButtKarahi-website-demo.html`).
@@ -54,4 +58,11 @@ and branch directions. It's built to rank on Google for "brunch in Lahore" and t
 Full website: PKR 50,000 one time, with your real photos and menu and everything set up. Live within a week.
 Can I send you the full demo?
 
+Shehryar, 0321 0077442
+
+## WhatsApp follow-up (if no email reply in a day)
+
+Assalam o Alaikum! I'm Shehryar, a 14-year-old web designer from Lahore. Yesterday I emailed you a new website I
+designed for [BRAND] (screenshots attached here too). It lets customers order/book straight on WhatsApp and is built
+to show up on Google. Full website PKR 50,000, live within a week. Can I send you the demo to try on your phone?
 Shehryar, 0321 0077442
