@@ -23,6 +23,8 @@ labelled as such on the page.
 | Heaven Marquee Bahria Town | Emailed heavenmarquee118@gmail.com | Follow up: WhatsApp 0302 9056010 |
 | Dental Professionals | Emailed team.dentalprofessionals@gmail.com | Follow up: WhatsApp 0308 4441414, or 042 3576 1414 |
 
+Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
+
 How to send on WhatsApp: send the message, then `desktop-hero.jpg` and `mobile.jpg` from that brand's folder,
 then `index.html` as a document (rename it to e.g. `ButtKarahi-website-demo.html`).
 
