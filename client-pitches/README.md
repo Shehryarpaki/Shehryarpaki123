@@ -14,6 +14,14 @@ labelled as such on the page.
 | Rahat Since 1950 | Emailed info@rahatsince1950.com | Follow up: WhatsApp 0300 4383800, or 042 3665 2211 |
 | Z Galleria | Emailed zgalleria4@gmail.com | No phone found; visit 12-J Gulberg III, Mon-Sat 2-9pm |
 | Alle'nora Annie's Salons | Emailed allenorasalons@gmail.com | Follow up: WhatsApp 0321 4003123 |
+| MK Furniture Factory | Emailed mkfurniturefactory@gmail.com | Follow up: WhatsApp 0326 7950000 |
+| Maheen's Bridal Salon & Spa | Emailed maheens31@gmail.com | No phone found; visit 44-B M.M. Alam Road |
+| The Carnivore (Lahore) | Emailed lhr@thecarnivore.com.pk | No phone found; message their Instagram |
+| Suleman Sweets & Bakers | Emailed info@sulemansweet.com | No verified phone; message their Instagram |
+| Grand Empire Hall | Emailed grandempiremarque@gmail.com | Follow up: WhatsApp 0321 5555067 |
+| Castello Banquet Hall | Emailed castellobanquethalls@gmail.com | Follow up: WhatsApp 0326 2333666 |
+| Heaven Marquee Bahria Town | Emailed heavenmarquee118@gmail.com | Follow up: WhatsApp 0302 9056010 |
+| Dental Professionals | Emailed team.dentalprofessionals@gmail.com | Follow up: WhatsApp 0308 4441414, or 042 3576 1414 |
 
 How to send on WhatsApp: send the message, then `desktop-hero.jpg` and `mobile.jpg` from that brand's folder,
 then `index.html` as a document (rename it to e.g. `ButtKarahi-website-demo.html`).
