@@ -8,11 +8,13 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 <script>
 (()=>{
   const hero=document.querySelector('[data-hero], section.hero, section#hero, main > section:first-of-type, body > section');
-  if(!hero) return;
+  if(!hero||(window.MK&&window.MK.light)) return;
   if(getComputedStyle(hero).position==='static') hero.style.position='relative';
   const grain=document.createElement('div'); grain.className='hero-fx-grain'; hero.appendChild(grain);
   const c=document.createElement('canvas'); c.className='hero-fx'; c.setAttribute('aria-hidden','true'); hero.appendChild(c);
   const gl=c.getContext('webgl',{premultipliedAlpha:false,alpha:true}); if(!gl){c.remove();return;}
+  const dbg=gl.getExtension('WEBGL_debug_renderer_info');
+  if(dbg&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))){c.remove();return;}
   const hex=(document.body.dataset.fxTint||'#e0b46a').replace('#','');
   const tint=[0,2,4].map(i=>parseInt(hex.substr(i,2),16)/255);
   const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -33,12 +35,13 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
   const U=k=>gl.getUniformLocation(pr,k);gl.uniform3fv(U('c'),tint);
   let mx=.72,my=.6,tx=mx,ty=my;
   hero.addEventListener('pointermove',e=>{const R=hero.getBoundingClientRect();tx=(e.clientX-R.left)/R.width;ty=1-(e.clientY-R.top)/R.height;});
-  const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=hero.clientWidth*d;c.height=hero.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(U('r'),c.width,c.height);};
+  const size=()=>{const d=.5;c.width=hero.clientWidth*d;c.height=hero.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(U('r'),c.width,c.height);};
   size();addEventListener('resize',size);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let visible=true;
   new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
   const t0=performance.now();
-  const frame=now=>{ if(visible){mx+=(tx-mx)*.06;my+=(ty-my)*.06;gl.uniform1f(U('t'),still?8.:(now-t0)/1000);gl.uniform2f(U('m'),mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);} if(!still) requestAnimationFrame(frame);};
+  let lastT=0;
+  const frame=now=>{ if(visible&&now-lastT>=32){lastT=now;mx+=(tx-mx)*.06;my+=(ty-my)*.06;gl.uniform1f(U('t'),still?8.:(now-t0)/1000);gl.uniform2f(U('m'),mx,my);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);} if(!still) requestAnimationFrame(frame);};
   requestAnimationFrame(frame);
 })();
 </script>

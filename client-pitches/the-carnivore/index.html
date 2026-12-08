@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Carnivore | Premium Steakhouse - Gulberg Lahore, F6 Islamabad, DHA Karachi</title>
+<meta name="description" content="The Carnivore is a fire-and-smoke steakhouse serving ribeye, tenderloin, T-bone, burgers and grills in Gulberg Lahore, F6 Islamabad and DHA Karachi. Reserve your table online.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=2000&q=80">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "The Carnivore - Gulberg, Lahore",
+  "servesCuisine": ["Steakhouse", "Grill", "Burgers"],
+  "email": "lhr@thecarnivore.com.pk",
+  "acceptsReservations": true,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gulberg III",
+    "addressLocality": "Lahore",
+    "addressRegion": "Punjab",
+    "addressCountry": "PK"
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=The%20Carnivore%20Gulberg%20Lahore",
+  "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1600&q=80"
+}
+</script>
+<style>
+:root{
+  --char:#0e0c0b; --char-2:#151210; --char-3:#1d1916; --line:rgba(242,235,224,.12);
+  --bone:#f2ebe0; --bone-2:#cfc5b6; --muted:#a99d8e;
+  --ember:#ff6a1f; --ember-2:#ff8a47; --ember-deep:#c2410c;
+  --r-sm:8px; --r-md:14px; --r-lg:22px;
+  --sh-1:0 2px 10px rgba(0,0,0,.35); --sh-2:0 18px 50px -12px rgba(0,0,0,.65);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+  --wrap:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--char);color:var(--bone);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ember);color:var(--char);padding:10px 16px;border-radius:var(--r-sm);z-index:200;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--ember-2);outline-offset:3px;border-radius:4px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--ember-2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:.95;margin:0;text-transform:uppercase}
+h2{font-size:clamp(44px,6.4vw,92px)}
+h3{font-size:clamp(28px,2.6vw,38px)}
+h2 .serif{line-height:.9}
+.serif{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:500;letter-spacing:0;color:var(--ember-2)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--bone-2);max-width:56ch}
+.sample{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;vertical-align:middle}
+
+/* buttons */
+.btn{--bg:var(--ember);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease),color .25s,border-color .25s;touch-action:manipulation}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.btn-primary{background:var(--ember);color:#140a04;box-shadow:0 10px 30px -8px rgba(255,106,31,.55)}
+.btn-primary:hover{background:var(--ember-2);transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(255,106,31,.7)}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-ghost{background:rgba(14,12,11,.35);color:var(--bone);border-color:rgba(242,235,224,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--bone);background:rgba(242,235,224,.08);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* ribbon + header */
+.ribbon{background:#000;color:var(--bone-2);font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em;position:relative;z-index:60}
+.ribbon strong{color:var(--ember-2)}
+.site-header{position:sticky;top:0;z-index:50;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.site-header.scrolled{background:rgba(14,12,11,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:30px;height:30px;color:var(--ember)}
+.logo span{font-family:var(--display);font-size:25px;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--muted);margin-top:4px}
+.nav-links{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-2);position:relative;padding:8px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ember);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover{color:var(--bone)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav .btn{min-height:46px;padding:0 22px;font-size:12.5px}
+@media(max-width:960px){.nav-links{display:none}}
+@media(max-width:520px){.nav{height:66px}.logo span{font-size:21px}.logo small{display:none}.nav .btn{min-height:44px;padding:0 16px;font-size:11.5px;letter-spacing:.06em}}
+
+@media(max-width:520px){.hide-sm{display:none}}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 31px);margin-top:-78px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-6% 0 0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:kb 18s var(--ease) both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(10,8,7,.94) 0%,rgba(10,8,7,.78) 34%,rgba(10,8,7,.25) 64%,rgba(10,8,7,.15) 100%),
+  linear-gradient(0deg,rgba(10,8,7,.96) 0%,rgba(10,8,7,0) 42%),
+  linear-gradient(180deg,rgba(10,8,7,.75) 0%,rgba(10,8,7,0) 22%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -30% 30%;height:70%;z-index:-1;background:radial-gradient(closest-side,rgba(255,106,31,.22),transparent);pointer-events:none}
+.hero-inner{padding:170px 0 64px}
+.hero h1{font-size:clamp(68px,11.5vw,184px);line-height:.86;letter-spacing:.005em;margin:22px 0 26px;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.hero h1 .serif{display:block;font-size:.5em;line-height:1.05;margin-top:.12em;color:var(--ember-2)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;animation:rise 1.1s var(--ease) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.hero .lead{color:#e4dacb;margin:0 0 34px;max-width:46ch;animation:fade 1s .45s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;animation:fade 1s .6s var(--ease) both}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(242,235,224,.16);animation:fade 1s .8s var(--ease) both}
+.cities{display:flex;flex-wrap:wrap;gap:10px 34px;list-style:none;margin:0;padding:0}
+.cities li{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ddd2c2}
+.cities b{display:block;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:.04em;color:var(--bone)}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--bone-2);text-decoration:none}
+.scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--ember),transparent);display:block;animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.hero-inner{padding:140px 0 34px}.hero-media img{object-position:72% 50%}.hero::before{background:linear-gradient(0deg,rgba(10,8,7,.97) 10%,rgba(10,8,7,.78) 50%,rgba(10,8,7,.2) 78%,rgba(10,8,7,.55) 100%)}.scroll-cue{display:none}.hero-foot{margin-top:40px}.cities{gap:14px 24px}.cities b{font-size:19px}.hero-ctas .btn{flex:1 1 100%}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--char-2);overflow:hidden;padding:22px 0}
+.marquee-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--display);font-size:clamp(34px,4.4vw,60px);text-transform:uppercase;letter-spacing:.03em;padding-right:44px;display:flex;align-items:center;gap:44px;color:transparent;-webkit-text-stroke:1px rgba(242,235,224,.45);white-space:nowrap}
+.marquee span:nth-child(odd){color:var(--bone);-webkit-text-stroke:0}
+.marquee span::after{content:"";width:12px;height:12px;background:var(--ember);transform:rotate(45deg);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.pad{padding:clamp(88px,11vw,160px) 0}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(44px,5vw,72px)}
+.sec-head .lead{margin:0}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr;gap:20px}}
+
+/* story / collage */
+.story{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:center}
+.story h2{margin:20px 0 28px}
+.story .lead+.lead{margin-top:16px}
+.story-sign{margin-top:36px;display:flex;gap:28px;flex-wrap:wrap}
+.story-sign div{border-left:2px solid var(--ember);padding-left:14px}
+.story-sign b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.03em}
+.story-sign small{color:var(--muted);font-size:13px}
+.collage{position:relative;aspect-ratio:1/1.02}
+.collage figure{position:absolute;margin:0;overflow:hidden;border-radius:var(--r-lg);box-shadow:var(--sh-2)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{inset:0 18% 14% 0}
+.c2{width:46%;aspect-ratio:700/760;right:0;bottom:0;border:6px solid var(--char)}
+.c-tag{position:absolute;left:-14px;bottom:22%;background:var(--ember);color:#140a04;padding:14px 18px;border-radius:var(--r-md);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;box-shadow:var(--sh-1);z-index:2}
+.c-tag b{display:block;font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.02em;line-height:1}
+@media(max-width:860px){.story{grid-template-columns:1fr}.collage{order:-1;max-width:560px}.c-tag{left:10px}}
+
+/* stats */
+.stats{background:var(--char-2);border-block:1px solid var(--line)}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{padding:42px 28px;border-left:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats svg{width:30px;height:30px;color:var(--ember);flex:none;margin-top:4px}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1.05;text-transform:uppercase}
+.stats span{font-size:14px;color:var(--muted)}
+@media(max-width:960px){.stats ul{grid-template-columns:1fr 1fr}.stats li:nth-child(3){border-left:0;padding-left:0}.stats li{border-top:1px solid var(--line)}.stats li:nth-child(-n+2){border-top:0}}
+@media(max-width:520px){.stats li{padding:26px 14px}.stats li:nth-child(odd){padding-left:0}.stats b{font-size:23px}.stats svg{width:24px;height:24px}.stats li{flex-direction:column;gap:10px}}
+
+/* cuts */
+.cuts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
+.cut{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:560px;display:flex;align-items:flex-end;isolation:isolate;text-decoration:none;box-shadow:var(--sh-2)}
+.cut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.cut::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,8,7,.97) 0%,rgba(10,8,7,.75) 38%,rgba(10,8,7,0) 70%);transition:opacity .5s}
+.cut:hover img{transform:scale(1.07)}
+.cut-body{padding:30px;width:100%}
+.cut-no{position:absolute;top:22px;left:26px;font-family:var(--display);font-size:15px;letter-spacing:.2em;color:var(--bone);background:rgba(14,12,11,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
+.cut h3{font-size:clamp(40px,4vw,58px)}
+.cut p{color:#d9cfc0;margin:10px 0 18px;font-size:15px;max-width:38ch}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(242,235,224,.18);padding-top:16px}
+.price{font-family:var(--display);font-size:26px;letter-spacing:.03em;color:var(--ember-2)}
+.price small{font-family:var(--sans);font-size:12px;color:var(--bone-2);letter-spacing:.08em;margin-right:6px;font-weight:700}
+.donen{display:flex;gap:6px;margin-top:12px}
+.donen i{width:26px;height:6px;border-radius:3px;background:rgba(242,235,224,.2)}
+.donen i.on{background:var(--ember)}
+.cut:first-child{min-height:640px}
+.cuts .cut:nth-child(2){margin-top:60px}
+.cuts .cut:nth-child(3){margin-top:120px}
+@media(max-width:960px){.cuts{grid-template-columns:1fr 1fr}.cut:first-child{grid-column:1/-1;min-height:520px}.cuts .cut:nth-child(n){margin-top:0}.cut{min-height:460px}}
+@media(max-width:600px){.cuts{grid-template-columns:1fr}.cut,.cut:first-child{min-height:440px}.cut-body{padding:24px}}
+
+/* menu bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:20px;margin-top:20px}
+.tile{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--char-3);isolation:isolate;display:flex;align-items:flex-end;min-height:320px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,8,7,.95) 0%,rgba(10,8,7,.55) 40%,rgba(10,8,7,0) 72%)}
+.tile:hover img{transform:scale(1.07)}
+.tile .t-body{padding:26px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.tile h3{font-size:clamp(30px,2.8vw,42px)}
+.tile p{margin:6px 0 0;color:#d9cfc0;font-size:14.5px}
+.tile .price{font-size:22px;white-space:nowrap;text-align:right}
+.tile .price small{display:block;margin:0 0 2px}
+.t1{grid-column:span 7;grid-row:span 2;min-height:560px}
+.t2{grid-column:span 5;grid-row:span 2}
+.t3{grid-column:span 5;min-height:340px}
+.t4{grid-column:span 7;min-height:340px}
+@media(max-width:860px){.bento{grid-template-columns:1fr 1fr}.t1,.t2,.t3,.t4{grid-column:span 2;grid-row:auto;min-height:380px}.t3,.t4{grid-column:span 1}}
+@media(max-width:600px){.t3,.t4{grid-column:span 2;min-height:320px}.tile .t-body{flex-direction:column;align-items:flex-start}.tile .price{text-align:left}}
+.menu-note{margin-top:26px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+
+/* fire band */
+.fire{min-height:88vh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.fire-media{position:absolute;inset:-12% 0;z-index:-2}
+.fire-media img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.fire::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,8,7,.1) 0%,rgba(10,8,7,.35) 45%,rgba(10,8,7,.92) 72%),linear-gradient(0deg,var(--char) 0%,transparent 20%),linear-gradient(180deg,var(--char) 0%,transparent 20%)}
+.fire-copy{margin-left:auto;max-width:520px}
+.fire blockquote{margin:22px 0 26px;font-family:var(--display);font-size:clamp(48px,6vw,88px);line-height:.95;text-transform:uppercase}
+.fire blockquote .serif{display:block;font-size:.62em;line-height:1.1}
+.fire p{color:#e4dacb;margin:0 0 30px}
+.steps{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:16px;align-items:baseline;font-weight:600;color:var(--bone)}
+.steps li span{font-family:var(--display);color:var(--ember-2);font-size:20px;letter-spacing:.06em;min-width:34px}
+@media(max-width:860px){.fire{min-height:auto;padding:0 0 80px;display:block}.fire-media{position:relative;inset:auto;height:62vh;margin-bottom:-120px}.fire-media img{object-position:35% 30%}.fire::before{background:linear-gradient(0deg,var(--char) 0%,var(--char) 52%,rgba(10,8,7,.2) 72%,transparent 100%)}.fire-copy{margin:0;position:relative}}
+
+/* ambience */
+.amb{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,5vw,80px);align-items:center}
+.amb-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.amb-grid figure{margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-2);position:relative}
+.amb-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.amb-grid figure:hover img{transform:scale(1.05)}
+.a1{aspect-ratio:3/4.3;grid-row:span 2}
+.a2{aspect-ratio:4/3.4;margin-top:70px!important}
+.a3{aspect-ratio:4/3.2}
+.amb-grid figcaption{position:absolute;left:14px;bottom:14px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:rgba(14,12,11,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px}
+.amb h2{margin:20px 0 26px}
+.amb ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}
+.amb li{display:flex;gap:16px;align-items:flex-start}
+.amb li svg{width:22px;height:22px;color:var(--ember);flex:none;margin-top:3px}
+.amb li b{display:block;font-size:16px}
+.amb li span{color:var(--muted);font-size:14.5px}
+@media(max-width:860px){.amb{grid-template-columns:1fr}.a2{margin-top:40px!important}}
+@media(max-width:600px){.amb-grid{gap:12px}.a1{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3.6}.a2{margin-top:0!important;aspect-ratio:1/1}.a3{aspect-ratio:1/1}.amb-grid figcaption{font-size:10px;padding:6px 10px;left:10px;bottom:10px}}
+
+/* reviews */
+.reviews{background:var(--char-2);border-block:1px solid var(--line)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--char-3);border:1px solid var(--line);border-radius:var(--r-lg);padding:34px 30px;display:flex;flex-direction:column;gap:22px;transition:transform .5s var(--ease),border-color .3s}
+.rev:hover{transform:translateY(-6px);border-color:rgba(255,106,31,.45)}
+.rev svg.q{width:34px;height:34px;color:var(--ember)}
+.rev p{margin:0;font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.3;color:var(--bone)}
+.rev footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--bone-2);border-top:1px solid var(--line);padding-top:18px}
+.rev footer span{display:flex;align-items:center;gap:8px}
+.rev footer svg{width:16px;height:16px}
+@media(max-width:960px){.rev-grid{grid-template-columns:1fr}.rev p{font-size:23px}}
+
+/* locations */
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.loc{border:1px solid var(--line);border-radius:var(--r-lg);padding:34px 30px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--char-2),var(--char));position:relative;overflow:hidden;transition:border-color .3s,transform .5s var(--ease)}
+.loc:hover{border-color:rgba(255,106,31,.5);transform:translateY(-4px)}
+.loc.feat{border-color:rgba(255,106,31,.55);background:radial-gradient(120% 80% at 100% 0%,rgba(255,106,31,.18),transparent 60%),linear-gradient(180deg,var(--char-2),var(--char))}
+.loc .city{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--ember-2)}
+.loc h3{font-size:44px}
+.loc p{margin:0;color:var(--bone-2);font-size:15px}
+.loc .links{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.loc a.l{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;color:var(--bone);min-height:44px;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
+.loc a.l:hover{color:var(--ember-2);border-color:var(--ember)}
+.loc a.l svg{width:18px;height:18px;color:var(--ember);flex:none}
+.loc .badge{position:absolute;top:24px;right:24px;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:var(--ember);color:#140a04;padding:5px 10px;border-radius:999px}
+@media(max-width:960px){.locs{grid-template-columns:1fr}}
+
+/* reserve */
+.reserve{position:relative;overflow:hidden;isolation:isolate}
+.reserve-bg{position:absolute;inset:0;z-index:-2}
+.reserve-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:saturate(.9)}
+.reserve::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,8,7,.93) 0%,rgba(10,8,7,.86) 45%,rgba(10,8,7,.72) 100%),linear-gradient(0deg,var(--char) 0%,transparent 18%),linear-gradient(180deg,var(--char) 0%,transparent 18%)}
+.res-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,5vw,80px);align-items:start}
+.res-grid h2{margin:20px 0 24px}
+.res-points{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.res-points li{display:flex;gap:12px;align-items:center;color:var(--bone-2);font-weight:600}
+.res-points svg{width:20px;height:20px;color:var(--ember);flex:none}
+.form-card{background:rgba(21,18,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,3.4vw,44px);box-shadow:var(--sh-2)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-2)}
+label .req{color:var(--ember-2)}
+input,select,textarea{width:100%;min-height:52px;background:var(--char);border:1px solid rgba(242,235,224,.2);border-radius:var(--r-md);color:var(--bone);padding:12px 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:110px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23ff8a47' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+input::placeholder,textarea::placeholder{color:#7d7366}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(255,106,31,.25)}
+input[type=date]{color-scheme:dark}
+.field.invalid input,.field.invalid select{border-color:#ff7a6b}
+.err{font-size:13px;color:#ff9c8f;min-height:0;display:none}
+.field.invalid .err{display:block}
+.form-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:24px}
+.form-foot small{color:var(--muted);font-size:13px;max-width:34ch}
+.success{display:none;text-align:center;padding:30px 10px}
+.success svg{width:58px;height:58px;color:var(--ember);margin:0 auto 18px}
+.success h3{font-size:42px;margin-bottom:12px}
+.success p{color:var(--bone-2);margin:0 auto 24px;max-width:40ch}
+.form-card.done form{display:none}
+.form-card.done .success{display:block}
+@media(max-width:960px){.res-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}.form-foot .btn{width:100%}}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,5vw,80px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-weight:700;font-size:clamp(17px,1.5vw,20px)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);flex:none;position:relative;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ember-2);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s var(--ease)}
+.faq details[open] summary i{background:var(--ember);border-color:var(--ember)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:#140a04}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq summary:hover{color:var(--ember-2)}
+.faq details p{margin:0 0 26px;color:var(--bone-2);max-width:62ch}
+@media(max-width:860px){.faq-wrap{grid-template-columns:1fr}}
+
+/* cta band */
+.cta-band{text-align:center;padding:clamp(90px,10vw,140px) 0;border-top:1px solid var(--line);background:radial-gradient(60% 80% at 50% 110%,rgba(255,106,31,.22),transparent 70%)}
+.cta-band h2{font-size:clamp(56px,10vw,150px);line-height:.88}
+.cta-band p{color:var(--bone-2);margin:22px auto 34px;max-width:48ch}
+.cta-band .hero-ctas{justify-content:center;animation:none}
+
+/* footer */
+.site-footer{background:#080706;border-top:1px solid var(--line);padding:70px 0 120px;font-size:14px;color:var(--muted)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.site-footer h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);margin:0 0 16px}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.site-footer a{text-decoration:none;transition:color .2s}
+.site-footer a:hover{color:var(--ember-2)}
+.f-bottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.f-bottom strong{color:var(--bone)}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr 1fr}.f-grid>div:first-child{grid-column:1/-1}}
+
+/* floating */
+.fab{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;background:var(--ember);color:#140a04;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;min-height:56px;padding:0 22px 0 18px;border-radius:999px;box-shadow:0 14px 34px -8px rgba(255,106,31,.6),0 0 0 6px rgba(255,106,31,.12);transform:translateY(120px);transition:transform .5s var(--ease),background .2s}
+.fab.show{transform:none}
+.fab:hover{background:var(--ember-2)}
+.fab svg{width:22px;height:22px}
+@media(max-width:520px){.fab{right:14px;bottom:14px;padding:0 18px 0 16px}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.clip{clip-path:inset(12% 0 0 0 round var(--r-lg));transition:clip-path 1.3s var(--ease),opacity 1s,transform 1.1s var(--ease)}
+.clip.in{clip-path:inset(0 0 0 0 round var(--r-lg))}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.clip{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon" role="note">Concept redesign by <strong>Shehryar</strong> - not the official website</div>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="The Carnivore home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2c1.6 4.6 6.8 7.4 6.8 14.2A6.8 6.8 0 0 1 9.2 16.2c0-3.3 1.8-5.4 3.4-7.1-.2 2.7.9 4.4 2.6 4.9C14.6 9.7 14.8 5.8 16 2Z" fill="currentColor"/><path d="M6 24h20M8 28h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>The Carnivore<small>Steakhouse</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#cuts">The Cuts</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#fire">The Fire</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#reserve">Reserve<span class="hide-sm"> a table</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media" data-parallax="0.18">
+    <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=2000&q=80" srcset="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1400&q=80 1400w, https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=2000&q=80 2000w" sizes="100vw" width="2000" height="1125" alt="Thick-cut steak, seared dark and sliced to show a juicy pink centre, resting on a wooden board" fetchpriority="high">
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Fire-grilled steakhouse</span>
+    <h1>
+      <span class="ln"><span>Fire.</span></span>
+      <span class="ln"><span>Smoke. Steak.</span></span>
+      <span class="ln"><span class="serif">Cooked the way meat deserves.</span></span>
+    </h1>
+    <p class="lead">Premium ribeye, tenderloin and T-bone, seared hard over open flame and rested until every slice is perfect. Dark rooms, warm light, serious steak.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#reserve">Reserve a table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="mailto:lhr@thecarnivore.com.pk?subject=Table%20reservation%20-%20The%20Carnivore%20Gulberg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email Lahore
+      </a>
+    </div>
+    <div class="hero-foot">
+      <ul class="cities" aria-label="Our locations">
+        <li><b>Gulberg III</b>Lahore</li>
+        <li><b>F-6</b>Islamabad</li>
+        <li><b>DHA</b>Karachi</li>
+      </ul>
+      <a class="scroll-cue" href="#story"><i></i>Scroll</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Ribeye</span><span>Tenderloin</span><span>T-Bone</span><span>Burgers</span><span>Grills</span><span>Sides</span><span>Desserts</span>
+    <span>Ribeye</span><span>Tenderloin</span><span>T-Bone</span><span>Burgers</span><span>Grills</span><span>Sides</span><span>Desserts</span>
+  </div>
+</div>
+
+<section class="pad" id="story">
+  <div class="wrap story">
+    <div>
+      <span class="eyebrow rv">The Carnivore</span>
+      <h2 class="rv d1">Built around <span class="serif">one thing:</span> the perfect steak.</h2>
+      <p class="lead rv d2">No shortcuts and no distractions. Prime cuts, a scorching grill, a heavy hand with salt and pepper, and the patience to let the meat rest before it reaches your table.</p>
+      <p class="lead rv d2">From a quiet dinner for two to a long table of friends, The Carnivore is where Islamabad, Lahore and Karachi come to eat steak properly.</p>
+      <div class="story-sign rv d3">
+        <div><b>3 Cities</b><small>Islamabad, Lahore, Karachi</small></div>
+        <div><b>Open Flame</b><small>Seared to order</small></div>
+      </div>
+    </div>
+    <div class="collage">
+      <figure class="c1 clip rv" data-parallax="-0.05"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&crop=left&w=1000&h=1100&q=80" width="1000" height="1100" loading="lazy" alt="Tall flames leap from a pan on the grill station of a professional kitchen"></figure>
+      <figure class="c2 clip rv d2" data-parallax="0.08"><img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&crop=bottom&w=700&h=760&q=80" width="700" height="760" loading="lazy" alt="Close-up of a seared steak cut open to reveal a rosy medium-rare centre"></figure>
+      <div class="c-tag rv d3"><b>Medium-rare</b>Chef's call</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Why The Carnivore">
+  <div class="wrap">
+    <ul>
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>3 Cities</b><span>F-6, Gulberg III and DHA</span></div></li>
+      <li class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.4-4 2.5-5.3-.1 2 .7 3.2 1.9 3.6C11 9 11.2 6 12 3Z"/></svg><div><b>Open Flame</b><span>Every steak seared to order</span></div></li>
+      <li class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M14 4h6v6"/><path d="M4 14v6h6"/></svg><div><b>Prime Cuts</b><span>Ribeye, tenderloin, T-bone</span></div></li>
+      <li class="rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg><div><b>Easy Booking</b><span>Reserve online in a minute</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="pad" id="cuts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Signature cuts</span><h2 class="rv d1" style="margin-top:18px">The <span class="serif">big three.</span></h2></div>
+      <p class="lead rv d2">Each cut is seasoned simply, seared hard and rested properly. Tell us how you like it and we will cook it exactly that way.</p>
+    </div>
+    <div class="cuts">
+      <a class="cut rv clip" href="#reserve">
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1100&h=1300&q=80" width="1100" height="1300" loading="lazy" alt="A fork lifting a slice of juicy, well-marbled ribeye from a wooden board">
+        <span class="cut-no">01</span>
+        <div class="cut-body">
+          <h3>Ribeye</h3>
+          <p>Rich marbling and a deep, buttery crust. The steak lover's steak.</p>
+          <div class="price-row"><span class="price"><small>PKR</small>6,950</span><span class="sample">Sample price</span></div>
+          
+        </div>
+      </a>
+      <a class="cut rv clip d1" href="#reserve">
+        <img src="https://images.unsplash.com/photo-1504973960431-1c467e159aa4?auto=format&fit=crop&w=900&h=1200&q=80" width="900" height="1200" loading="lazy" alt="Tenderloin steak sliced to show a tender pink centre, served on a plate with greens">
+        <span class="cut-no">02</span>
+        <div class="cut-body">
+          <h3>Tenderloin</h3>
+          <p>The leanest, most tender cut. Melts like butter.</p>
+          <div class="price-row"><span class="price"><small>PKR</small>5,950</span><span class="sample">Sample price</span></div>
+        </div>
+      </a>
+      <a class="cut rv clip d2" href="#reserve">
+        <img src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=1000&h=1250&q=80" width="1000" height="1250" loading="lazy" alt="Bone-in steak with rosemary and potato wedges in a cast-iron skillet on a dark table">
+        <span class="cut-no">03</span>
+        <div class="cut-body">
+          <h3>T-Bone</h3>
+          <p>Two cuts, one bone. Strip on one side, tenderloin on the other.</p>
+          <div class="price-row"><span class="price"><small>PKR</small>7,450</span><span class="sample">Sample price</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Beyond the steak</span><h2 class="rv d1" style="margin-top:18px">Burgers, grills <span class="serif">&amp; the rest.</span></h2></div>
+      <p class="lead rv d2">Smash-hot burgers, sizzling grill platters, proper sides and desserts worth saving room for.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t1 rv clip">
+        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=1300&h=1100&q=80" width="1300" height="1100" loading="lazy" alt="Sliced grilled steak with roast baby potatoes and green chillies on a sizzling cast-iron platter">
+        <div class="t-body"><div><h3>Grill Platters</h3><p>Sliced grilled meats on a sizzling iron plate, with roast potatoes.</p></div><span class="price"><small>From PKR</small>4,950</span></div>
+      </article>
+      <article class="tile t2 rv clip d1">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1000&h=1100&q=80" width="1000" height="1100" loading="lazy" alt="Tall beef burger with cheese, lettuce, tomato and onion in a sesame bun on a dark wooden board">
+        <div class="t-body"><div><h3>Burgers</h3><p>Thick beef patties, toasted buns, the works.</p></div><span class="price"><small>From PKR</small>2,450</span></div>
+      </article>
+      <article class="tile t3 rv clip">
+        <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1000&h=700&q=80" width="1000" height="700" loading="lazy" alt="Golden fries in a small wire basket on a dark wooden table">
+        <div class="t-body"><div><h3>Sides</h3><p>Fries, mash, sauteed greens and sauces.</p></div><span class="price"><small>From PKR</small>650</span></div>
+      </article>
+      <article class="tile t4 rv clip d1">
+        <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=1300&h=800&q=80" width="1300" height="800" loading="lazy" alt="Warm chocolate brownie topped with two scoops of vanilla ice cream and chocolate sauce">
+        <div class="t-body"><div><h3>Desserts</h3><p>Warm brownies, ice cream and something sweet to finish.</p></div><span class="price"><small>From PKR</small>1,250</span></div>
+      </article>
+    </div>
+    <div class="menu-note rv"><span>All prices shown are <strong style="color:var(--bone)">samples</strong> for this concept. The real menu and prices go here.</span><a class="btn btn-ghost" href="#reserve">Book your table</a></div>
+  </div>
+</section>
+
+<section class="fire" id="fire" aria-label="Our fire">
+  <div class="fire-media" data-parallax="0.12"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&crop=left&w=1500&h=1300&q=80" width="1500" height="1300" loading="lazy" alt="A cook flames a pan over a roaring gas range in a steakhouse kitchen"></div>
+  <div class="wrap">
+    <div class="fire-copy">
+      <span class="eyebrow rv">The fire</span>
+      <blockquote class="rv d1">Seared hot. <span class="serif">Rested with patience.</span></blockquote>
+      <p class="rv d2">Great steak is simple, but never easy. Here is what happens before a cut reaches your plate.</p>
+      <ol class="steps rv d2">
+        <li><span>01</span>Seasoned with coarse salt and cracked pepper</li>
+        <li><span>02</span>Seared over high flame for a deep crust</li>
+        <li><span>03</span>Rested, sliced and served sizzling</li>
+      </ol>
+      <a class="btn btn-primary rv d3" href="#reserve">Reserve a table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="ambience">
+  <div class="wrap amb">
+    <div>
+      <span class="eyebrow rv">The room</span>
+      <h2 class="rv d1">Dark rooms. <span class="serif">Warm light.</span> Long dinners.</h2>
+      <p class="lead rv d2">Low lighting, deep tones and the smell of the grill. Made for date nights, family dinners and the kind of celebration that deserves a proper steak.</p>
+      <ul class="rv d3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6Z"/></svg><div><b>Date nights</b><span>Quiet corners and candlelit tables.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg><div><b>Family &amp; groups</b><span>Tell us your headcount and we will set the table.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"/></svg><div><b>Celebrations</b><span>Birthdays and anniversaries, made memorable.</span></div></li>
+      </ul>
+    </div>
+    <div class="amb-grid">
+      <figure class="a1 rv clip" data-parallax="-0.04"><img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=800&h=1150&q=80" width="800" height="1150" loading="lazy" alt="Moody restaurant interior with dark walls, warm pendant lights and polished stone floors"><figcaption>The dining room</figcaption></figure>
+      <figure class="a2 rv clip d1"><img src="https://images.pexels.com/photos/2290070/pexels-photo-2290070.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" alt="Sleek dark dining room with black chairs, set tables and geometric pendant lights"><figcaption>Evening service</figcaption></figure>
+      <figure class="a3 rv clip d2"><img src="https://images.unsplash.com/photo-1625937286074-9ca519d5d9df?auto=format&fit=crop&w=900&h=720&q=80" width="900" height="720" loading="lazy" alt="A diner enjoying a plated meal with bread and a fresh drink in warm restaurant light"><figcaption>Your table</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad reviews" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">What guests say</span><h2 id="rev-h" class="rv d1" style="margin-top:18px">Word of <span class="serif">mouth.</span></h2></div>
+      <p class="lead rv d2">Sample quotes for this concept. Real Google reviews can be pulled in here.</p>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev rv" style="margin:0"><svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6 7.6 4 10.5 4 14.5V19h6v-6H7.2c.2-2.4 1.5-4 3.4-5L9.6 6Zm10 0C16 7.6 14 10.5 14 14.5V19h6v-6h-2.8c.2-2.4 1.5-4 3.4-5L19.6 6Z"/></svg><p>"Steak cooked exactly how I asked. The crust was incredible."</p><footer><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Google review</span><span class="sample">Sample</span></footer></figure>
+      <figure class="rev rv d1" style="margin:0"><svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6 7.6 4 10.5 4 14.5V19h6v-6H7.2c.2-2.4 1.5-4 3.4-5L9.6 6Zm10 0C16 7.6 14 10.5 14 14.5V19h6v-6h-2.8c.2-2.4 1.5-4 3.4-5L19.6 6Z"/></svg><p>"Great ambience for a dinner out. The burger was huge and juicy."</p><footer><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Google review</span><span class="sample">Sample</span></footer></figure>
+      <figure class="rev rv d2" style="margin:0"><svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6 7.6 4 10.5 4 14.5V19h6v-6H7.2c.2-2.4 1.5-4 3.4-5L9.6 6Zm10 0C16 7.6 14 10.5 14 14.5V19h6v-6h-2.8c.2-2.4 1.5-4 3.4-5L19.6 6Z"/></svg><p>"Our go-to place for celebrations. Staff were warm and attentive."</p><footer><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Google review</span><span class="sample">Sample</span></footer></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="locations">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Find us</span><h2 class="rv d1" style="margin-top:18px">Three cities. <span class="serif">One fire.</span></h2></div>
+      <p class="lead rv d2">Pick your nearest Carnivore and get directions in one tap.</p>
+    </div>
+    <div class="locs">
+      <article class="loc feat rv">
+        <span class="badge">This site</span>
+        <span class="city">Lahore</span>
+        <h3>Gulberg III</h3>
+        <p>Gulberg III, Lahore</p>
+        <div class="links">
+          <a class="l" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Carnivore%20Gulberg%20Lahore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>Get directions</a>
+          <a class="l" href="mailto:lhr@thecarnivore.com.pk?subject=Table%20reservation%20-%20The%20Carnivore%20Gulberg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>lhr@thecarnivore.com.pk</a>
+        </div>
+      </article>
+      <article class="loc rv d1">
+        <span class="city">Islamabad</span>
+        <h3>F-6</h3>
+        <p>F-6, Islamabad</p>
+        <div class="links">
+          <a class="l" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Carnivore%20F6%20Islamabad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>Get directions</a>
+        </div>
+      </article>
+      <article class="loc rv d2">
+        <span class="city">Karachi</span>
+        <h3>DHA</h3>
+        <p>DHA, Karachi</p>
+        <div class="links">
+          <a class="l" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Carnivore%20DHA%20Karachi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z"/></svg>Get directions</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad reserve" id="reserve" aria-labelledby="res-h">
+  <div class="reserve-bg"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=70" width="1800" height="1200" loading="lazy" alt=""></div>
+  <div class="wrap res-grid">
+    <div>
+      <span class="eyebrow rv">Reservations</span>
+      <h2 id="res-h" class="rv d1">Your table <span class="serif">is waiting.</span></h2>
+      <p class="lead rv d2">Send us your details and the Gulberg team will confirm your booking by email. It takes less than a minute.</p>
+      <ul class="res-points rv d3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Confirmation straight from the restaurant</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mention birthdays or anniversaries</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Groups and private dinners welcome</li>
+      </ul>
+    </div>
+    <div class="form-card rv d1" id="formCard">
+      <form id="resForm" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required><span class="err">Please enter your name.</span></div>
+          <div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required pattern="[0-9+\s\-]{10,15}"><span class="err">Please enter a valid phone number.</span></div>
+          <div class="field"><label for="f-date">Date <span class="req">*</span></label><input id="f-date" name="date" type="date" required><span class="err">Please choose a date (today or later).</span></div>
+          <div class="field"><label for="f-time">Time <span class="req">*</span></label>
+            <select id="f-time" name="time" required><option value="">Select a time</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option><option>11:00 PM</option></select><span class="err">Please choose a time.</span></div>
+          <div class="field"><label for="f-guests">Guests <span class="req">*</span></label>
+            <select id="f-guests" name="guests" required><option value="">How many?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7-10</option><option>10+</option></select><span class="err">Please select number of guests.</span></div>
+          <div class="field"><label for="f-branch">Branch</label>
+            <select id="f-branch" name="branch"><option>Gulberg III, Lahore</option><option>F-6, Islamabad</option><option>DHA, Karachi</option></select></div>
+          <div class="field full"><label for="f-occ">Occasion</label>
+            <select id="f-occ" name="occasion"><option value="">Just dinner</option><option>Birthday</option><option>Anniversary</option><option>Business dinner</option><option>Family gathering</option></select></div>
+          <div class="field full"><label for="f-notes">Special requests</label><textarea id="f-notes" name="notes" placeholder="Seating preference, allergies, a cake on arrival..."></textarea></div>
+        </div>
+        <div class="form-foot">
+          <small>Submitting opens your email app with your booking ready to send to lhr@thecarnivore.com.pk.</small>
+          <button class="btn btn-primary" type="submit">Request booking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+      <div class="success" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+        <h3>Almost done</h3>
+        <p>Your email app should now be open with your booking details. Just press send and we will confirm your table.</p>
+        <a class="btn btn-primary" id="mailAgain" href="mailto:lhr@thecarnivore.com.pk">Open email again</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="faq">
+  <div class="wrap faq-wrap">
+    <div>
+      <span class="eyebrow rv">Good to know</span>
+      <h2 class="rv d1" style="margin-top:18px">Questions, <span class="serif">answered.</span></h2>
+      <p class="lead rv d2" style="margin-top:22px">Anything else? Email the Lahore team at <a href="mailto:lhr@thecarnivore.com.pk" style="color:var(--ember-2)">lhr@thecarnivore.com.pk</a>.</p>
+    </div>
+    <div class="faq rv d1">
+      <details open><summary>Do I need a reservation?<i aria-hidden="true"></i></summary><p>Walk-ins are welcome when tables are free, but evenings and weekends get busy. Booking ahead is the best way to guarantee your table.</p></details>
+      <details><summary>How do I book a table?<i aria-hidden="true"></i></summary><p>Fill in the reservation form above or email lhr@thecarnivore.com.pk with your name, date, time and number of guests. The team will confirm by email.</p></details>
+      <details><summary>How should I order my steak?<i aria-hidden="true"></i></summary><p>Tell your server how you like it, from rare to well done. If you are not sure, medium-rare is a great place to start for ribeye and tenderloin.</p></details>
+      <details><summary>Can you host birthdays and large groups?<i aria-hidden="true"></i></summary><p>Yes. Mention the occasion and your headcount in the booking form and the team will get back to you with options.</p></details>
+      <details><summary>Where are your branches?<i aria-hidden="true"></i></summary><p>The Carnivore is in F-6 Islamabad, Gulberg III Lahore and DHA Karachi. See the locations section for directions.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <span class="eyebrow rv">Tonight?</span>
+    <h2 class="rv d1" style="margin-top:20px">Hungry <span class="serif">yet?</span></h2>
+    <p class="rv d2">The grill is hot. Book your table at The Carnivore Gulberg in under a minute.</p>
+    <div class="hero-ctas rv d3">
+      <a class="btn btn-primary" href="#reserve">Reserve a table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Carnivore%20Gulberg%20Lahore" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="The Carnivore home"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2c1.6 4.6 6.8 7.4 6.8 14.2A6.8 6.8 0 0 1 9.2 16.2c0-3.3 1.8-5.4 3.4-7.1-.2 2.7.9 4.4 2.6 4.9C14.6 9.7 14.8 5.8 16 2Z" fill="currentColor"/><path d="M6 24h20M8 28h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span style="color:var(--bone)">The Carnivore<small>Steakhouse</small></span></a>
+        <p style="margin:18px 0 0;max-width:34ch">Premium steaks, burgers and grills, cooked over fire in Islamabad, Lahore and Karachi.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#cuts">Signature cuts</a></li><li><a href="#menu">Menu</a></li><li><a href="#ambience">The room</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Locations</h4><ul><li>Gulberg III, Lahore</li><li>F-6, Islamabad</li><li>DHA, Karachi</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:lhr@thecarnivore.com.pk">lhr@thecarnivore.com.pk</a></li><li><a href="#reserve">Reserve a table</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Carnivore%20Gulberg%20Lahore" target="_blank" rel="noopener">Directions</a></li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>Photos are placeholders - your own photography goes here.</span>
+      <span>Concept designed by <strong>Shehryar - 0321 0077442</strong></span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#reserve" aria-label="Reserve a table">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book
+</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header = document.querySelector('.site-header');
+  var fab = document.getElementById('fab');
+  var par = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    fab.classList.toggle('show', y > window.innerHeight * 0.7);
+    if(!reduce){
+      par.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        var c = r.top + r.height/2 - window.innerHeight/2;
+        el.style.transform = 'translate3d(0,' + (-c * parseFloat(el.dataset.parallax)).toFixed(1) + 'px,0)';
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    rv.forEach(function(el){ io.observe(el); });
+  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  // form
+  var form = document.getElementById('resForm');
+  var card = document.getElementById('formCard');
+  var date = document.getElementById('f-date');
+  var t = new Date(); var iso = new Date(t.getTime() - t.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  date.min = iso;
+  function check(el){
+    var f = el.closest('.field'); var ok = el.checkValidity() && String(el.value).trim() !== '';
+    if(el.type === 'date' && ok) ok = el.value >= iso;
+    if(!el.required) ok = true;
+    f.classList.toggle('invalid', !ok); el.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  form.querySelectorAll('[required]').forEach(function(el){
+    el.addEventListener('blur', function(){ check(el); });
+    el.addEventListener('input', function(){ if(el.closest('.field').classList.contains('invalid')) check(el); });
+    el.addEventListener('change', function(){ check(el); });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var first = null;
+    form.querySelectorAll('[required]').forEach(function(el){ if(!check(el) && !first) first = el; });
+    if(first){ first.focus(); return; }
+    var d = new FormData(form);
+    var body = 'Hello The Carnivore team,\n\nI would like to reserve a table.\n\n' +
+      'Name: ' + d.get('name') + '\nPhone: ' + d.get('phone') + '\nBranch: ' + d.get('branch') +
+      '\nDate: ' + d.get('date') + '\nTime: ' + d.get('time') + '\nGuests: ' + d.get('guests') +
+      '\nOccasion: ' + (d.get('occasion') || 'Dinner') + '\nRequests: ' + (d.get('notes') || '-') + '\n\nThank you.';
+    var href = 'mailto:lhr@thecarnivore.com.pk?subject=' + encodeURIComponent('Table reservation - ' + d.get('date') + ', ' + d.get('guests') + ' guests') + '&body=' + encodeURIComponent(body);
+    document.getElementById('mailAgain').href = href;
+    card.classList.add('done');
+    card.querySelector('.success').focus && card.querySelector('.success').setAttribute('tabindex','-1');
+    card.querySelector('.success').focus();
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>
