@@ -6,7 +6,7 @@ labelled as such on the page.
 
 | Brand | How to reach them | Status |
 |---|---|---|
-| Ziafat | Email info@ziafat.pk (from Graana's listing; may bounce) + WhatsApp 0345 6789104 | Gmail draft ready |
+| Ziafat | Email info@ziafat.pk (from Graana's listing; may bounce) + WhatsApp 0345 6789104 | Emailed (from the Strive account) |
 | Butt Karahi | WhatsApp 0335 4005826, Instagram @buttkarahipakistan | Message below |
 | Cafe Aylanto | WhatsApp 0313 2952686, phone 042-35712580 | Message below |
 | Arcadian Cafe | WhatsApp 0321 9555400, Instagram | Message below |
