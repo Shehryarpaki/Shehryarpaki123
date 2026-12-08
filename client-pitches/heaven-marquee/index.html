@@ -181,7 +181,7 @@ section{position:relative}
 .ev .n{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#F0D7B4;font-weight:600}
 .ev h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1;margin:8px 0 8px}
 .ev p{margin:0;font-size:14.5px;color:rgba(255,255,255,.88);max-width:380px}
-.ev .go{position:absolute;right:22px;top:22px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+.ev .go{position:absolute;right:22px;top:22px;width:46px;height:46px;border-radius:50%;background:rgba(26,16,15,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
 .ev .go svg{width:18px;height:18px}
 .ev:hover .go{background:var(--rose-dk);transform:rotate(-45deg)}
 .ev.e1{grid-column:span 7;min-height:560px}
@@ -240,6 +240,9 @@ section{position:relative}
 .g2{grid-row:span 2}
 .g5{grid-column:span 2}
 .g6{grid-row:span 2}
+.g7{grid-row:span 2}
+.g8{grid-column:span 2}
+.gal{grid-auto-flow:dense}
 .gallery .head-row .btn{flex:none}
 
 /* steps */
@@ -266,7 +269,7 @@ section{position:relative}
 /* booking */
 .book .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-3);background:var(--paper)}
 .book .side{position:relative;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:flex-end;min-height:640px;isolation:isolate}
-.book .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.book .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;z-index:-2}
 .book .side::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(28,18,17,.9) 0%,rgba(28,18,17,.55) 50%,rgba(28,18,17,.15) 100%)}
 .book .side h2{font-family:var(--serif);font-weight:300;font-size:clamp(38px,4vw,56px);line-height:1;margin:14px 0 16px}
 .book .side h2 em{color:#F6D9CF}
@@ -322,7 +325,7 @@ details p{margin:0 0 24px;color:var(--ink-2);max-width:620px}
 .final .scr{font-family:var(--script);font-size:clamp(40px,5vw,64px);color:#F0D7B4;line-height:1}
 .final h2{font-family:var(--serif);font-weight:300;font-size:clamp(44px,6.4vw,96px);line-height:.98;margin:10px auto 30px;max-width:980px}
 .final .cta-row{justify-content:center}
-footer{background:#1F1615;color:#CDBDB6;padding:72px 0 110px;font-size:14px}
+footer{background:#1F1615;color:#CDBDB6;padding:72px 0 44px;font-size:14px}
 footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
 footer .logo{color:#fff}
 footer .logo .h{color:#F0D7B4}
@@ -353,6 +356,8 @@ footer .credit{color:#F0D7B4}
 .drawer nav{display:grid;gap:6px;margin:30px 0}
 .drawer nav a{font-family:var(--serif);font-size:40px;text-decoration:none;padding:4px 0}
 
+@media (min-width:1081px){.hero-bg img{width:140%;max-width:none;object-position:0 38%}}
+.hide-sm{display:inline}
 @media (max-width:1080px){
   .hero .wrap{grid-template-columns:1fr;gap:36px}
   .datecard{max-width:520px}
@@ -381,6 +386,7 @@ footer .credit{color:#F0D7B4}
   .hero::before{background:linear-gradient(0deg,rgba(28,18,17,.92) 0%,rgba(28,18,17,.7) 45%,rgba(28,18,17,.35) 75%,rgba(28,18,17,.55) 100%)}
   .cta-row .btn{flex:1 1 auto}
   .scroll-cue{display:none}
+  .hide-sm{display:none}
   .datecard{padding:22px}
   .strip .it{padding:18px 12px 18px 0;gap:10px}
   .strip .it:nth-child(even){padding-left:14px}
@@ -402,6 +408,7 @@ footer .credit{color:#F0D7B4}
   .rv{padding:26px}.rv p{font-size:22px}.rv.big p{font-size:26px}
   summary{font-size:21px}
   footer .top{grid-template-columns:1fr}
+  footer{padding-bottom:110px}
   .fab{display:none}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,242,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   .mbar .btn{min-height:48px;font-size:14.5px;padding:0 12px}
@@ -447,8 +454,8 @@ footer .credit{color:#F0D7B4}
   </div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Bahria Town, Lahore &middot; facing the canal</span>
-      <h1><span class="scr">a</span> marquee made of <em>light,</em> <br>flowers &amp; forever.</h1>
+      <span class="eyebrow">Bahria Town, Lahore<span class="hide-sm"> &middot; facing the canal</span></span>
+      <h1><span class="scr">a</span> marquee<br>made of <em>light,</em><br>flowers &amp; forever.</h1>
       <p class="lede">Mehndi, barat, walima and every celebration in between - styled in white, blush and soft gold, right opposite Bahria Town's main entrance.</p>
       <div class="cta-row">
         <a class="btn btn-wa" href="https://wa.me/923029056010?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20check%20a%20date%20at%20Heaven%20Marquee." target="_blank" rel="noopener">
@@ -639,8 +646,8 @@ footer .credit{color:#F0D7B4}
       <figure class="rv-up d3"><img src="https://images.pexels.com/photos/1729797/pexels-photo-1729797.jpeg?auto=compress&cs=tinysrgb&w=700" width="700" height="1050" loading="lazy" alt="Birthday cake with sparkler candle being lit" style="object-position:50% 70%"><figcaption>Birthday cake moment</figcaption></figure>
       <figure class="g5 rv-up"><img src="https://images.pexels.com/photos/2291367/pexels-photo-2291367.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" loading="lazy" alt="Row of open chafing dishes with hot dishes on a marble counter"><figcaption>Hot food stations</figcaption></figure>
       <figure class="g6 rv-up d1"><img src="https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg?auto=compress&cs=tinysrgb&w=700" width="700" height="1050" loading="lazy" alt="White round tables with tall white floral centrepieces in a bright hall"><figcaption>All-white walima</figcaption></figure>
-      <figure class="rv-up d2"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=80" width="700" height="467" loading="lazy" alt="Wedding rings on blush roses and baby's breath"><figcaption>Little details</figcaption></figure>
-      <figure class="rv-up d3"><img src="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=700" width="700" height="467" loading="lazy" alt="Pink hydrangea centrepieces under glowing lanterns"><figcaption>Blush florals</figcaption></figure>
+      <figure class="g7 rv-up d2"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&h=1000&q=80" width="700" height="1000" loading="lazy" alt="Wedding rings on blush roses and baby's breath"><figcaption>Little details</figcaption></figure>
+      <figure class="g8 rv-up"><img src="https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" loading="lazy" alt="Pink hydrangea centrepieces under glowing lanterns"><figcaption>Blush florals</figcaption></figure>
     </div>
   </div>
 </section>
@@ -792,7 +799,7 @@ footer .credit{color:#F0D7B4}
 
 <!-- FINAL CTA -->
 <section class="final" aria-labelledby="fin-h">
-  <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2000&q=80" width="2000" height="1333" loading="lazy" alt="Long wedding table with flowers and candles">
+  <img src="https://images.pexels.com/photos/2306277/pexels-photo-2306277.jpeg?auto=compress&cs=tinysrgb&w=2000" width="2000" height="1333" loading="lazy" alt="Gold candle holders and white hydrangeas on a dressed banquet table">
   <div class="wrap rv-up">
     <div class="scr">your date is waiting</div>
     <h2 id="fin-h">Say yes to Heaven.</h2>
@@ -856,8 +863,9 @@ footer .credit{color:#F0D7B4}
       px.forEach(function(el){
         var r=el.parentElement.getBoundingClientRect();
         if(r.bottom<-200||r.top>vh+200)return;
-        var c=(r.top+r.height/2-vh/2)*parseFloat(el.dataset.parallax);
-        el.style.transform='translate3d(0,'+(-c).toFixed(1)+'px,0)';
+        var prog=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/(vh/2+r.height/2)));
+        var max=r.height*parseFloat(el.dataset.parallax)*0.5;
+        el.style.transform='translate3d(0,'+(-prog*max).toFixed(1)+'px,0)';
       });tick=false;
     }
     window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});run();
