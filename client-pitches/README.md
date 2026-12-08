@@ -1,0 +1,57 @@
+# Client pitches: Lahore restaurants
+
+Concept websites made as sales pitches. Each folder has `index.html` (the working demo), `desktop-hero.jpg`,
+`mobile.jpg` and `desktop-full.jpg` (screenshots to send). Prices, reviews and photos in the demos are placeholders,
+labelled as such on the page.
+
+| Brand | How to reach them | Status |
+|---|---|---|
+| Ziafat | Email info@ziafat.pk (from Graana's listing; may bounce) + WhatsApp 0345 6789104 | Gmail draft ready |
+| Butt Karahi | WhatsApp 0335 4005826, Instagram @buttkarahipakistan | Message below |
+| Cafe Aylanto | WhatsApp 0313 2952686, phone 042-35712580 | Message below |
+| Arcadian Cafe | WhatsApp 0321 9555400, Instagram | Message below |
+
+How to send on WhatsApp: send the message, then `desktop-hero.jpg` and `mobile.jpg` from that brand's folder,
+then `index.html` as a document (rename it to e.g. `ButtKarahi-website-demo.html`).
+
+---
+
+## Butt Karahi (WhatsApp 0335 4005826 / Instagram DM)
+
+Assalam o Alaikum! I'm Shehryar, a 14-year-old web designer from Lahore. Butt Karahi is one of the most famous
+karahi names in the city, but you don't have a website, so I designed one for you (screenshots attached).
+
+It lets customers order karahi on WhatsApp in one tap, shows all your branches with Google Maps directions, and
+has a franchise enquiry form so investors can reach you directly. It's also built to come up on Google when people
+search "best karahi in Lahore".
+
+Full website: PKR 50,000 one time, with your real photos, menu and domain. I can have it live in a week.
+Can I send you the demo to try on your phone?
+
+Shehryar, 0321 0077442
+
+## Cafe Aylanto (WhatsApp 0313 2952686)
+
+Assalam o Alaikum! I'm Shehryar, a 14-year-old web designer from Lahore. Cafe Aylanto has been Lahore's fine
+dining name since 1996, and I felt your website should match that, so I designed a new one (screenshots attached).
+
+Guests can reserve a table or book private dining in one tap, and the booking comes straight to your WhatsApp.
+It shows the menu, both branches (M.M. Alam Road and DHA) with directions, and works beautifully on mobile.
+
+Full website: PKR 50,000 one time, including your real photos and menu, domain set up and Google Maps connected.
+Could I send the demo to the person who handles marketing?
+
+Shehryar, 0321 0077442
+
+## Arcadian Cafe (WhatsApp 0321 9555400 / Instagram DM)
+
+Assalam o Alaikum! I'm Shehryar, a 14-year-old web designer from Lahore. I love what Arcadian has built across
+Gulberg, Packages, DHA and Emporium, so I designed a website concept for you (screenshots attached).
+
+It lets people reserve at any of the four branches in one tap, sends them to download your app, and shows the menu
+and branch directions. It's built to rank on Google for "brunch in Lahore" and to work perfectly on mobile.
+
+Full website: PKR 50,000 one time, with your real photos and menu and everything set up. Live within a week.
+Can I send you the full demo?
+
+Shehryar, 0321 0077442
