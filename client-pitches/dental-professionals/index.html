@@ -161,9 +161,9 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(1
 .collage{position:relative;aspect-ratio:1/1.02}
 .collage figure{position:absolute;overflow:hidden;border-radius:var(--r-lg);box-shadow:var(--sh-2)}
 .collage img{width:100%;height:100%;object-fit:cover}
-.c1{inset:0 18% 16% 0}
-.c2{width:46%;aspect-ratio:4/5;right:0;bottom:0;border:8px solid var(--bg)}
-.c3{width:30%;aspect-ratio:1;right:4%;top:6%;border:8px solid var(--bg)}
+.c1{inset:8% 22% 10% 0}
+.c2{width:48%;height:58%;right:0;bottom:0;border:8px solid var(--bg)}
+.c3{width:27%;height:27%;right:0;top:0;border:8px solid var(--bg)}
 .collage .badge{position:absolute;left:6%;bottom:4%;background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh-2);display:flex;gap:12px;align-items:center;max-width:250px;font-size:14px;line-height:1.35;color:var(--muted)}
 .collage .badge b{color:var(--navy);display:block;font-size:15px}
 .collage .badge .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--teal);display:grid;place-items:center;flex:none}
@@ -188,6 +188,7 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(1
 .t-body{padding:26px}
 .t-body h3{color:#fff;font-size:24px;margin-bottom:8px}
 .t-card.big h3{font-size:32px}
+.t-card.light::before{background:linear-gradient(0deg,rgba(7,26,46,.96) 0%,rgba(7,26,46,.8) 36%,rgba(7,26,46,0) 64%)}
 .t-body p{font-size:15px;color:#D3E0EA;line-height:1.5;max-width:40ch}
 .t-meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:14px}
 .t-meta b{font-weight:700;color:#fff}
@@ -230,7 +231,7 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(1
 .visit .lead{color:#BFD0DD}
 .v-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,96px);align-items:center}
 .v-photo{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sh-3)}
-.v-photo img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.v-photo img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
 .v-photo figcaption{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(7,26,46,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:16px 18px;font-size:15px;color:#E6EEF4;line-height:1.45}
 .steps{list-style:none;margin-top:44px;display:grid;gap:0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:24px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -246,10 +247,10 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(1
 .gal figure:hover img{transform:scale(1.06)}
 .gal figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);color:var(--navy);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;transform:translateY(6px);opacity:.0;transition:.4s var(--ease)}
 .gal figure:hover figcaption,.gal figure:focus-within figcaption{opacity:1;transform:none}
-.g1{grid-column:1/8;grid-row:1/3}
-.g2{grid-column:8/13;grid-row:1/2}
-.g3{grid-column:8/11;grid-row:2/3}
-.g4{grid-column:11/13;grid-row:2/3}
+.g1{grid-column:1/7;grid-row:1/3}
+.g2{grid-column:7/13;grid-row:1/2}
+.g3{grid-column:7/10;grid-row:2/3}
+.g4{grid-column:10/13;grid-row:2/3}
 
 /* reviews */
 .reviews{background:var(--mint-2)}
@@ -281,7 +282,7 @@ header.site.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(1
 .b-photo img{width:100%;height:100%;object-fit:cover}
 .form-card{background:#fff;border-radius:var(--r-xl);padding:clamp(26px,4vw,48px);box-shadow:var(--sh-3);border:1px solid var(--line);position:relative}
 .form-card h3{font-size:28px;margin-bottom:6px}
-.form-card>p{color:var(--muted);font-size:15px;margin-bottom:28px}
+.form-card h3+p{color:var(--muted);font-size:15px;margin-bottom:28px}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{margin-bottom:18px;display:flex;flex-direction:column;gap:7px}
 .field label{font-size:14px;font-weight:700;color:var(--navy)}
@@ -404,7 +405,7 @@ footer.site a:hover{color:#fff}
   .hero{min-height:auto}
   .hero-inner{grid-template-columns:1fr;padding:96px 0 40px;gap:28px}
   .hero::before{background:linear-gradient(0deg,rgba(7,26,46,.96) 0%,rgba(7,26,46,.86) 48%,rgba(7,26,46,.45) 80%,rgba(7,26,46,.3) 100%)}
-  .hero-media img{object-position:72% 50%}
+  .hero-media img{object-position:58% 78%}
   .hero h1{font-size:clamp(42px,11.5vw,64px)}
   .open-card{justify-self:stretch;width:100%}
   .scroll-cue{display:none}
@@ -598,7 +599,7 @@ footer.site a:hover{color:#fff}
         <div class="t-body"><h3>Braces &amp; aligners</h3><p>Fixed braces or clear aligners - after an orthodontic assessment.</p>
           <div class="t-meta"><span><b>Consultation first</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
       </a>
-      <a href="#book" data-treat="Implants" class="t-card big rv d2">
+      <a href="#book" data-treat="Implants" class="t-card big light rv d2">
         <img src="https://images.pexels.com/photos/6502343/pexels-photo-6502343.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="934" loading="lazy" alt="Model showing a dental implant between two natural teeth, with a crown beside it" style="object-position:70% 50%">
         <span class="t-tag">Restorative</span>
         <div class="t-body"><h3>Dental implants</h3><p>A fixed option for replacing missing teeth. Suitability is assessed with an examination and imaging before any plan is made.</p>
@@ -701,7 +702,7 @@ footer.site a:hover{color:#fff}
       <figure class="g1 rv"><img src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?auto=format&fit=crop&w=1400&q=80" width="1400" height="933" loading="lazy" alt="Dentist treating a reclined patient in a light-filled room with glass walls and greenery outside"><figcaption>Treatment room</figcaption></figure>
       <figure class="g2 rv d1"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" width="1000" height="668" loading="lazy" alt="Modern dental surgery with teal chair and white cabinets" style="object-position:70% 50%"><figcaption>Modern surgery</figcaption></figure>
       <figure class="g3 rv d2"><img src="https://images.pexels.com/photos/4687360/pexels-photo-4687360.jpeg?auto=compress&cs=tinysrgb&w=700" width="700" height="467" loading="lazy" alt="Dentist working with a magnifying dental microscope" style="object-position:60% 50%"><figcaption>Detailed work</figcaption></figure>
-      <figure class="g4 rv d3"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=600&q=80" width="600" height="600" loading="lazy" alt="Bamboo toothbrushes in a glass jar"><figcaption>Everyday care</figcaption></figure>
+      <figure class="g4 rv d3"><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&w=900&q=80" width="900" height="600" loading="lazy" alt="Gloved hand pointing at digital dental scans on a tablet"><figcaption>Digital imaging</figcaption></figure>
     </div>
   </div>
 </section>
@@ -716,17 +717,17 @@ footer.site a:hover{color:#fff}
     <div class="r-grid">
       <figure class="r-card lead-q rv">
         <svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 9.9 4.5 13.3V18h5.6v-5.4H7.3c.1-1.9 1.2-3.3 3-4.3L9.6 6Zm9.4 0c-3.1 1.3-5.1 3.9-5.1 7.3V18h5.6v-5.4h-2.8c.1-1.9 1.2-3.3 3-4.3L19 6Z"/></svg>
-        <blockquote>"I was nervous about my root canal. Everything was explained beforehand and the whole team was patient with me."</blockquote>
+        <blockquote>&ldquo;I was nervous about my root canal. Everything was explained beforehand and the whole team was patient with me.&rdquo;</blockquote>
         <footer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3-4.4 3-7.5Z" opacity=".9"/><path d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22Z" opacity=".75"/><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9l3.4-2.6Z" opacity=".6"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6Z" opacity=".85"/></svg>Google review <span class="sample">sample</span></footer>
       </figure>
       <figure class="r-card rv d1">
         <svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 9.9 4.5 13.3V18h5.6v-5.4H7.3c.1-1.9 1.2-3.3 3-4.3L9.6 6Zm9.4 0c-3.1 1.3-5.1 3.9-5.1 7.3V18h5.6v-5.4h-2.8c.1-1.9 1.2-3.3 3-4.3L19 6Z"/></svg>
-        <blockquote>"Clean clinic, on-time appointment and the fee was told to me before we started."</blockquote>
+        <blockquote>&ldquo;Clean clinic, on-time appointment and the fee was told to me before we started.&rdquo;</blockquote>
         <footer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3-4.4 3-7.5Z" opacity=".9"/><path d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22Z" opacity=".75"/><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9l3.4-2.6Z" opacity=".6"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6Z" opacity=".85"/></svg>Google review <span class="sample">sample</span></footer>
       </figure>
       <figure class="r-card rv d2">
         <svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 9.9 4.5 13.3V18h5.6v-5.4H7.3c.1-1.9 1.2-3.3 3-4.3L9.6 6Zm9.4 0c-3.1 1.3-5.1 3.9-5.1 7.3V18h5.6v-5.4h-2.8c.1-1.9 1.2-3.3 3-4.3L19 6Z"/></svg>
-        <blockquote>"Booked on WhatsApp the same day. Friendly staff and a very calm environment for my kids."</blockquote>
+        <blockquote>&ldquo;Booked on WhatsApp the same day. Friendly staff and a very calm environment for my kids.&rdquo;</blockquote>
         <footer><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3-4.4 3-7.5Z" opacity=".9"/><path d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22Z" opacity=".75"/><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9l3.4-2.6Z" opacity=".6"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6Z" opacity=".85"/></svg>Google review <span class="sample">sample</span></footer>
       </figure>
     </div>
@@ -785,7 +786,7 @@ footer.site a:hover{color:#fff}
   <div class="wrap">
     <div class="loc rv">
       <div class="loc-photo">
-        <img src="https://images.pexels.com/photos/3845653/pexels-photo-3845653.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="934" loading="lazy" alt="Dentist checking a patient's smile as she looks in a hand mirror">
+        <img src="https://images.pexels.com/photos/3845757/pexels-photo-3845757.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" loading="lazy" alt="Dentist and patient laughing together while discussing a tooth model" style="object-position:55% 40%">
         <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Gulberg, Lahore</span>
       </div>
       <div class="loc-info">
@@ -894,7 +895,7 @@ footer.site a:hover{color:#fff}
   if(!reduce){
     var px=[].slice.call(d.querySelectorAll('[data-parallax],[data-parallax-inner]')), ticking=false;
     function par(){px.forEach(function(el){var s=parseFloat(el.dataset.parallax||el.dataset.parallaxInner),r=el.getBoundingClientRect(),c=r.top+r.height/2-window.innerHeight/2;
-      if(el.dataset.parallaxInner){el.style.transform='translateY('+(-10+c*-s*.1)+'%)';}
+      if(el.dataset.parallaxInner){el.style.transform='translateY('+(Math.max(-1,Math.min(1,-c/window.innerHeight))*8).toFixed(2)+'%)';}
       else el.style.transform='translate3d(0,'+(c*-s).toFixed(1)+'px,0)';});ticking=false;}
     var hm=d.getElementById('heroMedia');
     function heroPar(){var y=window.scrollY;if(y<1200)hm.style.transform='translate3d(0,'+(y*.28).toFixed(1)+'px,0)';}
