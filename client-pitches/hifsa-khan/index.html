@@ -1,636 +1,694 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Hifsa Khan Salon — Hair, skin, nails, makeup and bridal in Lahore</title>
-<meta name="description" content="Hifsa Khan Salon: hair, skin, nails, makeup and bridal at four Lahore branches — Canal Road, Cantt, DHA Phase 4 and Johar Town.">
-<meta name="theme-color" content="#f2ece3">
+<title>Hifsa Khan Salon, Lahore | Hair, Skin, Nails, Makeup, Bridal (concept)</title>
+<meta name="description" content="Concept website for Hifsa Khan Salon: four branches in Lahore, Canal Road, Cantt, DHA Phase 4 and Johar Town. Hair, skin, nails, makeup and bridal. Book on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.pexels.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BeautySalon","name":"Hifsa Khan Salon","email":"info@hifsakhansalon.com","telephone":"+92 304 1111820","areaServed":"Lahore","priceRange":"PKR",
-"address":{"@type":"PostalAddress","streetAddress":"Building 229, FF Block, DHA Phase 4","addressLocality":"Lahore","addressCountry":"PK"},
+{"@context":"https://schema.org","@type":"BeautySalon","name":"Hifsa Khan Salon","email":"info@hifsakhansalon.com","telephone":"+92 304 1111820",
+"address":{"@type":"PostalAddress","addressLocality":"Lahore","addressCountry":"PK"},
 "department":[
-{"@type":"BeautySalon","name":"Hifsa Khan Salon — Canal Road","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Canal Road","addressLocality":"Lahore","addressCountry":"PK"}},
-{"@type":"BeautySalon","name":"Hifsa Khan Salon — Cantt","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Off Sherpao Bridge, CMA Colony, Cantt","addressLocality":"Lahore","addressCountry":"PK"}},
-{"@type":"BeautySalon","name":"Hifsa Khan Salon — DHA Phase 4","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Building 229, FF Block, DHA Phase 4","addressLocality":"Lahore","addressCountry":"PK"}},
-{"@type":"BeautySalon","name":"Hifsa Khan Salon — Johar Town","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Johar Town","addressLocality":"Lahore","addressCountry":"PK"}}]}
+{"@type":"BeautySalon","name":"Hifsa Khan Salon, Canal Road","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Canal Road","addressLocality":"Lahore","addressCountry":"PK"}},
+{"@type":"BeautySalon","name":"Hifsa Khan Salon, Cantt","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Off Sherpao Bridge, CMA Colony, Cantt","addressLocality":"Lahore","addressCountry":"PK"}},
+{"@type":"BeautySalon","name":"Hifsa Khan Salon, DHA Phase 4","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Building 229, FF Block, DHA Phase 4","addressLocality":"Lahore","addressCountry":"PK"}},
+{"@type":"BeautySalon","name":"Hifsa Khan Salon, Johar Town","telephone":"+92 304 1111820","address":{"@type":"PostalAddress","streetAddress":"Johar Town","addressLocality":"Lahore","addressCountry":"PK"}}]}
 </script>
 <style>
-:root{
-  --bone:#f2ece3; --paper:#f7f3ec; --ink:#1d1a17; --ink-2:#4f463e; --espresso:#2b1d16; --tobacco:#6f4a31;
-  --mush:#b9ab9b; --clay:#9e4f2c; --line:rgba(29,26,23,.16); --line-d:rgba(242,236,227,.18);
-  --sans:"Familjen Grotesk",ui-sans-serif,system-ui,sans-serif; --serif:"Newsreader",Georgia,serif;
-  --pad:clamp(20px,4vw,56px); --gap:clamp(14px,2vw,28px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
-body{background:var(--bone);color:var(--ink);font:400 17px/1.55 var(--sans);font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bone:#ECE5DA;--paper:#F4EFE7;--char:#1D1B19;--char2:#2A2724;--tob:#7A4124;--tob2:#5B3620;--clay:#C27A52;--sand:#D9CBB6;--mute:#5E5850;--rule:rgba(29,27,25,.22);
+--g:clamp(16px,2.2vw,32px);--hdr:64px;
+--sans:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+--mk-cursor:#1D1B19;--mk-cursor-fg:#ECE5DA;--mk-cursor-font:var(--mono)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--char);font:400 16px/1.55 var(--sans);font-variation-settings:'wdth' 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bone);padding:10px 14px;z-index:99}
+::selection{background:var(--tob);color:var(--bone)}
+:focus-visible{outline:2px solid var(--tob);outline-offset:3px}
+.on-dark :focus-visible,.dark :focus-visible{outline-color:var(--clay)}
+.skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--char);color:var(--bone);padding:10px 14px}
 .skip:focus{left:8px;top:8px}
-.wrap{max-width:1480px;margin:0 auto;padding:0 var(--pad)}
-.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.num{font-family:var(--serif);font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum"}
-.eyebrow{font:500 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
-.cap{font:italic 400 14px/1.4 var(--serif);color:var(--ink-2)}
-.ph{position:relative;overflow:hidden;background:#d8cdbf}
-.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.84) contrast(1.03)}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.num{font-family:var(--serif);font-weight:400;font-variant-numeric:tabular-nums lining-nums}
+.wrap{padding-inline:var(--g)}
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ribbon + header */
-.ribbon{background:var(--espresso);color:#e9dfd2;font:500 12px/1 var(--sans);letter-spacing:.06em;text-align:center;padding:9px 16px}
-.hdr{position:sticky;top:0;z-index:50;background:rgba(242,236,227,.97);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
-.mark{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.mark b{font:700 19px/1 var(--sans);letter-spacing:.14em}
-.mark span{font:italic 400 15px/1 var(--serif);color:var(--ink-2)}
-.nav{display:flex;gap:30px;list-style:none}
-.nav a{text-decoration:none;font-size:14px;letter-spacing:.02em;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}
-.nav a:hover{border-color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--bone);text-decoration:none;border:0;cursor:pointer;
-  font:600 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:16px 22px;min-height:48px;transition:background .2s}
-.btn:hover{background:var(--clay)}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
-.btn.sm{padding:12px 18px;min-height:44px;font-size:13px}
-.lnk{font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;cursor:pointer}
-.lnk:hover{color:var(--clay)}
+.ribbon{background:var(--char);color:var(--bone);text-align:center;padding:7px 12px;font:500 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.hdr{position:sticky;top:0;z-index:50;height:var(--hdr);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:var(--g);background:var(--bone);border-bottom:1px solid var(--rule)}
+.logo{text-decoration:none;font:800 19px/1 var(--sans);font-variation-settings:'wdth' 62;letter-spacing:.02em;text-transform:uppercase;display:flex;gap:10px;align-items:baseline}
+.logo small{font:500 10px/1 var(--mono);letter-spacing:.08em;color:var(--mute)}
+.nav{display:flex;gap:26px}
+.nav a,.ulink{text-decoration:none;font:500 13px/1 var(--sans);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover,.ulink:hover,.nav a:focus-visible,.ulink:focus-visible{background-size:100% 1px}
+.hdr .cta{justify-self:end}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 20px;border:1px solid var(--char);background:var(--char);color:var(--bone);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.01em;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--tob);border-color:var(--tob)}
+.btn .ar{display:inline-block;transition:transform .3s}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--char);color:var(--bone);border-color:var(--char)}
+.dark .btn.ghost:hover,.on-dark .btn.ghost:hover{background:var(--bone);color:var(--char);border-color:var(--bone)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:13px}
 
-/* hero */
-.hero{padding:clamp(28px,4vw,56px) 0 0}
-.hero .g{align-items:stretch}
-.h-copy{grid-column:1/7;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:28px}
-.h-meta{display:flex;justify-content:space-between;border-top:1px solid var(--ink);padding-top:12px;color:var(--ink-2)}
-h1{font:600 clamp(46px,6.6vw,108px)/.93 var(--sans);letter-spacing:-.04em;margin:clamp(36px,5vw,84px) 0 0;max-width:9.5em}
-.h-low{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-top:40px}
-.h-low p{max-width:27em;font-size:18px;color:var(--ink-2)}
-.h-low .acts{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.h-img{grid-column:7/13;position:relative}
-.h-img [data-liquid]{height:clamp(460px,calc(100svh - 296px),820px)}
-.h-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.h-img figcaption{display:flex;justify-content:space-between;margin-top:10px}
-.idx{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:clamp(20px,2.4vw,34px)}
-.idx a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px 18px 18px 0;text-decoration:none;border-right:1px solid var(--line);cursor:pointer}
-.idx a+a{padding-left:18px}.idx a:last-child{border-right:0}
-.idx .num{font-size:30px;line-height:1;color:var(--clay)}
-.idx b{font:600 18px/1.1 var(--sans);letter-spacing:-.01em}
-.idx small{grid-column:2;font-size:13px;color:var(--ink-2);margin-top:4px}
-.idx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* HERO */
+.hero{position:relative;height:calc(100svh - var(--hdr) - 28px);min-height:600px;overflow:hidden;
+--pt:9%;--pl:41%;--pw:27%;--ph:74%}
+.hero-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);padding-inline:var(--g);pointer-events:none}
+.hero-grid i{border-left:1px solid rgba(29,27,25,.08)}
+.hero-grid i:last-child{border-right:1px solid rgba(29,27,25,.08)}
+.hero-photo{position:absolute;top:var(--pt);left:var(--pl);width:var(--pw);height:var(--ph);z-index:2}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-photo figcaption{position:absolute;left:0;bottom:calc(100% + 8px);color:var(--mute);white-space:nowrap}
+.wordbox{position:absolute;inset:0;pointer-events:none}
+.wordbox.b{z-index:3;clip-path:inset(var(--pt) calc(100% - var(--pl) - var(--pw)) calc(100% - var(--pt) - var(--ph)) var(--pl))}
+.wordbox.a{z-index:1}
+.wordbox .w{position:absolute;left:0;right:0;bottom:-.2em;margin:0;text-align:center;font:900 var(--wfs,33.4vw)/.8 var(--sans);font-variation-settings:'wdth' 92;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.wordbox.a .w{color:var(--char)}
+.wordbox.b .w{color:var(--bone)}
+.mk-js:not(.mk-static) .wordbox .w span{display:inline-block;animation:rise 1.25s cubic-bezier(.2,.8,.15,1) both}
+.wordbox .w span:nth-child(2){animation-delay:.06s!important}.wordbox .w span:nth-child(3){animation-delay:.12s!important}.wordbox .w span:nth-child(4){animation-delay:.18s!important}.wordbox .w span:nth-child(5){animation-delay:.24s!important}
+@keyframes rise{from{transform:translateY(70%)}to{transform:none}}
+.hero-l{position:absolute;left:var(--g);top:9%;width:31%;z-index:4}
+.hero-l .mono{color:var(--mute);display:block;margin-bottom:22px}
+.hero h1{margin:0 0 26px;font:600 clamp(30px,3.1vw,50px)/1.02 var(--sans);font-variation-settings:'wdth' 88;letter-spacing:-.025em;max-width:13ch}
+.hero-l p{margin:0 0 28px;max-width:34ch;color:var(--char2);font-size:15px}
+.hero-r{position:absolute;right:var(--g);top:9%;width:24%;z-index:4}
+.big04{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+.big04 .num{font-size:clamp(110px,11.5vw,190px);line-height:.78;letter-spacing:-.04em}
+.big04 .mono{padding-top:10px;color:var(--mute)}
+.rooms-mini{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--char)}
+.rooms-mini li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding:9px 0;font:500 14px/1.2 var(--sans)}
+.rooms-mini li .num{font-size:18px;width:26px}
+.rooms-mini li small{margin-left:auto;font:400 11px/1 var(--mono);color:var(--mute);letter-spacing:.04em}
 
-/* sections */
-.sec{padding:clamp(80px,11vw,168px) 0}
-.mk{grid-column:1/4;display:flex;gap:14px;align-items:baseline}
-.mk .num{font-size:15px}
-h2{font:600 clamp(36px,4.6vw,72px)/.98 var(--sans);letter-spacing:-.035em}
-.house p.big{grid-column:4/13;font:400 clamp(26px,3.1vw,46px)/1.16 var(--sans);letter-spacing:-.022em;max-width:23em;text-indent:3.2em}
-.house .sig{grid-column:4/13;display:flex;gap:48px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px}
-.house .sig .num{color:var(--ink)}
+/* ticker */
+.ticker{background:var(--tob);color:var(--bone);padding:16px 0;border-block:1px solid var(--char)}
+.ticker .row{gap:0}
+.ticker span{font:800 clamp(28px,4vw,56px)/1 var(--sans);font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:.01em;padding-right:.5em;white-space:nowrap}
+.ticker span em{font:italic 400 1.05em/1 var(--serif);text-transform:none;letter-spacing:0;padding:0 .35em;color:var(--sand)}
 
-/* services index (dark) */
-.dark{background:var(--espresso);color:var(--bone)}
-.dark .cap,.dark .ink2{color:#cbbcaa}
-.svc-head{align-items:end;margin-bottom:clamp(40px,6vw,80px)}
-.svc-head h2{grid-column:4/10}
-.svc-head .mk{align-self:end;padding-bottom:10px}.svc-head p{grid-column:10/13;color:#cbbcaa;font-size:15px}
-.svc-panel{grid-column:1/6;position:sticky;top:96px;align-self:start;aspect-ratio:4/5}
-.svc-panel img{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
-.svc-panel img.on{opacity:1}
-.svc-panel figcaption{position:absolute;left:0;bottom:-30px}
-.svc-list{grid-column:7/13;list-style:none;border-top:1px solid var(--line-d)}
-.svc-list li{border-bottom:1px solid var(--line-d)}
-.svc-list a{display:grid;grid-template-columns:56px 1fr auto;gap:8px 18px;align-items:baseline;padding:26px 0 28px;text-decoration:none;cursor:pointer}
-.svc-list .num{font-size:16px;color:#cbbcaa}
-.svc-list b{font:500 clamp(34px,4vw,60px)/1 var(--sans);letter-spacing:-.03em;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s}
-.svc-list span.d{grid-column:2/3;color:#cbbcaa;font-size:15px;max-width:30em}
-.svc-list i{font:italic 400 15px/1 var(--serif);color:#cbbcaa}
-.svc-list a:hover b,.svc-list a.on b{transform:translateX(12px);color:#fff}
-.svc-list .th{display:none}
+/* section heads */
+.sec{padding:clamp(80px,11vw,160px) var(--g)}
+.shead{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:end;border-top:1px solid var(--char);padding-top:16px;margin-bottom:clamp(40px,6vw,80px)}
+.shead .idx{grid-column:1/3;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.shead h2{grid-column:3/11;text-wrap:balance;margin:0;font:700 clamp(44px,7.2vw,118px)/.9 var(--sans);font-variation-settings:'wdth' 70;letter-spacing:-.02em;text-transform:uppercase}
+.shead p{grid-column:11/13;margin:0;font-size:14px;color:var(--mute)}
+.dark .shead p,.dark .mute{color:#B4ACA2}
+.dark{background:var(--char);color:var(--bone)}
+.dark .shead{border-color:var(--bone)}
 
-/* full-bleed break */
-.bleed{position:relative;height:clamp(460px,86vh,880px);overflow:hidden;background:var(--ink)}
-.bleed img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;filter:saturate(.55) sepia(.18) brightness(.72)}
-.bleed .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,4vw,56px);color:var(--bone)}
-.bleed p.lines{font:600 clamp(40px,7.4vw,124px)/.9 var(--sans);letter-spacing:-.045em}
-.bleed p.lines span{display:block}
-.bleed .cap{color:#e4d9cb;margin-top:24px;display:flex;justify-content:space-between;border-top:1px solid rgba(242,236,227,.35);padding-top:12px}
+/* house */
+.house{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.house .fill{grid-column:3/11;margin:0;font:500 clamp(26px,3.3vw,52px)/1.12 var(--sans);font-variation-settings:'wdth' 85;letter-spacing:-.02em}
+.facts{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);margin-top:clamp(50px,7vw,100px);border-top:1px solid var(--rule)}
+.fact{padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.fact .num{font-size:clamp(64px,7vw,110px);line-height:.8}
+.fact p{margin:6px 0 0;font-size:14px;max-width:24ch}
+.fact .mono{display:block;color:var(--mute);margin-bottom:6px}
+.plan{grid-column:1/13;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);margin-top:clamp(50px,7vw,100px);align-items:end}
+.plan svg{grid-column:1/9;width:100%;height:auto;color:var(--char)}
+.plan .cap{grid-column:9/13;font-size:14px;color:var(--mute);position:relative}
+.stamp{width:150px;height:150px;margin-bottom:26px;color:var(--tob)}
+.stamp text{font:500 10.5px var(--mono);letter-spacing:2.4px;text-transform:uppercase;fill:currentColor}
+
+/* services stack */
+.stack{display:block}
+.card{position:sticky;top:calc(var(--hdr) + 18px);height:calc(100svh - var(--hdr) - 40px);min-height:520px;max-height:860px;margin-bottom:28px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);padding:clamp(20px,2.6vw,40px);border:1px solid var(--char);overflow:hidden}
+.card:last-child{margin-bottom:0}
+.card.c1{background:var(--paper)}
+.card.c2{background:var(--sand)}
+.card.c3{background:var(--clay)}
+.card.c4{background:var(--char);color:var(--bone);border-color:var(--char)}
+.card.c5{background:var(--tob2);color:var(--bone);border-color:var(--tob2)}
+.card .meta{grid-column:1/7;display:flex;flex-direction:column;min-height:0}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid currentColor;padding-bottom:12px}
+.card .top .num{font-size:clamp(70px,8vw,130px);line-height:.75}
+.card h3{margin:auto 0 14px;font:800 clamp(60px,9.5vw,156px)/.82 var(--sans);font-variation-settings:'wdth' 62;letter-spacing:-.01em;text-transform:uppercase}
+.card .lede{margin:0 0 20px;max-width:40ch;font-size:15px}
+.card ul{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid currentColor}
+.card li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid rgba(128,118,106,.45);font-size:14px}
+.card li .dots{flex:1;border-bottom:1px dotted currentColor;opacity:.55;transform:translateY(-4px)}
+.card li .num{font-size:20px}
+.card .ph{grid-column:7/13;position:relative;overflow:hidden;min-height:0;display:block}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card .ph:hover img{transform:scale(1.04)}
+.card .ph .mono{position:absolute;left:12px;bottom:12px;background:var(--bone);color:var(--char);padding:5px 8px}
+.card .acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.card .acts .mono{opacity:.8}
+.c4 .btn,.c5 .btn{background:var(--bone);color:var(--char);border-color:var(--bone)}
+.c4 .btn:hover,.c5 .btn:hover{background:var(--clay);border-color:var(--clay);color:var(--char)}
+
+/* rooms hscroll */
+.rooms{background:var(--char);color:var(--bone);overflow:hidden;position:relative}
+.rooms .mk-track{height:100svh;align-items:stretch;padding:calc(var(--hdr) + 28px) var(--g) 32px;gap:var(--g)}
+.panel{flex:0 0 auto;height:100%;display:grid}
+.panel.intro{width:min(34vw,520px);align-content:space-between;padding-right:var(--g);border-right:1px solid rgba(236,229,218,.3)}
+.panel.intro h2{margin:0;font:800 clamp(64px,8.6vw,150px)/.84 var(--sans);font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:-.01em}
+.panel.intro p{margin:0;max-width:30ch;color:#C9C1B6;font-size:15px}
+.panel.room{width:min(74vw,1180px);grid-template-columns:1.35fr 1fr;gap:var(--g)}
+.room .ph{position:relative;overflow:hidden;display:block;height:100%}
+.room .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.room .ph:hover img{transform:scale(1.05)}
+.room .info{display:flex;flex-direction:column;border-top:1px solid var(--bone);padding-top:14px}
+.room .info .hd{display:flex;justify-content:space-between;color:#C9C1B6}
+.room .info .num.n{font-size:clamp(110px,12vw,200px);line-height:.8;margin:18px 0 0;color:var(--clay)}
+.room h3{margin:auto 0 10px;font:800 clamp(44px,5vw,84px)/.86 var(--sans);font-variation-settings:'wdth' 62;text-transform:uppercase}
+.room address{font-style:normal;color:#D8D0C5;margin-bottom:12px;font-size:15px;max-width:30ch}
+.room dl{margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:13px;border-top:1px solid rgba(236,229,218,.25);padding-top:12px}
+.room dt{font:500 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#B4ACA2}
+.room dd{margin:0}
+.room .acts{display:flex;gap:10px;flex-wrap:wrap}
+.room .btn{background:var(--bone);color:var(--char);border-color:var(--bone)}
+.room .btn:hover{background:var(--clay);border-color:var(--clay)}
+.room .btn.ghost{background:transparent;color:var(--bone);border-color:rgba(236,229,218,.6)}
+.room .btn.ghost:hover{background:var(--bone);color:var(--char)}
 
 /* bridal */
-.br-imgs{grid-column:1/7;position:relative;padding-bottom:120px}
-.br-main{aspect-ratio:4/5.3;width:86%}
-.br-small{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1/1;border:10px solid var(--bone);border-width:10px 0 0 10px}
-.br-copy{grid-column:8/13;padding-top:12px}
-.br-copy h2{margin:22px 0 26px}
-.br-copy .lede{color:var(--ink-2);font-size:18px;max-width:30em}
-.steps{list-style:none;margin-top:44px;border-top:1px solid var(--ink)}
-.steps li{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;padding:20px 0 22px;border-bottom:1px solid var(--line)}
-.steps .num{font-size:20px;color:var(--clay);grid-row:span 2}
-.steps b{font:600 20px/1.2 var(--sans);letter-spacing:-.01em}
-.steps p{color:var(--ink-2);font-size:16px}
-.br-copy .acts{margin-top:36px;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
-
-/* lookbook */
-.look{padding:clamp(70px,9vw,140px) 0 clamp(70px,9vw,120px);border-top:1px solid var(--line)}
-.look-head{align-items:end;margin-bottom:40px}
-.look-head h2{grid-column:4/10}
-.look-head p{grid-column:10/13}
-.reel{overflow:hidden}
-.reel>div{display:flex;gap:var(--gap);padding-left:var(--pad)}
-.reel figure{flex:none}
-.reel .ph{height:clamp(300px,34vw,470px)}
-.reel figure.p .ph{aspect-ratio:3/4}.reel figure.l .ph{aspect-ratio:4/3}.reel figure.s .ph{aspect-ratio:1/1}
-.reel figcaption{display:flex;gap:12px;margin-top:10px;font-size:13px;color:var(--ink-2)}
-.reel figcaption .num{color:var(--ink)}
+.bridal{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.bridal .left{grid-column:1/5}
+.bridal .left .sticky{position:sticky;top:calc(var(--hdr) + 40px)}
+.bridal .left h3{margin:0 0 18px;font:italic 400 clamp(40px,4.6vw,76px)/.95 var(--serif);letter-spacing:-.01em}
+.bridal .left p{margin:0 0 26px;max-width:34ch;color:var(--mute)}
+.bridal ol{grid-column:6/13;list-style:none;margin:0;padding:0;counter-reset:s}
+.bridal li{display:grid;grid-template-columns:90px 1fr auto;gap:var(--g);padding:26px 0;border-top:1px solid var(--char);align-items:baseline}
+.bridal li:last-child{border-bottom:1px solid var(--char)}
+.bridal li .num{font-size:52px;line-height:.8;color:var(--tob)}
+.bridal li h4{margin:0 0 8px;font:700 clamp(24px,2.4vw,36px)/1 var(--sans);font-variation-settings:'wdth' 75;text-transform:uppercase}
+.bridal li p{margin:0;max-width:46ch;color:var(--char2);font-size:15px}
+.bridal li .when{color:var(--mute);text-align:right;white-space:nowrap}
+.tl{grid-column:1/13;margin-top:clamp(50px,7vw,90px);width:100%;height:auto;color:var(--char)}
+.tl text{font:500 11px var(--mono);letter-spacing:1px;text-transform:uppercase;fill:currentColor}
+.tl .s{font:400 30px var(--serif);letter-spacing:0;text-transform:none}
 
 /* menu */
-.menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.menu-head{align-items:end;padding-bottom:28px;border-bottom:3px double var(--ink);margin-bottom:56px}
-.menu-head h2{grid-column:4/9;font-size:clamp(56px,8vw,132px);letter-spacing:-.05em;line-height:.85}
-.menu-head p{grid-column:9/13;color:var(--ink-2);font-size:15px}
-.menu-head p b{display:block;color:var(--ink);font:600 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
-.cols{columns:2;column-gap:clamp(40px,7vw,120px)}
-.cat{break-inside:avoid;margin-bottom:54px}
-.cat h3{display:flex;justify-content:space-between;align-items:baseline;font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:6px}
-.cat h3 .num{font:italic 400 15px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink-2)}
-.row{display:flex;align-items:baseline;gap:10px;padding:11px 0}
-.row span{font-size:17px}
-.row em{font:italic 400 14px/1 var(--serif);color:var(--ink-2)}
-.row i{flex:1;border-bottom:1px dotted rgba(29,26,23,.45);transform:translateY(-4px);min-width:24px}
-.row .num{font-size:18px;white-space:nowrap}
-.row .num small{font:italic 400 13px var(--serif);color:var(--ink-2);margin-right:5px}
-.menu-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;color:var(--ink-2);font-size:14px}
+.menu{background:var(--paper);border:1px solid var(--char);padding:clamp(22px,3.4vw,56px);position:relative}
+.menu-hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-bottom:3px double var(--char);padding-bottom:16px;margin-bottom:32px;gap:16px}
+.menu-hd .t{text-align:center;font:italic 400 clamp(44px,5vw,80px)/.9 var(--serif)}
+.menu-hd .r{text-align:right}
+.tag{display:inline-block;border:1px solid var(--tob);color:var(--tob);padding:5px 9px}
+.menu-cols{columns:2;column-gap:clamp(30px,5vw,80px);column-rule:1px solid var(--rule)}
+.mgroup{break-inside:avoid;margin-bottom:34px}
+.mgroup h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font:800 26px/1 var(--sans);font-variation-settings:'wdth' 62;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--char);padding-bottom:8px}
+.mgroup h3 .num{font-style:italic;font-size:22px;color:var(--tob);text-transform:none}
+.mrow{display:flex;align-items:baseline;gap:8px;padding:8px 4px;font-size:15px;transition:background .2s}
+.mrow:hover{background:rgba(194,122,82,.14)}
+.mrow .d{flex:1;border-bottom:1.5px dotted rgba(29,27,25,.45);transform:translateY(-4px);min-width:20px}
+.mrow .p{font-family:var(--serif);font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow .p small{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:6px}
+.menu-ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--char);padding-top:18px;margin-top:8px;font-size:13px;color:var(--mute)}
 
-/* branches */
-.branches{background:var(--ink);color:var(--bone)}
-.branches .mk{color:#cbbcaa}
-.b-h{grid-column:4/12}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-d);margin-top:clamp(32px,4vw,56px)}
-.tab{background:none;border:0;border-right:1px solid var(--line-d);text-align:left;padding:22px 20px 26px 0;cursor:pointer;color:#a39787;transition:color .25s}
-.tab+.tab{padding-left:20px}.tab:last-child{border-right:0}
-.tab .num{display:block;font-size:clamp(56px,9vw,148px);line-height:.85;letter-spacing:-.03em}
-.tab b{display:block;font:500 18px/1.2 var(--sans);margin-top:14px;color:inherit}
-.tab[aria-selected=true]{color:var(--bone)}
-.tab[aria-selected=true] .num{color:#d98a62}
-.tab:hover{color:#d9cfc2}
-.tab-bar{height:2px;background:var(--line-d);position:relative;margin-bottom:clamp(36px,5vw,64px)}
-.tab-bar span{position:absolute;left:0;top:0;height:2px;width:25%;background:var(--bone);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.panel{align-items:start}
-.panel .ph{grid-column:1/7;aspect-ratio:4/3}
-.panel .ph img{filter:grayscale(1) contrast(1.05) brightness(.92)}
-.p-body{grid-column:8/13}
-.p-body h3{font:600 clamp(30px,3.4vw,50px)/1 var(--sans);letter-spacing:-.03em;margin:14px 0 22px}
-.p-body dl{display:grid;grid-template-columns:110px 1fr;border-top:1px solid var(--line-d)}
-.p-body dt,.p-body dd{padding:14px 0;border-bottom:1px solid var(--line-d);font-size:16px}
-.p-body dt{color:#b8aa99;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding-top:17px}
-.p-body .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn.lt{background:var(--bone);color:var(--ink)}
-.btn.lt:hover{background:#d98a62}
-.btn.gh{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px rgba(242,236,227,.5)}
-.btn.gh:hover{background:rgba(242,236,227,.08)}
-.fade{animation:fd .45s ease both}
-@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* booking */
-.bk-copy{grid-column:1/6}
-.bk-copy h2{margin:22px 0 24px}
-.bk-copy p{color:var(--ink-2);max-width:26em}
-.contact{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
-.contact li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
-.contact li span{color:var(--ink-2);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.contact a{text-decoration:none}.contact a:hover{color:var(--clay)}
-form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;border-top:1px solid var(--ink);padding-top:28px}
+/* book */
+.book{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.book .side{grid-column:1/5}
+.book .side h3{margin:0 0 18px;font:italic 400 clamp(40px,4.4vw,72px)/.95 var(--serif)}
+.book .side p{color:#C9C1B6;max-width:34ch}
+.contact{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid rgba(236,229,218,.3)}
+.contact li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(236,229,218,.3);font-size:15px;flex-wrap:wrap}
+.contact .mono{color:#B4ACA2}
+.contact a{text-decoration:none}
+form.bf{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:22px var(--g)}
 .f{display:flex;flex-direction:column;gap:8px}
-.f.full{grid-column:1/-1}
-label{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-input,select{background:transparent;border:0;border-bottom:1px solid rgba(29,26,23,.5);padding:12px 0;font-size:18px;border-radius:0;min-height:48px;-webkit-appearance:none;appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d1a17' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:24px}
-input:focus,select:focus{outline:0;border-bottom:2px solid var(--clay)}
-.err{font-size:13px;color:#9b2c1c;min-height:0}
-.f.bad input,.f.bad select{border-bottom-color:#9b2c1c}
-.f-end{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
-.f-end p{font-size:14px;color:var(--ink-2);max-width:26em}
-.ok{grid-column:7/13;border-top:1px solid var(--ink);padding-top:28px;display:none}
-.ok h3{font:600 34px/1.05 var(--sans);letter-spacing:-.025em;margin-bottom:14px}
-.ok p{color:var(--ink-2);margin-bottom:22px}
-.done form{display:none}.done .ok{display:block}
+.f.full{grid-column:1/3}
+.f label{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#D8D0C5}
+.f input,.f select{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;padding:12px 2px;background:transparent;border:0;border-bottom:1px solid rgba(236,229,218,.55);color:var(--bone);font:500 17px/1.2 var(--sans);border-radius:0}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ECE5DA' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px}
+.f select option{color:#1D1B19}
+.f input::placeholder{color:#8E867C}
+.f input:focus,.f select:focus{outline:none;border-bottom:2px solid var(--clay)}
+.f input:focus-visible,.f select:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.f input[type=date]{color-scheme:dark}
+.f .err{display:none;color:#F0A882;font-size:13px}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select{border-bottom-color:#F0A882}
+.seg{display:flex;border:1px solid rgba(236,229,218,.55)}
+.seg label{flex:1;text-align:center;cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:14px 6px;font:500 14px/1 var(--sans);text-transform:none;letter-spacing:0;color:var(--bone)}
+.seg label+label{border-left:1px solid rgba(236,229,218,.55)}
+.seg input:checked+span{background:var(--bone);color:var(--char)}
+.seg input:focus-visible+span{outline:2px solid var(--clay);outline-offset:-4px}
+.form-ft{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.form-ft p{margin:0;font-size:13px;color:#B4ACA2;max-width:36ch}
+.bf .btn{background:var(--clay);color:var(--char);border-color:var(--clay);min-height:54px;padding:0 26px}
+.bf .btn:hover{background:var(--bone);border-color:var(--bone)}
+.ok{grid-column:6/13;display:none;border:1px solid var(--bone);padding:clamp(24px,3vw,44px)}
+.ok.show{display:block}
+.ok h3{margin:0 0 12px;font:italic 400 48px/1 var(--serif)}
+.ok p{color:#D8D0C5;max-width:44ch}
+.ok .btn{background:var(--bone);color:var(--char);border-color:var(--bone)}
 
 /* faq */
-.faq{border-top:1px solid var(--line)}
-.faq-list{grid-column:4/13;border-top:1px solid var(--ink)}
-.faq-list details{border-bottom:1px solid var(--line)}
-.faq-list summary{list-style:none;display:grid;grid-template-columns:52px 1fr 24px;align-items:baseline;gap:12px;padding:24px 0;cursor:pointer;font:500 clamp(19px,1.8vw,24px)/1.25 var(--sans);letter-spacing:-.01em}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary .num{font-size:15px;color:var(--ink-2)}
-.faq-list summary svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;transition:transform .3s}
-.faq-list details[open] summary svg{transform:rotate(45deg)}
-.faq-list details p{padding:0 36px 26px 64px;color:var(--ink-2);max-width:44em}
+.faq{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.faq .list{grid-column:3/13}
+.faq details{border-top:1px solid var(--char)}
+.faq details:last-child{border-bottom:1px solid var(--char)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px 1fr 30px;gap:16px;align-items:baseline;padding:22px 0;font:600 clamp(19px,1.9vw,28px)/1.15 var(--sans);font-variation-settings:'wdth' 85;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .num{font-size:28px;color:var(--tob);font-weight:400}
+.faq summary i{font-style:normal;justify-self:end;transition:transform .3s;font:300 30px/1 var(--sans)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq summary:hover span:not(.num){color:var(--tob)}
+.faq details p{margin:0 0 26px 76px;max-width:60ch;color:var(--char2)}
 
 /* footer */
-footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px) 0 28px;overflow:hidden}
-.f-cols{row-gap:36px}
-.f-cols>div{grid-column:span 3;font-size:15px}
-.f-cols h4{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#b8aa99;margin-bottom:16px}
-.f-cols ul{list-style:none}.f-cols li{padding:3px 0}
-.f-cols a{text-decoration:none}.f-cols a:hover{text-decoration:underline}
-.f-word{font:700 clamp(64px,15.4vw,250px)/.8 var(--sans);letter-spacing:-.06em;margin:clamp(50px,7vw,100px) 0 26px;white-space:nowrap;color:#efe6da}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line-d);padding-top:18px;font-size:13px;color:#cbbcaa}
+footer{background:var(--char);color:var(--bone);overflow:hidden;position:relative;padding:clamp(60px,8vw,110px) var(--g) 0}
+.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);border-top:1px solid rgba(236,229,218,.35);padding-top:18px;position:relative;z-index:2}
+.fcol{grid-column:span 3;font-size:14px}
+.fcol .mono{color:#B4ACA2;display:block;margin-bottom:12px}
+.fcol ul{list-style:none;margin:0;padding:0}
+.fcol li{padding:4px 0}
+.fcol a{text-decoration:none}
+.credit{grid-column:1/13;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:14px;border-top:1px solid rgba(236,229,218,.2);font-size:13px;color:#B4ACA2}
+.f04{font:400 46vw/.72 var(--serif);letter-spacing:-.05em;color:var(--tob);margin:30px 0 -6vw -1vw;white-space:nowrap;user-select:none;position:relative}
+.f04 span{position:absolute;right:2vw;top:2vw;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#B4ACA2;width:22ch;text-align:right;white-space:normal}
 
 /* responsive */
-@media (max-width:1100px){
+@media (max-width:1000px){
   .nav{display:none}
-  .h-copy{grid-column:1/-1;padding-bottom:0}
-  h1{margin-top:44px;max-width:none}
-  .h-low{grid-template-columns:1fr;gap:24px;margin-top:26px}
-  .h-img{grid-column:1/-1;margin-top:34px}
-  .h-img [data-liquid]{height:auto;min-height:0;aspect-ratio:4/5}
-  .mk{grid-column:1/-1;margin-bottom:22px}
-  .house p.big,.house .sig{grid-column:1/-1}
-  .svc-head h2,.svc-head p{grid-column:1/-1}.svc-head p{margin-top:16px}
-  .svc-panel{display:none}.svc-list{grid-column:1/-1}
-  .svc-list a{grid-template-columns:40px 1fr 76px}
-  .svc-list .th{display:block;grid-row:1/3;grid-column:3;width:76px;height:96px}
-  .svc-list i{display:none}
-  .br-imgs,.br-copy{grid-column:1/-1}.br-copy{margin-top:40px}
-  .look-head h2,.look-head p{grid-column:1/-1}.look-head p{margin-top:12px}
-  .menu-head h2,.menu-head p{grid-column:1/-1}.menu-head p{margin-top:18px}
-  .cols{columns:1}
-  .panel .ph,.p-body,.b-h{grid-column:1/-1}.p-body{margin-top:28px}
-  .bk-copy,form,.ok{grid-column:1/-1}form{margin-top:44px}
-  .faq-list{grid-column:1/-1}
-  .f-cols>div{grid-column:span 6}
+  .hdr{grid-template-columns:1fr auto}
+  .hero{height:max(660px,calc(100svh - var(--hdr) - 26px));min-height:0;--pt:40%;--pl:24%;--pw:70%;--ph:57%}
+  .wordbox .w{bottom:-.09em}
+  .hero-grid{grid-template-columns:repeat(4,1fr)}
+  .hero-grid i:nth-child(n+5){display:none}
+  .hero-l{left:var(--g);right:var(--g);top:22px;width:auto}
+  .hero-l .mono{margin-bottom:12px;font-size:10px}
+  .hero h1{font-size:clamp(34px,10vw,52px);margin-bottom:14px;max-width:12ch}
+  .hero-l p{display:none}
+  .hero-photo figcaption{display:none}
+  .hero-r{left:var(--g);right:auto;top:40%;width:20%}
+  .big04{flex-direction:column;gap:6px}
+  .big04 .num{font-size:15vw}
+  .big04 .mono{padding:0;font-size:9.5px}
+  .rooms-mini{display:none}
+  .shead{grid-template-columns:1fr;gap:12px}
+  .shead .idx,.shead h2,.shead p{grid-column:1}
+  .house .fill{grid-column:1/13}
+  .facts{grid-template-columns:1fr}
+  .plan svg,.plan .cap{grid-column:1/13}
+  .card{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:16px;height:calc(100svh - var(--hdr) - 30px);min-height:0;top:calc(var(--hdr) + 12px)}
+  .card .meta,.card .ph{grid-column:1}
+  .card .ph{order:-1;height:100%}
+  .card .top .num{font-size:56px}
+  .card h3{margin:10px 0 8px;font-size:clamp(52px,15vw,84px)}
+  .card .lede{font-size:14px;margin-bottom:10px}
+  .card ul{margin-bottom:12px}
+  .card li{padding:6px 0;font-size:13px}
+  .card li:nth-child(3){display:none}
+  .card .top{padding-bottom:8px}
+  .panel.intro{width:78vw}
+  .panel.room{width:85vw;grid-template-columns:1fr;grid-template-rows:38% 1fr;gap:14px}
+  .room .info .num.n{display:none}
+  .room h3{margin:4px 0 8px;font-size:clamp(44px,13vw,64px)}
+  .room address{font-size:14px}
+  .room dl{margin-bottom:14px}
+  .bridal .left,.bridal ol{grid-column:1/13}
+  .tl{display:none}
+  .bridal .left .sticky{position:static}
+  .bridal li{grid-template-columns:56px 1fr;padding:20px 0}
+  .bridal li .when{grid-column:2;text-align:left}
+  .bridal li .num{font-size:40px}
+  .menu-hd{grid-template-columns:1fr;text-align:left}
+  .menu-hd .t{text-align:left}
+  .menu-hd .r{text-align:left}
+  .menu-cols{columns:1}
+  .book .side,form.bf,.ok{grid-column:1/13}
+  form.bf{grid-template-columns:1fr}
+  .f.full,.form-ft{grid-column:1}
+  .faq .list{grid-column:1/13}
+  .faq summary{grid-template-columns:40px 1fr 24px;gap:10px}
+  .faq details p{margin-left:50px}
+  .fcol{grid-column:span 6}
+  .f04{font-size:62vw}
+  .f04 span{position:static;display:block;text-align:left;margin-bottom:20px;width:auto}
 }
-@media (max-width:640px){
-  body{font-size:16px}
-  .ribbon{font-size:11px;padding:8px 12px}
-  .hdr .wrap{height:58px}
-  .mark span{display:none}
-  .h-meta span:last-child{display:none}
-  .h-copy,.h-copy>div:first-child{display:contents}
-  .hero .g{display:flex;flex-direction:column}
-  .h-meta{order:1}h1{order:2}.h-img{order:3;margin-top:28px}.h-low{order:4;margin-top:28px}
-  .h-img [data-liquid]{aspect-ratio:5/6}
-  h1{font-size:clamp(44px,12.4vw,60px);margin-top:34px}
-  .h-low p{font-size:17px}
-  .idx{grid-template-columns:1fr 1fr}
-  .idx a,.idx a+a{padding:16px 12px 18px 0}
-  .idx a:nth-child(2n){padding-left:14px;border-right:0}
-  .idx a:nth-child(n+3){border-top:1px solid var(--line)}
-  .idx .num{font-size:24px}.idx b{font-size:16px}
-  .house p.big{text-indent:0}
-  .house .sig{flex-direction:column;gap:6px}
-  .br-imgs{padding-bottom:80px}
-  .tabs{grid-template-columns:repeat(4,1fr)}
-  .tab,.tab+.tab{padding:14px 6px 16px 8px}
-  .tab .num{font-size:44px}.tab b{font-size:13px;margin-top:8px}
-  .p-body dl{grid-template-columns:92px 1fr}
-  form{grid-template-columns:1fr}
-  .faq-list summary{grid-template-columns:34px 1fr 20px}
-  .faq-list details p{padding:0 8px 22px 46px}
-  .f-cols>div{grid-column:1/-1}
-  .row span{font-size:16px}
+@media (max-width:520px){
+  .ribbon{font-size:10px}
+  .logo small{display:none}
+  .hdr .btn{min-height:40px;padding:0 14px;font-size:13px}
+  .fcol{grid-column:1/13}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.wordbox .w span{animation:none!important}}
 </style>
 </head>
-<body>
+<body data-cursor>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon">Concept redesign by Shehryar - not the official website</div>
+<div class="ribbon" role="note">Concept redesign by Shehryar - not the official website</div>
 <header class="hdr">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Hifsa Khan Salon, home"><b>HIFSA KHAN</b><span>Salon, Lahore</span></a>
-    <nav aria-label="Main"><ul class="nav">
-      <li><a href="#services">Services</a></li><li><a href="#bridal">Bridal</a></li><li><a href="#menu">Prices</a></li><li><a href="#branches">Branches</a></li><li><a href="#faq">Questions</a></li>
-    </ul></nav>
-    <a class="btn sm" href="#book">Book</a>
-  </div>
+  <a class="logo" href="#top" aria-label="Hifsa Khan Salon, top of page">Hifsa Khan <small>Salon / Lahore</small></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#rooms">Branches</a><a href="#bridal">Bridal</a><a href="#menu">Prices</a><a href="#faq">Questions</a>
+  </nav>
+  <a class="btn sm cta" href="#book">Book a chair <span class="ar" aria-hidden="true">&rarr;</span></a>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="g">
-      <div class="h-copy">
-        <div>
-          <div class="h-meta eyebrow"><span>Hair / Skin / Nails / Makeup / Bridal</span><span>Lahore</span></div>
-          <h1 data-split>Four rooms in Lahore. One standard of finish.</h1>
-        </div>
-        <div class="h-low">
-          <p>Cuts that grow out well, skin work that shows up in daylight, and brides who still look like themselves at the rukhsati.</p>
-          <div class="acts">
-            <a class="btn" href="#book" data-magnet>Book an appointment <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-            <a class="lnk" href="#menu">Read the price menu</a>
-          </div>
-        </div>
-      </div>
-      <figure class="h-img">
-        <div data-liquid data-liquid-strength=".8" style="position:relative;overflow:hidden">
-          <img crossorigin="anonymous" src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=1400&q=80" width="1600" height="2400" fetchpriority="high" alt="A woman in an embroidered kurta and green dupatta with a gold maang tikka and jhumkay" style="object-position:50% 30%">
-        </div>
-        <figcaption class="cap"><span>Fig. 01 &mdash; Mehndi, the guest look.</span><span>Placeholder photograph</span></figcaption>
-      </figure>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wordbox a" aria-hidden="true"><p class="w"><span>H</span><span>I</span><span>F</span><span>S</span><span>A</span></p></div>
+  <div class="hero-l">
+    <span class="mono" data-scramble>Hair / Skin / Nails / Makeup / Bridal</span>
+    <h1 data-split>Four rooms in Lahore. One standard of finish.</h1>
+    <p data-reveal=".2">Cuts that grow out well, skin work that shows up in daylight, and brides who still look like themselves at the rukhsati.</p>
+    <a class="btn" href="#book" data-magnet>Book on WhatsApp <span class="ar" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <figure class="hero-photo" style="margin:0">
+    <div data-liquid data-liquid-strength="1.2" style="position:relative;overflow:hidden;width:100%;height:100%">
+      <img crossorigin="anonymous" src="https://images.pexels.com/photos/3065170/pexels-photo-3065170.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/3065170/pexels-photo-3065170.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/3065170/pexels-photo-3065170.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="(max-width:1000px) 92vw, 30vw" width="1600" height="1067" alt="A stylist pinning rolled sections of a client's hair into a set" fetchpriority="high">
     </div>
-    <nav class="idx" aria-label="Branches">
-      <a href="#branches" data-go="0"><span class="num">01</span><b>Canal Road</b><small>Lahore</small></a>
-      <a href="#branches" data-go="1"><span class="num">02</span><b>Cantt</b><small>Off Sherpao Bridge</small></a>
-      <a href="#branches" data-go="2"><span class="num">03</span><b>DHA Phase 4</b><small>Building 229, FF Block</small></a>
-      <a href="#branches" data-go="3"><span class="num">04</span><b>Johar Town</b><small>Lahore</small></a>
-    </nav>
+    <figcaption class="mono">Fig. 01 &mdash; The set, before the pins come out</figcaption>
+  </figure>
+  <div class="wordbox b" aria-hidden="true"><p class="w"><span>H</span><span>I</span><span>F</span><span>S</span><span>A</span></p></div>
+  <div class="hero-r">
+    <div class="big04"><span class="num">04</span><span class="mono">Branches<br>across<br>Lahore</span></div>
+    <ol class="rooms-mini">
+      <li><span class="num">01</span>Canal Road<small>Lahore</small></li>
+      <li><span class="num">02</span>Cantt<small>CMA Colony</small></li>
+      <li><span class="num">03</span>DHA Phase 4<small>FF Block</small></li>
+      <li><span class="num">04</span>Johar Town<small>Lahore</small></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec house" aria-label="The house">
-  <div class="wrap g">
-    <div class="mk eyebrow"><span class="num">(01)</span><span>The house</span></div>
-    <p class="big" data-reveal>We don&rsquo;t rush a base. We don&rsquo;t give every bride the same face. A blow-dry should still move at midnight, and a nikkah look should still feel like you when the photographs come out twenty years later.</p>
-    <div class="sig" data-reveal=".1"><span><span class="num">Five</span> disciplines under one roof</span><span><span class="num">Four</span> branches across Lahore</span><span>One number for all of them</span></div>
-  </div>
-</section>
+<div class="ticker" data-velocity="38" aria-hidden="true">
+  <div class="row"><span>Canal Road<em>&amp;</em></span><span>Cantt<em>&amp;</em></span><span>DHA Phase 4<em>&amp;</em></span><span>Johar Town<em>&amp;</em></span><span>Canal Road<em>&amp;</em></span><span>Cantt<em>&amp;</em></span><span>DHA Phase 4<em>&amp;</em></span><span>Johar Town<em>&amp;</em></span></div>
+</div>
 
-<section class="sec dark" id="services">
-  <div class="wrap">
-    <div class="g svc-head">
-      <div class="mk eyebrow ink2"><span class="num">(02)</span><span>Services</span></div>
-      <h2 data-split>What happens in the chair.</h2>
-      <p>Five departments. Each has its own people, its own tools and its own page in the menu below.</p>
+<section class="sec" aria-labelledby="h-house">
+  <div class="shead"><span class="idx">(01) The house</span><h2 id="h-house" data-split>No rush on a base</h2><p>What we hold every branch to, whichever chair you sit in.</p></div>
+  <div class="house">
+    <p class="fill" data-fill>We don&rsquo;t rush a base. We don&rsquo;t give every bride the same face. A blow-dry should still move at midnight, and a nikkah look should still feel like you when the photographs come out twenty years later.</p>
+    <div class="facts" data-stagger>
+      <div class="fact"><span class="num">05</span><div><span class="mono">Disciplines</span><p>Hair, skin, nails, makeup and bridal, under one roof.</p></div></div>
+      <div class="fact"><span class="num">04</span><div><span class="mono">Branches</span><p>Canal Road, Cantt, DHA Phase 4 and Johar Town.</p></div></div>
+      <div class="fact"><span class="num">01</span><div><span class="mono">Number</span><p>One WhatsApp line for all four: 0304 1111820.</p></div></div>
     </div>
-    <div class="g">
-      <figure class="svc-panel ph" aria-hidden="true">
-        <img class="on" src="https://images.pexels.com/photos/1444441/pexels-photo-1444441.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" width="1600" height="1067" loading="lazy" style="object-position:60% 50%">
-        <img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" width="1600" height="1067" loading="lazy" style="object-position:58% 50%">
-        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80" alt="" width="1600" height="1067" loading="lazy" style="object-position:55% 50%">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80" alt="" width="1600" height="2400" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80" alt="" width="1600" height="1067" loading="lazy" style="object-position:62% 50%">
-      </figure>
-      <ol class="svc-list" data-stagger>
-        <li><a href="#bridal" data-i="0"><span class="num">01</span><b>Bridal</b><i>Mehndi to walima</i><span class="d">Three events, three looks, planned together after a proper trial.</span><img class="th ph" src="https://images.pexels.com/photos/1444441/pexels-photo-1444441.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Hennaed hands with stacked gold and red bangles" width="300" height="200" loading="lazy" style="object-fit:cover"></a></li>
-        <li><a href="#m-hair" data-i="1"><span class="num">02</span><b>Hair</b><i>Cut, colour, care</i><span class="d">Precision cuts, colour that suits Pakistani skin tones, keratin and repair work.</span><img class="th ph" src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=300" alt="A stylist setting long hair into soft curls" width="300" height="200" loading="lazy" style="object-fit:cover"></a></li>
-        <li><a href="#m-skin" data-i="2"><span class="num">03</span><b>Skin</b><i>Facials, polishing</i><span class="d">Facials and treatments planned around your skin, not around a package.</span><img class="th ph" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=300&q=70" alt="A clay mask being brushed onto a client's face" width="300" height="200" loading="lazy" style="object-fit:cover"></a></li>
-        <li><a href="#m-nails" data-i="3"><span class="num">04</span><b>Nails</b><i>Hands and feet</i><span class="d">Manicures, pedicures, gel and extensions, done slowly enough to last.</span><img class="th ph" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=300&q=70" alt="Hand with glossy dark brown and tortoiseshell nails" width="300" height="450" loading="lazy" style="object-fit:cover"></a></li>
-        <li><a href="#m-makeup" data-i="4"><span class="num">05</span><b>Makeup</b><i>Party, nikkah, Eid</i><span class="d">Soft glam to full evening, with hair styled to match the outfit.</span><img class="th ph" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=300&q=70" alt="A makeup artist lining a client's lips" width="300" height="200" loading="lazy" style="object-fit:cover"></a></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="bleed" aria-label="Branches at a glance">
-  <img data-parallax="0.18" src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=2000&q=80" width="1600" height="1067" loading="lazy" alt="A long salon floor with round mirrors, black styling chairs and an exposed brick wall">
-  <div class="wrap">
-    <p class="lines" data-reveal><span>Canal Road.</span><span>Cantt.</span><span>DHA Phase 4.</span><span>Johar Town.</span></p>
-    <p class="cap"><span>Fig. 02 &mdash; A styling floor.</span><span>Placeholder photograph</span></p>
-  </div>
-</section>
-
-<section class="sec" id="bridal">
-  <div class="wrap g">
-    <div class="br-imgs">
-      <div class="ph br-main" data-clip><img src="https://images.pexels.com/photos/2106687/pexels-photo-2106687.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1600" height="2400" loading="lazy" alt="A bride in a red, gold-embroidered dupatta, seen from behind, walking down a warmly lit corridor" style="filter:saturate(.8) contrast(1.04)"></div>
-      <figure class="br-small"><div class="ph" style="height:100%"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=80" width="1600" height="1109" loading="lazy" alt="A gold bridal necklace and matching earrings on black velvet"></div></figure>
-    </div>
-    <div class="br-copy">
-      <div class="eyebrow" style="display:flex;gap:14px"><span class="num">(03)</span><span>Bridal</span></div>
-      <h2 data-split>Mehndi, barat, walima. Three looks, planned as one.</h2>
-      <p class="lede">Your three days should feel like they belong to the same bride. We plan them together, from the first trial to the last pin.</p>
-      <ol class="steps" data-stagger>
-        <li><span class="num">I.</span><b>The trial</b><p>Four to six weeks before. We test the base in daylight and under hall lighting, with your dupatta on.</p></li>
-        <li><span class="num">II.</span><b>Mehndi</b><p>Colour is allowed. Softer skin, brighter eyes, and hair that can survive the dholki.</p></li>
-        <li><span class="num">III.</span><b>Nikkah &amp; barat</b><p>The heaviest look of the three. The dupatta is set on you, not on a stand.</p></li>
-        <li><span class="num">IV.</span><b>Walima</b><p>Lighter and cleaner. Most brides want to look rested on the last day, so we plan for that.</p></li>
-      </ol>
-      <div class="acts"><a class="btn" href="#book" data-svc="Bridal consultation">Book a bridal consultation</a><a class="lnk" href="#m-bridal">Bridal prices</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="look" aria-labelledby="look-h">
-  <div class="wrap g look-head">
-    <div class="mk eyebrow"><span class="num">(04)</span><span>From the chair</span></div>
-    <h2 id="look-h" data-split>Recent work, in no particular order.</h2>
-    <p class="cap">Placeholder photographs. The salon&rsquo;s own Instagram work goes here.</p>
-  </div>
-  <div class="reel" data-marquee="60">
-    <div>
-      <figure class="l"><div class="ph"><img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=900" width="1600" height="1067" loading="lazy" alt="A stylist setting long hair into soft, loose curls" style="object-position:35% 50%"></div><figcaption><span class="num">a.</span>Hair &mdash; soft set, half up</figcaption></figure>
-      <figure class="p"><div class="ph"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=75" width="1600" height="2400" loading="lazy" alt="Hand with dark brown and tortoiseshell nails"></div><figcaption><span class="num">b.</span>Nails &mdash; tortoiseshell gel</figcaption></figure>
-      <figure class="l"><div class="ph"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=75" width="1600" height="1067" loading="lazy" alt="A clay mask being brushed onto a client's face"></div><figcaption><span class="num">c.</span>Skin &mdash; clay treatment</figcaption></figure>
-      <figure class="p"><div class="ph"><img src="https://images.pexels.com/photos/3762875/pexels-photo-3762875.jpeg?auto=compress&cs=tinysrgb&w=700" width="1600" height="2397" loading="lazy" alt="Hands rubbing in cream against a terracotta background"></div><figcaption><span class="num">d.</span>Hands &mdash; before the mehndi</figcaption></figure>
-      <figure class="s"><div class="ph"><img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=700" width="1600" height="2400" loading="lazy" alt="A client's hair being washed at a black basin" style="object-position:50% 60%"></div><figcaption><span class="num">e.</span>Hair &mdash; wash and treatment</figcaption></figure>
-      <figure class="l"><div class="ph"><img src="https://images.pexels.com/photos/2253832/pexels-photo-2253832.jpeg?auto=compress&cs=tinysrgb&w=900" width="1600" height="1068" loading="lazy" alt="A foundation palette, brushes and bottles laid out on a white table"></div><figcaption><span class="num">f.</span>Makeup &mdash; matching the base</figcaption></figure>
-      <figure class="p"><div class="ph"><img src="https://images.pexels.com/photos/3738349/pexels-photo-3738349.jpeg?auto=compress&cs=tinysrgb&w=700" width="1600" height="1067" loading="lazy" alt="A therapist massaging a client's face during a facial" style="object-position:62% 50%"></div><figcaption><span class="num">g.</span>Skin &mdash; facial massage</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec menu" id="menu">
-  <div class="wrap">
-    <div class="g menu-head">
-      <div class="mk eyebrow"><span class="num">(05)</span><span>Price menu</span></div>
-      <h2>The menu</h2>
-      <p><b>Sample prices</b>In Pakistani rupees. Every figure is a starting price; your stylist confirms the final quote after a short consultation.</p>
-    </div>
-    <div class="cols">
-      <div class="cat" id="m-hair"><h3>Hair <span class="num">i.</span></h3>
-        <div class="row"><span>Cut &amp; blow-dry</span><i></i><span class="num"><small>from</small>3,500</span></div>
-        <div class="row"><span>Blow-dry</span><em>short to long</em><i></i><span class="num"><small>from</small>2,000</span></div>
-        <div class="row"><span>Global colour</span><i></i><span class="num"><small>from</small>9,000</span></div>
-        <div class="row"><span>Highlights &amp; balayage</span><i></i><span class="num"><small>from</small>18,000</span></div>
-        <div class="row"><span>Keratin treatment</span><i></i><span class="num"><small>from</small>20,000</span></div>
-        <div class="row"><span>Hair spa</span><i></i><span class="num"><small>from</small>4,500</span></div>
-      </div>
-      <div class="cat" id="m-skin"><h3>Skin <span class="num">ii.</span></h3>
-        <div class="row"><span>Signature facial</span><i></i><span class="num"><small>from</small>6,000</span></div>
-        <div class="row"><span>Hydrating facial</span><i></i><span class="num"><small>from</small>8,000</span></div>
-        <div class="row"><span>Clean-up</span><i></i><span class="num"><small>from</small>3,000</span></div>
-        <div class="row"><span>Full-body polish</span><i></i><span class="num"><small>from</small>9,500</span></div>
-        <div class="row"><span>Threading, face</span><i></i><span class="num"><small>from</small>400</span></div>
-      </div>
-      <div class="cat" id="m-nails"><h3>Nails <span class="num">iii.</span></h3>
-        <div class="row"><span>Manicure</span><i></i><span class="num"><small>from</small>2,000</span></div>
-        <div class="row"><span>Pedicure</span><i></i><span class="num"><small>from</small>2,500</span></div>
-        <div class="row"><span>Gel polish</span><em>hands</em><i></i><span class="num"><small>from</small>3,000</span></div>
-        <div class="row"><span>Extensions</span><i></i><span class="num"><small>from</small>5,500</span></div>
-      </div>
-      <div class="cat" id="m-makeup"><h3>Makeup <span class="num">iv.</span></h3>
-        <div class="row"><span>Party makeup</span><i></i><span class="num"><small>from</small>8,000</span></div>
-        <div class="row"><span>Eid &amp; daytime</span><i></i><span class="num"><small>from</small>6,000</span></div>
-        <div class="row"><span>Engagement &amp; nikkah</span><i></i><span class="num"><small>from</small>25,000</span></div>
-        <div class="row"><span>Hairstyling only</span><i></i><span class="num"><small>from</small>3,500</span></div>
-      </div>
-      <div class="cat" id="m-bridal"><h3>Bridal <span class="num">v.</span></h3>
-        <div class="row"><span>Bridal trial</span><i></i><span class="num"><small>from</small>10,000</span></div>
-        <div class="row"><span>Mehndi</span><i></i><span class="num"><small>from</small>35,000</span></div>
-        <div class="row"><span>Barat</span><em>hair, makeup, dupatta</em><i></i><span class="num"><small>from</small>60,000</span></div>
-        <div class="row"><span>Walima</span><i></i><span class="num"><small>from</small>45,000</span></div>
-      </div>
-    </div>
-    <div class="menu-foot"><span>Prices on this page are samples for the concept and are not the salon&rsquo;s real rates.</span><a class="lnk" href="#book">Ask for a quote</a></div>
-  </div>
-</section>
-
-<section class="sec branches" id="branches">
-  <div class="wrap">
-    <div class="g">
-      <div class="mk eyebrow"><span class="num">(06)</span><span>Branches</span></div>
-      <h2 class="b-h" data-split>Pick the one closest to you.</h2>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Choose a branch">
-      <button class="tab" role="tab" id="t0" aria-controls="bpanel" aria-selected="true"><span class="num">01</span><b>Canal Road</b></button>
-      <button class="tab" role="tab" id="t1" aria-controls="bpanel" aria-selected="false" tabindex="-1"><span class="num">02</span><b>Cantt</b></button>
-      <button class="tab" role="tab" id="t2" aria-controls="bpanel" aria-selected="false" tabindex="-1"><span class="num">03</span><b>DHA Phase 4</b></button>
-      <button class="tab" role="tab" id="t3" aria-controls="bpanel" aria-selected="false" tabindex="-1"><span class="num">04</span><b>Johar Town</b></button>
-    </div>
-    <div class="tab-bar" aria-hidden="true"><span></span></div>
-    <div class="g panel" id="bpanel" role="tabpanel" aria-labelledby="t0">
-      <figure class="ph"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80" width="1600" height="1200" loading="lazy" alt="A bright, minimal salon floor with tall windows and a row of styling chairs"></figure>
-      <div class="p-body" id="pbody">
-        <div class="eyebrow ink2" style="color:#b8aa99">Branch <span class="num" id="b-n">01</span> of 04</div>
-        <h3 id="b-name">Canal Road</h3>
-        <dl>
-          <dt>Address</dt><dd id="b-addr">Canal Road, Lahore</dd>
-          <dt>Phone</dt><dd><a href="tel:+923041111820" style="text-decoration:none">+92 304 1111820</a></dd>
-          <dt>Timings</dt><dd>Message us on WhatsApp for today&rsquo;s timings at this branch.</dd>
-        </dl>
-        <div class="acts">
-          <a class="btn lt" id="b-dir" href="https://www.google.com/maps/search/?api=1&query=Hifsa%20Khan%20Salon%20Canal%20Road%20Lahore" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
-          <a class="btn gh" id="b-wa" href="https://wa.me/923041111820?text=Hello%2C%20I%27d%20like%20to%20book%20at%20the%20Canal%20Road%20branch." target="_blank" rel="noopener">WhatsApp this branch</a>
-        </div>
+    <div class="plan">
+      <svg viewBox="0 0 800 330" role="img" aria-label="Line drawing of a styling floor: four chairs facing mirrors, two wash basins and a door" fill="none" stroke="currentColor" stroke-width="1.2" data-reveal>
+        <rect x="20" y="30" width="760" height="270"/>
+        <path d="M20 300 h60 M80 300 a60 60 0 0 0 -60 -60" stroke-dasharray="3 3"/>
+        <g><line x1="140" y1="30" x2="140" y2="38" stroke-width="3"/></g>
+        <g id="st">
+          <line x1="130" y1="38" x2="210" y2="38" stroke-width="3"/><circle cx="170" cy="92" r="22"/><rect x="152" y="112" width="36" height="12"/>
+        </g>
+        <g transform="translate(150 0)"><line x1="130" y1="38" x2="210" y2="38" stroke-width="3"/><circle cx="170" cy="92" r="22"/><rect x="152" y="112" width="36" height="12"/></g>
+        <g transform="translate(300 0)"><line x1="130" y1="38" x2="210" y2="38" stroke-width="3"/><circle cx="170" cy="92" r="22"/><rect x="152" y="112" width="36" height="12"/></g>
+        <g transform="translate(450 0)"><line x1="130" y1="38" x2="210" y2="38" stroke-width="3"/><circle cx="170" cy="92" r="22"/><rect x="152" y="112" width="36" height="12"/></g>
+        <rect x="660" y="200" width="100" height="40"/><ellipse cx="690" cy="220" rx="14" ry="10"/><ellipse cx="730" cy="220" rx="14" ry="10"/>
+        <rect x="300" y="210" width="220" height="60"/><line x1="300" y1="240" x2="520" y2="240" stroke-dasharray="2 4"/>
+        <path d="M20 318 h760 M20 312 v12 M780 312 v12" stroke-width=".8"/>
+        <text x="400" y="328" text-anchor="middle" stroke="none" fill="currentColor" style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:1px">STYLING FLOOR &mdash; NOT TO SCALE</text>
+        <text x="410" y="245" text-anchor="middle" stroke="none" fill="currentColor" style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:1px">RECEPTION</text>
+        <text x="710" y="190" text-anchor="middle" stroke="none" fill="currentColor" style="font:500 10px 'IBM Plex Mono',monospace;letter-spacing:1px">WASH</text>
+        <text x="170" y="150" text-anchor="middle" stroke="none" fill="currentColor" style="font:italic 400 18px 'Instrument Serif',serif">i</text>
+        <text x="320" y="150" text-anchor="middle" stroke="none" fill="currentColor" style="font:italic 400 18px 'Instrument Serif',serif">ii</text>
+        <text x="470" y="150" text-anchor="middle" stroke="none" fill="currentColor" style="font:italic 400 18px 'Instrument Serif',serif">iii</text>
+        <text x="620" y="150" text-anchor="middle" stroke="none" fill="currentColor" style="font:italic 400 18px 'Instrument Serif',serif">iv</text>
+      </svg>
+      <div class="cap">
+        <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true" data-spin="200">
+          <defs><path id="circ" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+          <circle cx="75" cy="75" r="70" fill="none" stroke="currentColor"/>
+          <text><textPath href="#circ">Hair &middot; Skin &middot; Nails &middot; Makeup &middot; Bridal &middot; </textPath></text>
+          <text x="75" y="88" text-anchor="middle" style="font:400 38px 'Instrument Serif',serif;letter-spacing:0">HK</text>
+        </svg>
+        <p>Every branch is laid out the same way: chairs to the light, wash at the back, and a mirror where you can see the dupatta go on.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="book">
-  <div class="wrap g" id="bk">
-    <div class="bk-copy">
-      <div class="eyebrow" style="display:flex;gap:14px"><span class="num">(07)</span><span>Appointments</span></div>
-      <h2 data-split>Book a chair.</h2>
-      <p>Tell us what you&rsquo;d like and where. We&rsquo;ll confirm the time on WhatsApp, usually the same day.</p>
+<section class="sec" id="services" aria-labelledby="h-services" style="padding-top:0">
+  <div class="shead"><span class="idx">(02) Services</span><h2 id="h-services" data-split>What happens in the chair</h2><p>Five departments, each with its own people and tools. <span class="tag mono">Sample prices</span></p></div>
+  <div class="stack" data-stack>
+    <article class="card c1">
+      <div class="meta">
+        <div class="top"><span class="num">01</span><span class="mono">Cut, colour, care</span></div>
+        <h3>Hair</h3>
+        <p class="lede">Precision cuts, colour that suits Pakistani skin tones, keratin and repair work.</p>
+        <ul><li>Cut &amp; blow-dry<span class="dots"></span><span>from Rs <span class="num">3,500</span></span></li><li>Global colour<span class="dots"></span><span>from Rs <span class="num">9,000</span></span></li><li>Keratin treatment<span class="dots"></span><span>from Rs <span class="num">20,000</span></span></li></ul>
+        <div class="acts"><a class="btn" href="#book" data-service="Hair - cut or blow-dry">Book hair <span class="ar" aria-hidden="true">&rarr;</span></a><span class="mono">Sample prices</span></div>
+      </div>
+      <a class="ph" href="#book" data-service="Hair - cut or blow-dry" data-cursor-label="Book" aria-label="Book a hair appointment"><img src="https://images.pexels.com/photos/3993447/pexels-photo-3993447.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="1800" loading="lazy" alt="Close-up of a stylist cutting a section of dark hair held between comb and fingers"><span class="mono">Placeholder photograph</span></a>
+    </article>
+    <article class="card c2">
+      <div class="meta">
+        <div class="top"><span class="num">02</span><span class="mono">Facials, polishing</span></div>
+        <h3>Skin</h3>
+        <p class="lede">Facials and treatments planned around your skin, not around a package.</p>
+        <ul><li>Signature facial<span class="dots"></span><span>from Rs <span class="num">6,000</span></span></li><li>Hydrating facial<span class="dots"></span><span>from Rs <span class="num">8,000</span></span></li><li>Full-body polish<span class="dots"></span><span>from Rs <span class="num">9,500</span></span></li></ul>
+        <div class="acts"><a class="btn" href="#book" data-service="Skin - facial">Book skin <span class="ar" aria-hidden="true">&rarr;</span></a><span class="mono">Sample prices</span></div>
+      </div>
+      <a class="ph" href="#book" data-service="Skin - facial" data-cursor-label="Book" aria-label="Book a skin appointment"><img src="https://images.pexels.com/photos/3738348/pexels-photo-3738348.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="934" loading="lazy" alt="A therapist brushing a dark clay mask onto a client's face during a facial"><span class="mono">Placeholder photograph</span></a>
+    </article>
+    <article class="card c3">
+      <div class="meta">
+        <div class="top"><span class="num">03</span><span class="mono">Hands and feet</span></div>
+        <h3>Nails</h3>
+        <p class="lede">Manicures, pedicures, gel and extensions, done slowly enough to last.</p>
+        <ul><li>Manicure<span class="dots"></span><span>from Rs <span class="num">2,000</span></span></li><li>Gel polish, hands<span class="dots"></span><span>from Rs <span class="num">3,000</span></span></li><li>Extensions<span class="dots"></span><span>from Rs <span class="num">5,500</span></span></li></ul>
+        <div class="acts"><a class="btn" href="#book" data-service="Nails">Book nails <span class="ar" aria-hidden="true">&rarr;</span></a><span class="mono">Sample prices</span></div>
+      </div>
+      <a class="ph" href="#book" data-service="Nails" data-cursor-label="Book" aria-label="Book a nails appointment"><img src="https://images.pexels.com/photos/3997381/pexels-photo-3997381.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="1800" loading="lazy" alt="Two hands with freshly painted red nails resting on a white manicure table"><span class="mono">Placeholder photograph</span></a>
+    </article>
+    <article class="card c4">
+      <div class="meta">
+        <div class="top"><span class="num">04</span><span class="mono">Party, nikkah, Eid</span></div>
+        <h3>Makeup</h3>
+        <p class="lede">Soft glam to full evening, with hair styled to match the outfit.</p>
+        <ul><li>Eid &amp; daytime<span class="dots"></span><span>from Rs <span class="num">6,000</span></span></li><li>Party makeup<span class="dots"></span><span>from Rs <span class="num">8,000</span></span></li><li>Engagement &amp; nikkah<span class="dots"></span><span>from Rs <span class="num">25,000</span></span></li></ul>
+        <div class="acts"><a class="btn" href="#book" data-service="Party or Eid makeup">Book makeup <span class="ar" aria-hidden="true">&rarr;</span></a><span class="mono">Sample prices</span></div>
+      </div>
+      <a class="ph" href="#book" data-service="Party or Eid makeup" data-cursor-label="Book" aria-label="Book a makeup appointment"><img src="https://images.pexels.com/photos/2253833/pexels-photo-2253833.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="935" loading="lazy" alt="A foundation palette, brushes and powder laid out on a white vanity"><span class="mono">Placeholder photograph</span></a>
+    </article>
+    <article class="card c5">
+      <div class="meta">
+        <div class="top"><span class="num">05</span><span class="mono">Mehndi to walima</span></div>
+        <h3>Bridal</h3>
+        <p class="lede">Three events, three looks, planned together after a proper trial.</p>
+        <ul><li>Bridal trial<span class="dots"></span><span>from Rs <span class="num">10,000</span></span></li><li>Mehndi<span class="dots"></span><span>from Rs <span class="num">35,000</span></span></li><li>Barat: hair, makeup, dupatta<span class="dots"></span><span>from Rs <span class="num">60,000</span></span></li></ul>
+        <div class="acts"><a class="btn" href="#book" data-service="Bridal consultation">Book a consultation <span class="ar" aria-hidden="true">&rarr;</span></a><span class="mono">Sample prices</span></div>
+      </div>
+      <a class="ph" href="#bridal" data-cursor-label="View" aria-label="How bridal works"><img src="https://images.pexels.com/photos/3065173/pexels-photo-3065173.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="934" loading="lazy" alt="Long hair being set into loose curls before an event, seen from behind"><span class="mono">Placeholder photograph</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="rooms" id="rooms" data-hscroll aria-labelledby="h-rooms">
+  <div class="mk-track">
+    <div class="panel intro">
+      <div><span class="mono" style="color:#B4ACA2">(03) Branches</span></div>
+      <h2 id="h-rooms">Four<br>rooms</h2>
+      <p>Same menu, same standard, four corners of the city. Pick the one closest to you. <span class="mono" style="display:block;margin-top:14px;color:#B4ACA2">Scroll &rarr;</span></p>
+    </div>
+    <article class="panel room">
+      <a class="ph" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+Canal+Road+Lahore" target="_blank" rel="noopener" data-cursor-label="View" aria-label="Canal Road branch on Google Maps (opens in a new tab)"><img src="https://images.pexels.com/photos/3992875/pexels-photo-3992875.jpeg?auto=compress&cs=tinysrgb&w=1600" width="1600" height="1067" loading="lazy" alt="A stylist fitting a cape on a client in a salon with pendant lamps and lit mirrors"></a>
+      <div class="info">
+        <div class="hd mono"><span>Room 01 / 04</span><span>Placeholder photo</span></div>
+        <span class="num n">01</span>
+        <h3>Canal Road</h3>
+        <address>Canal Road, Lahore</address>
+        <dl><dt>Phone</dt><dd>+92 304 1111820</dd><dt>Timings</dt><dd>WhatsApp us for today&rsquo;s timings</dd></dl>
+        <div class="acts"><a class="btn" href="#book" data-branch="Canal Road">Book here <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+Canal+Road+Lahore" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </article>
+    <article class="panel room">
+      <a class="ph" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+CMA+Colony+Cantt+Lahore" target="_blank" rel="noopener" data-cursor-label="View" aria-label="Cantt branch on Google Maps (opens in a new tab)"><img src="https://images.pexels.com/photos/3993448/pexels-photo-3993448.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="1800" loading="lazy" alt="A brown leather styling chair on a concrete floor, seen from above" style="object-position:50% 60%"></a>
+      <div class="info">
+        <div class="hd mono"><span>Room 02 / 04</span><span>Placeholder photo</span></div>
+        <span class="num n">02</span>
+        <h3>Cantt</h3>
+        <address>Off Sherpao Bridge, CMA Colony, Lahore Cantt</address>
+        <dl><dt>Phone</dt><dd>+92 304 1111820</dd><dt>Timings</dt><dd>WhatsApp us for today&rsquo;s timings</dd></dl>
+        <div class="acts"><a class="btn" href="#book" data-branch="Cantt">Book here <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+CMA+Colony+Cantt+Lahore" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </article>
+    <article class="panel room">
+      <a class="ph" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+Building+229+FF+Block+DHA+Phase+4+Lahore" target="_blank" rel="noopener" data-cursor-label="View" aria-label="DHA Phase 4 branch on Google Maps (opens in a new tab)"><img src="https://images.pexels.com/photos/3992879/pexels-photo-3992879.jpeg?auto=compress&cs=tinysrgb&w=1600" width="1600" height="1067" loading="lazy" alt="A stylist leaning in to check a client's hair at a mirror station"></a>
+      <div class="info">
+        <div class="hd mono"><span>Room 03 / 04</span><span>Placeholder photo</span></div>
+        <span class="num n">03</span>
+        <h3>DHA Phase 4</h3>
+        <address>Building 229, FF Block, DHA Phase 4, Lahore</address>
+        <dl><dt>Phone</dt><dd>+92 304 1111820</dd><dt>Timings</dt><dd>WhatsApp us for today&rsquo;s timings</dd></dl>
+        <div class="acts"><a class="btn" href="#book" data-branch="DHA Phase 4">Book here <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+Building+229+FF+Block+DHA+Phase+4+Lahore" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </article>
+    <article class="panel room">
+      <a class="ph" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+Johar+Town+Lahore" target="_blank" rel="noopener" data-cursor-label="View" aria-label="Johar Town branch on Google Maps (opens in a new tab)"><img src="https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=1600" width="1600" height="1067" loading="lazy" alt="Scissors, a round brush and clippers set into a wooden tool block"></a>
+      <div class="info">
+        <div class="hd mono"><span>Room 04 / 04</span><span>Placeholder photo</span></div>
+        <span class="num n">04</span>
+        <h3>Johar Town</h3>
+        <address>Johar Town, Lahore</address>
+        <dl><dt>Phone</dt><dd>+92 304 1111820</dd><dt>Timings</dt><dd>WhatsApp us for today&rsquo;s timings</dd></dl>
+        <div class="acts"><a class="btn" href="#book" data-branch="Johar Town">Book here <span class="ar" aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Hifsa+Khan+Salon+Johar+Town+Lahore" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="bridal" aria-labelledby="h-bridal">
+  <div class="shead"><span class="idx">(04) Bridal</span><h2 id="h-bridal" data-split>Three looks, one bride</h2><p>Mehndi, barat, walima. Planned together, from the first trial to the last pin.</p></div>
+  <div class="bridal">
+    <div class="left"><div class="sticky">
+      <h3>Your three days should look like they belong to the same person.</h3>
+      <p>Book the consultation first. We&rsquo;ll set the trial date from your barat date, and plan every look from there.</p>
+      <a class="btn" href="#book" data-service="Bridal consultation">Book a bridal consultation <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div></div>
+    <ol data-stagger>
+      <li><span class="num">I.</span><div><h4>The trial</h4><p>We test the base in daylight and under hall lighting, with your dupatta on.</p></div><span class="when mono">4&ndash;6 weeks before</span></li>
+      <li><span class="num">II.</span><div><h4>Mehndi</h4><p>Colour is allowed. Softer skin, brighter eyes, and hair that can survive the dholki.</p></div><span class="when mono">Event one</span></li>
+      <li><span class="num">III.</span><div><h4>Nikkah &amp; barat</h4><p>The heaviest look of the three. The dupatta is set on you, not on a stand.</p></div><span class="when mono">Event two</span></li>
+      <li><span class="num">IV.</span><div><h4>Walima</h4><p>Lighter and cleaner. Most brides want to look rested on the last day, so we plan for that.</p></div><span class="when mono">Event three</span></li>
+    </ol>
+    <svg class="tl" viewBox="0 0 1200 120" role="img" aria-label="Timeline: trial four to six weeks before, then mehndi, barat and walima" fill="none" stroke="currentColor" data-reveal>
+      <line x1="10" y1="60" x2="1190" y2="60" stroke-width="1"/>
+      <line x1="10" y1="60" x2="560" y2="60" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="60" cy="60" r="7" fill="#ECE5DA"/><circle cx="700" cy="60" r="7" fill="#ECE5DA"/><circle cx="900" cy="60" r="7" fill="#1D1B19"/><circle cx="1100" cy="60" r="7" fill="#ECE5DA"/>
+      <text x="60" y="36" text-anchor="middle" stroke="none" class="s">i</text><text x="700" y="36" text-anchor="middle" stroke="none" class="s">ii</text><text x="900" y="36" text-anchor="middle" stroke="none" class="s">iii</text><text x="1100" y="36" text-anchor="middle" stroke="none" class="s">iv</text>
+      <text x="60" y="96" text-anchor="middle" stroke="none">Trial</text><text x="330" y="96" text-anchor="middle" stroke="none">4&#8211;6 weeks</text><text x="700" y="96" text-anchor="middle" stroke="none">Mehndi</text><text x="900" y="96" text-anchor="middle" stroke="none">Barat</text><text x="1100" y="96" text-anchor="middle" stroke="none">Walima</text>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="menu" aria-labelledby="h-menu" style="padding-top:0">
+  <div class="shead"><span class="idx">(05) Price menu</span><h2 id="h-menu" data-split>The rate card</h2><p>In Pakistani rupees. Every figure is a starting price; your stylist confirms the final quote after a short consultation.</p></div>
+  <div class="menu" data-reveal>
+    <div class="menu-hd"><span class="mono">Hifsa Khan Salon<br>All four branches</span><span class="t" id="menu-title">Menu</span><span class="r"><span class="tag mono">Sample prices</span></span></div>
+    <div class="menu-cols">
+      <div class="mgroup"><h3>Hair <span class="num">i.</span></h3>
+        <div class="mrow"><span>Cut &amp; blow-dry</span><span class="d"></span><span class="p"><small>from Rs</small>3,500</span></div>
+        <div class="mrow"><span>Blow-dry, short to long</span><span class="d"></span><span class="p"><small>from Rs</small>2,000</span></div>
+        <div class="mrow"><span>Global colour</span><span class="d"></span><span class="p"><small>from Rs</small>9,000</span></div>
+        <div class="mrow"><span>Highlights &amp; balayage</span><span class="d"></span><span class="p"><small>from Rs</small>18,000</span></div>
+        <div class="mrow"><span>Keratin treatment</span><span class="d"></span><span class="p"><small>from Rs</small>20,000</span></div>
+        <div class="mrow"><span>Hair spa</span><span class="d"></span><span class="p"><small>from Rs</small>4,500</span></div>
+      </div>
+      <div class="mgroup"><h3>Skin <span class="num">ii.</span></h3>
+        <div class="mrow"><span>Signature facial</span><span class="d"></span><span class="p"><small>from Rs</small>6,000</span></div>
+        <div class="mrow"><span>Hydrating facial</span><span class="d"></span><span class="p"><small>from Rs</small>8,000</span></div>
+        <div class="mrow"><span>Clean-up</span><span class="d"></span><span class="p"><small>from Rs</small>3,000</span></div>
+        <div class="mrow"><span>Full-body polish</span><span class="d"></span><span class="p"><small>from Rs</small>9,500</span></div>
+        <div class="mrow"><span>Threading, face</span><span class="d"></span><span class="p"><small>from Rs</small>400</span></div>
+      </div>
+      <div class="mgroup"><h3>Nails <span class="num">iii.</span></h3>
+        <div class="mrow"><span>Manicure</span><span class="d"></span><span class="p"><small>from Rs</small>2,000</span></div>
+        <div class="mrow"><span>Pedicure</span><span class="d"></span><span class="p"><small>from Rs</small>2,500</span></div>
+        <div class="mrow"><span>Gel polish, hands</span><span class="d"></span><span class="p"><small>from Rs</small>3,000</span></div>
+        <div class="mrow"><span>Extensions</span><span class="d"></span><span class="p"><small>from Rs</small>5,500</span></div>
+      </div>
+      <div class="mgroup"><h3>Makeup <span class="num">iv.</span></h3>
+        <div class="mrow"><span>Eid &amp; daytime</span><span class="d"></span><span class="p"><small>from Rs</small>6,000</span></div>
+        <div class="mrow"><span>Party makeup</span><span class="d"></span><span class="p"><small>from Rs</small>8,000</span></div>
+        <div class="mrow"><span>Engagement &amp; nikkah</span><span class="d"></span><span class="p"><small>from Rs</small>25,000</span></div>
+        <div class="mrow"><span>Hairstyling only</span><span class="d"></span><span class="p"><small>from Rs</small>3,500</span></div>
+      </div>
+      <div class="mgroup"><h3>Bridal <span class="num">v.</span></h3>
+        <div class="mrow"><span>Bridal trial</span><span class="d"></span><span class="p"><small>from Rs</small>10,000</span></div>
+        <div class="mrow"><span>Mehndi</span><span class="d"></span><span class="p"><small>from Rs</small>35,000</span></div>
+        <div class="mrow"><span>Barat: hair, makeup, dupatta</span><span class="d"></span><span class="p"><small>from Rs</small>60,000</span></div>
+        <div class="mrow"><span>Walima</span><span class="d"></span><span class="p"><small>from Rs</small>45,000</span></div>
+      </div>
+    </div>
+    <div class="menu-ft"><span>Prices on this page are samples for the concept and are not the salon&rsquo;s real rates.</span><a class="btn ghost sm" href="#book">Ask for a quote <span class="ar" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="sec dark" id="book" aria-labelledby="h-book">
+  <div class="shead"><span class="idx">(06) Appointments</span><h2 id="h-book" data-split>Book a chair</h2><p>We confirm the time on WhatsApp, usually the same day.</p></div>
+  <div class="book">
+    <div class="side">
+      <h3>Tell us what and where. We&rsquo;ll find the time.</h3>
+      <p>Sending this opens WhatsApp with your request written out. Nothing is stored on this page.</p>
       <ul class="contact">
-        <li><span>WhatsApp</span><a href="https://wa.me/923041111820" target="_blank" rel="noopener">+92 304 1111820</a></li>
-        <li><span>Call</span><a href="tel:+923041111820">+92 304 1111820</a></li>
-        <li><span>Email</span><a href="mailto:info@hifsakhansalon.com">info@hifsakhansalon.com</a></li>
+        <li><span class="mono">WhatsApp</span><a class="ulink" href="https://wa.me/923041111820">+92 304 1111820</a></li>
+        <li><span class="mono">Call</span><a class="ulink" href="tel:+923041111820">+92 304 1111820</a></li>
+        <li><span class="mono">Email</span><a class="ulink" href="mailto:info@hifsakhansalon.com">info@hifsakhansalon.com</a></li>
       </ul>
     </div>
-    <form id="form" novalidate>
-      <div class="f"><label for="fs">Service</label>
-        <select id="fs" name="service" required>
-          <option value="">Choose a service</option>
-          <option>Bridal consultation</option><option>Bridal trial</option><option>Hair &mdash; cut or blow-dry</option><option>Hair &mdash; colour</option><option>Hair &mdash; keratin or treatment</option><option>Skin &mdash; facial</option><option>Nails</option><option>Party or Eid makeup</option><option>Engagement or nikkah makeup</option>
-        </select><span class="err" aria-live="polite"></span></div>
-      <div class="f"><label for="fb">Branch</label>
-        <select id="fb" name="branch" required>
-          <option value="">Choose a branch</option><option>Canal Road</option><option>Cantt</option><option>DHA Phase 4</option><option>Johar Town</option>
-        </select><span class="err" aria-live="polite"></span></div>
-      <div class="f"><label for="fd">Preferred date</label><input id="fd" name="date" type="date" required><span class="err" aria-live="polite"></span></div>
-      <div class="f"><label for="ft">Time of day</label>
-        <select id="ft" name="time"><option>Morning</option><option selected>Afternoon</option><option>Evening</option></select><span class="err"></span></div>
-      <div class="f"><label for="fn">Your name</label><input id="fn" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
-      <div class="f"><label for="fp">Phone</label><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required><span class="err" aria-live="polite"></span></div>
-      <div class="f-end">
-        <p>Sending opens WhatsApp with your request written out. Nothing is stored on this page.</p>
-        <button class="btn" type="submit" data-magnet>Send request <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
-      </div>
+    <form class="bf" id="bf" novalidate>
+      <div class="f"><label for="svc">Service</label>
+        <select id="svc" name="service" required><option value="">Choose a service</option><option>Bridal consultation</option><option>Bridal trial</option><option>Hair - cut or blow-dry</option><option>Hair - colour</option><option>Hair - keratin or treatment</option><option>Skin - facial</option><option>Nails</option><option>Party or Eid makeup</option><option>Engagement or nikkah makeup</option></select>
+        <span class="err" id="svc-e">Please choose a service.</span></div>
+      <div class="f"><label for="br">Branch</label>
+        <select id="br" name="branch" required><option value="">Choose a branch</option><option>Canal Road</option><option>Cantt</option><option>DHA Phase 4</option><option>Johar Town</option></select>
+        <span class="err" id="br-e">Please choose a branch.</span></div>
+      <div class="f"><label for="dt">Preferred date</label><input id="dt" name="date" type="date" required><span class="err" id="dt-e">Please pick a date from today onwards.</span></div>
+      <fieldset class="f" style="border:0;margin:0;padding:0"><legend class="mono" style="color:#D8D0C5;margin-bottom:8px;padding:0">Time of day</legend>
+        <div class="seg"><label><input type="radio" name="tod" value="Morning" checked><span>Morning</span></label><label><input type="radio" name="tod" value="Afternoon"><span>Afternoon</span></label><label><input type="radio" name="tod" value="Evening"><span>Evening</span></label></div></fieldset>
+      <div class="f"><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" required placeholder="e.g. Ayesha"><span class="err" id="nm-e">Please tell us your name.</span></div>
+      <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="03xx xxxxxxx"><span class="err" id="ph-e">Please enter a Pakistani mobile number, e.g. 0300 1234567.</span></div>
+      <div class="form-ft"><p>We reply on WhatsApp to confirm the exact time and the price for your hair length.</p><button class="btn" type="submit">Send request <span class="ar" aria-hidden="true">&rarr;</span></button></div>
     </form>
-    <div class="ok" role="status" aria-live="polite">
-      <h3>Thank you. Your request is written out.</h3>
-      <p id="ok-msg">WhatsApp should have opened with your details. If it didn&rsquo;t, use the button below.</p>
-      <a class="btn" id="ok-wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+    <div class="ok" id="ok" role="status" aria-live="polite" tabindex="-1">
+      <span class="mono" style="color:#B4ACA2">Request written out</span>
+      <h3>Thank you.</h3>
+      <p>WhatsApp should have opened with your details. If it didn&rsquo;t, use the button below and press send.</p>
+      <a class="btn" id="ok-wa" href="https://wa.me/923041111820" target="_blank" rel="noopener">Open WhatsApp <span class="ar" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
 
-<section class="sec faq" id="faq">
-  <div class="wrap g">
-    <div class="mk eyebrow"><span class="num">(08)</span><span>Questions</span></div>
-    <div class="faq-list">
-      <details><summary><span class="num">01</span>How early should I book for my wedding?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>For dates between November and February, as early as you can. Three months ahead is comfortable, and leaves room for a trial four to six weeks before the barat.</p></details>
-      <details><summary><span class="num">02</span>What should I bring to a bridal trial?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>Your dupatta, photos of the jewellery, the colours of each outfit, and one or two reference pictures you like. Come with a clean face and dry hair.</p></details>
-      <details><summary><span class="num">03</span>Can I book any branch for any service?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>Choose the branch closest to you when you book. If a particular stylist or service is at a different branch, we&rsquo;ll tell you when we confirm.</p></details>
-      <details><summary><span class="num">04</span>Are the prices on this page final?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>No. They are starting prices. Hair length, product and the artist you book all change the final figure, which we confirm before we start.</p></details>
-      <details><summary><span class="num">05</span>Do you take walk-ins before Eid?<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14"/></svg></summary><p>Chaand raat and the days before Eid fill up fast. Book ahead for mehndi, makeup and blow-dries; send a WhatsApp on the day to check for a gap.</p></details>
-    </div>
-  </div>
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="shead"><span class="idx">(07) Questions</span><h2 id="h-faq" data-split>Good to know</h2><p>Still unsure? Send a WhatsApp and ask.</p></div>
+  <div class="faq"><div class="list">
+    <details><summary><span class="num">01</span><span>How early should I book for my wedding?</span><i aria-hidden="true">+</i></summary><p>For dates between November and February, as early as you can. Three months ahead is comfortable, and leaves room for a trial four to six weeks before the barat.</p></details>
+    <details><summary><span class="num">02</span><span>What should I bring to a bridal trial?</span><i aria-hidden="true">+</i></summary><p>Your dupatta, photos of the jewellery, the colours of each outfit, and one or two reference pictures you like. Come with a clean face and dry hair.</p></details>
+    <details><summary><span class="num">03</span><span>Can I book any branch for any service?</span><i aria-hidden="true">+</i></summary><p>Choose the branch closest to you when you book. If a particular stylist or service is at a different branch, we&rsquo;ll tell you when we confirm.</p></details>
+    <details><summary><span class="num">04</span><span>Are the prices on this page final?</span><i aria-hidden="true">+</i></summary><p>No. They are starting prices. Hair length, product and the artist you book all change the final figure, which we confirm before we start.</p></details>
+    <details><summary><span class="num">05</span><span>Do you take walk-ins before Eid?</span><i aria-hidden="true">+</i></summary><p>Chaand raat and the days before Eid fill up fast. Book ahead for mehndi, makeup and blow-dries; send a WhatsApp on the day to check for a gap.</p></details>
+  </div></div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="g f-cols">
-      <div><h4>Branches</h4><ul><li>01 &nbsp;Canal Road</li><li>02 &nbsp;Cantt, CMA Colony</li><li>03 &nbsp;DHA Phase 4, FF Block</li><li>04 &nbsp;Johar Town</li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+923041111820">+92 304 1111820</a></li><li><a href="https://wa.me/923041111820" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@hifsakhansalon.com">info@hifsakhansalon.com</a></li></ul></div>
-      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li></ul></div>
-      <div><h4>Book</h4><ul><li><a href="#book">Request an appointment</a></li><li><a href="#menu">Price menu</a></li></ul></div>
-    </div>
-    <p class="f-word" aria-hidden="true">HIFSA KHAN</p>
-    <div class="legal"><span>Concept designed by Shehryar - 0321 0077442</span><span>Photos are placeholders. Not the official website of Hifsa Khan Salon.</span></div>
+  <div class="fgrid">
+    <div class="fcol"><span class="mono">Branches</span><ul><li>01 &nbsp;Canal Road</li><li>02 &nbsp;Cantt, CMA Colony</li><li>03 &nbsp;DHA Phase 4, FF Block</li><li>04 &nbsp;Johar Town</li></ul></div>
+    <div class="fcol"><span class="mono">Contact</span><ul><li><a class="ulink" href="https://wa.me/923041111820">WhatsApp +92 304 1111820</a></li><li><a class="ulink" href="tel:+923041111820">Call +92 304 1111820</a></li><li><a class="ulink" href="mailto:info@hifsakhansalon.com">info@hifsakhansalon.com</a></li></ul></div>
+    <div class="fcol"><span class="mono">Follow</span><ul><li><a class="ulink" href="#">Instagram</a></li></ul></div>
+    <div class="fcol"><span class="mono">Book</span><ul><li><a class="ulink" href="#book">Request an appointment</a></li><li><a class="ulink" href="#menu">Price menu</a></li></ul></div>
+    <div class="credit"><span>Concept designed by Shehryar - 0321 0077442</span><span>Photos are placeholders. Not the official website of Hifsa Khan Salon.</span></div>
   </div>
+  <div class="f04" aria-hidden="true">04<span>Four rooms. Canal Road, Cantt, DHA Phase 4, Johar Town.</span></div>
 </footer>
 
 <script>
 (function(){
-  var B=[
-    {n:'Canal Road',a:'Canal Road, Lahore',q:'Hifsa Khan Salon Canal Road Lahore'},
-    {n:'Cantt',a:'Off Sherpao Bridge, CMA Colony, Lahore Cantt',q:'Hifsa Khan Salon CMA Colony Cantt Lahore'},
-    {n:'DHA Phase 4',a:'Building 229, FF Block, DHA Phase 4, Lahore',q:'Hifsa Khan Salon 229 FF Block DHA Phase 4 Lahore'},
-    {n:'Johar Town',a:'Johar Town, Lahore',q:'Hifsa Khan Salon Johar Town Lahore'}];
-  var tabs=[].slice.call(document.querySelectorAll('.tab')), bar=document.querySelector('.tab-bar span'), body=document.getElementById('pbody');
-  function sel(i,focus){
-    tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;});
-    if(focus) tabs[i].focus();
-    bar.style.transform='translateX('+(i*100)+'%)';
-    var b=B[i];
-    document.getElementById('b-n').textContent='0'+(i+1);
-    document.getElementById('b-name').textContent=b.n;
-    document.getElementById('b-addr').textContent=b.a;
-    document.getElementById('b-dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.q);
-    document.getElementById('b-wa').href='https://wa.me/923041111820?text='+encodeURIComponent("Hello, I'd like to book at the "+b.n+" branch.");
-    document.getElementById('bpanel').setAttribute('aria-labelledby','t'+i);
-    body.classList.remove('fade');void body.offsetWidth;body.classList.add('fade');
-    var fb=document.getElementById('fb'); if(fb&&!fb.value) fb.value=b.n;
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){sel(i);});
-    t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=(i+1)%4;if(k==='ArrowLeft')n=(i+3)%4;if(k==='Home')n=0;if(k==='End')n=3;if(n!==null){e.preventDefault();sel(n,true);}});
-  });
-  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){sel(+a.dataset.go);});});
-
-  // services hover swap
-  var imgs=document.querySelectorAll('.svc-panel img'), rows=document.querySelectorAll('.svc-list a');
-  rows.forEach(function(r){function on(){var i=+r.dataset.i;imgs.forEach(function(m,k){m.classList.toggle('on',k===i);});rows.forEach(function(x){x.classList.toggle('on',x===r);});}
-    r.addEventListener('mouseenter',on);r.addEventListener('focus',on);});
-
-  // prefill service from bridal CTA
-  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('fs').value=a.dataset.svc;});});
-
-  // form
-  var f=document.getElementById('form'), d=document.getElementById('fd');
-  var t=new Date(); d.min=t.toISOString().slice(0,10);
-  function err(el,m){var w=el.closest('.f');w.classList.toggle('bad',!!m);w.querySelector('.err').textContent=m||'';el.setAttribute('aria-invalid',!!m);}
+  function fit(){var ws=document.querySelectorAll('.wordbox .w');if(!ws.length)return;var w=ws[0],W=document.querySelector('.hero').clientWidth;
+    w.style.setProperty('--wfs','100px');var sp=w.children,m=sp[sp.length-1].getBoundingClientRect().right-sp[0].getBoundingClientRect().left;var fs=Math.min(W*.995/m*100,window.innerHeight*.62);
+    ws.forEach(function(x){x.style.setProperty('--wfs',fs+'px');});}
+  fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit);
+})();
+(function(){
+  var d=document, f=d.getElementById('bf'), ok=d.getElementById('ok');
+  var dt=d.getElementById('dt'); var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset()); dt.min=t.toISOString().slice(0,10);
+  function pre(sel,val){var s=d.getElementById(sel);[].forEach.call(s.options,function(o){if(o.value===val||o.text===val)s.value=o.value;});}
+  d.querySelectorAll('[data-service]').forEach(function(a){a.addEventListener('click',function(){pre('svc',a.dataset.service);});});
+  d.querySelectorAll('[data-branch]').forEach(function(a){a.addEventListener('click',function(){pre('br',a.dataset.branch);});});
+  function chk(id,ok){var el=d.getElementById(id),w=el.closest('.f');w.classList.toggle('bad',!ok);el.setAttribute('aria-invalid',ok?'false':'true');if(!ok)el.setAttribute('aria-describedby',id+'-e');else el.removeAttribute('aria-describedby');return ok;}
   f.addEventListener('submit',function(e){
-    e.preventDefault(); var ok=true, first=null;
-    function chk(id,test,m){var el=document.getElementById(id), bad=!test(el.value.trim());err(el,bad?m:'');if(bad){ok=false;first=first||el;}}
-    chk('fs',function(v){return v;},'Please choose a service.');
-    chk('fb',function(v){return v;},'Please choose a branch.');
-    chk('fd',function(v){return v&&v>=d.min;},'Please pick a date from today onwards.');
-    chk('fn',function(v){return v.length>1;},'Please tell us your name.');
-    chk('fp',function(v){return /^(\+?92|0)?3\d{2}[\s-]?\d{7}$/.test(v.replace(/\s+/g,''));},'Please enter a Pakistani mobile number, e.g. 0300 1234567.');
-    if(!ok){first.focus();return;}
-    var v=function(id){return document.getElementById(id).value.trim();};
-    var msg='Assalam-o-alaikum, I would like to book an appointment at Hifsa Khan Salon.\n\nService: '+v('fs')+'\nBranch: '+v('fb')+'\nDate: '+v('fd')+' ('+v('ft')+')\nName: '+v('fn')+'\nPhone: '+v('fp');
+    e.preventDefault();
+    var v=function(id){return d.getElementById(id).value.trim();};
+    var phone=v('ph').replace(/[\s\-()]/g,'');
+    var r=[chk('svc',!!v('svc')),chk('br',!!v('br')),chk('dt',!!v('dt')&&v('dt')>=dt.min),chk('nm',v('nm').length>1),chk('ph',/^(\+92|0092|92|0)?3\d{9}$/.test(phone))];
+    if(r.indexOf(false)>-1){var b=f.querySelector('.bad input,.bad select');if(b)b.focus();return;}
+    var tod=f.querySelector('input[name=tod]:checked').value;
+    var msg='Assalam o Alaikum, I would like to book an appointment at Hifsa Khan Salon.\n\nService: '+v('svc')+'\nBranch: '+v('br')+'\nDate: '+v('dt')+' ('+tod+')\nName: '+v('nm')+'\nPhone: '+v('ph');
     var url='https://wa.me/923041111820?text='+encodeURIComponent(msg);
-    document.getElementById('ok-wa').href=url;
-    document.getElementById('bk').classList.add('done');
+    d.getElementById('ok-wa').href=url; window.__lastWA=url;
+    f.style.display='none'; ok.classList.add('show'); ok.focus();
     window.open(url,'_blank','noopener');
   });
-  f.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',function(){if(el.closest('.f').classList.contains('bad'))err(el,'');});});
 })();
 </script>
-
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}
@@ -641,6 +699,21 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
 [data-tilt]{transform-style:preserve-3d}
 .mk-light [data-shiny],.mk-static [data-shiny]{animation:none;-webkit-text-fill-color:currentColor;background:none}
 @media (prefers-reduced-motion:reduce){[data-shiny]{animation:none}}
+.mk-c{display:inline-block;will-change:transform}
+.mk-track{display:flex;width:max-content;will-change:transform}
+[data-velocity]{overflow:hidden}[data-velocity]>*{display:flex;width:max-content;will-change:transform}
+.mk-stack-card{position:sticky;top:80px;transform-origin:50% 0;will-change:transform}
+.mk-zoom-frame{position:relative;height:100vh;height:100svh;overflow:hidden;will-change:clip-path}
+.mk-zoom-frame>img,.mk-zoom-frame>video{width:100%;height:100%;object-fit:cover;display:block}
+[data-zoom]{position:relative}[data-zoom] .mk-zoom-in{position:absolute;z-index:2}
+[data-trail]{position:relative;overflow:hidden}
+.mk-trail-img{position:absolute;left:0;top:0;width:clamp(140px,18vw,260px);aspect-ratio:4/5;object-fit:cover;opacity:0;pointer-events:none;will-change:transform,opacity}
+.mk-intro{position:fixed;inset:0;z-index:9999;background:var(--mk-intro-bg,#111);color:var(--mk-intro-fg,#f4efe6);display:flex;align-items:flex-end;justify-content:flex-end;padding:4vw;clip-path:inset(0 0 0 0);pointer-events:none}
+.mk-intro-n{font:600 clamp(64px,14vw,200px)/.8 var(--mk-intro-font,inherit);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.mk-cursor{position:fixed;left:0;top:0;z-index:9998;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--mk-cursor,#111);pointer-events:none;opacity:0;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,opacity .3s;mix-blend-mode:var(--mk-cursor-blend,normal)}
+.mk-cursor-on .mk-cursor{opacity:1}.mk-cursor span{font:600 11px/1 var(--mk-cursor-font,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--mk-cursor-fg,#fff);opacity:0;transition:opacity .2s}
+.mk-cursor.is-big{width:84px;height:84px;margin:-42px 0 0 -42px}.mk-cursor.is-big span{opacity:1}
+.mk-static .mk-intro{display:none}
 </style>
 <script>/*!
  * GSAP 3.15.1
@@ -680,37 +753,59 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
 </script>
 <script>(function(){var e=`1.3.30`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<.05&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{wrapper;content;width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{element;options;touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e)),p=/* @__PURE__ */ new WeakMap;var m=class n{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_isManuallyLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;nestedInstances=/* @__PURE__ */ new Set;_nestedSweepFrame=0;_adopter=null;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;static get(e){return p.get(e)}constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:m=.1,infinite:h=!1,orientation:g=`vertical`,gestureOrientation:_=g===`horizontal`?`both`:`vertical`,touchMultiplier:v=1,wheelMultiplier:y=1,autoResize:b=!0,prevent:x,virtualScroll:S,overscroll:C=!0,autoRaf:w=!1,anchors:T=!1,autoToggle:E=!1,allowNestedScroll:D=!1,__experimental__naiveDimensions:O=!1,naiveDimensions:k=O,stopInertiaOnNavigate:A=!1,respectReducedMotion:j=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,g===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),t&&t!==document.documentElement||(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:m,infinite:h,gestureOrientation:_,orientation:g,touchMultiplier:v,wheelMultiplier:y,autoResize:b,prevent:x,virtualScroll:S,overscroll:C,autoRaf:w,anchors:T,autoToggle:E,allowNestedScroll:D,naiveDimensions:k,stopInertiaOnNavigate:A,respectReducedMotion:j},this.dimensions=new s(t,n,{autoResize:b}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:v,wheelMultiplier:y}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),p.set(this.rootElement,this)}destroy(){for(let e of this.nestedInstances)e.destroy();this.nestedInstances.clear(),p.get(this.rootElement)===this&&p.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener(`transitionend`,this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)&&this.internalReset()};onPointerDown=e=>{e.button===1&&this.internalReset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.internalReset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0,c=this.options.allowNestedScroll===`smooth`;if(o||s&&!c)return;let l=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(this._adopter&&l!==(this.isHorizontal?`horizontal`:`vertical`))return;let u=r.composedPath();u=u.slice(0,u.indexOf(this.rootElement));let d=this.options.prevent,f=e=>typeof d==`function`&&d?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||l===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||l===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`),p=u.find(e=>e instanceof HTMLElement&&(f(e)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n})));if(p){c&&(a&&this.options.smoothWheel||i&&this.options.syncTouch)&&!u.slice(u.indexOf(p)).some(e=>e instanceof HTMLElement&&f(e))&&this.isNestedAdoptable(p)&&this.adoptNestedScroller(p,e);return}if(s)return;let m=this.options.syncTouch&&i||this.options.smoothWheel&&a,h=!m&&r.type===`touchmove`&&!r.cancelable;if(this.isStopped||this.isLocked&&!h){r.cancelable&&r.preventDefault();return}if(!m){this.isScrolling=`native`,this.isLocked=!1,this.animate.stop(),this.settleNativeScrollLater(),r.lenisStopPropagation=!0;return}let g=n;this.options.gestureOrientation===`both`?g=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(g=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._adopter?g:n)>0||this.animatedScroll===this.limit&&(this._adopter?g:n)<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let _=i&&this.options.syncTouch,v=i&&r.type===`touchend`;v&&(g=Math.sign(g)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+g,{programmatic:!1,..._?{lerp:v?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.settleNativeScrollLater()}};settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!==`smooth`&&(this.isScrolling!==!1||this.velocity!==0)&&(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit())},400)}internalReset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}reset(){this.internalReset(),this.emit()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty(`overflow`):this.internalStart())}internalStart(){this.isStopped&&(this.internalReset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty(`overflow`,`clip`):this.internalStop())}internalStop(){this.isStopped||(this.internalReset(),this.isStopped=!0,this.emit())}lock(){this._isManuallyLocked=!0,this.updateClassName()}unlock(){this._isManuallyLocked=!1,this._isLocked=!1,this.updateClassName()}raf=e=>{let t=this.time||e;if(this.time=e,this.animate.advance((e-t)*.001),this.nestedInstances.size>0){for(let n of this.nestedInstances)n.time=t,n.raf(e);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=this.isAnimating?requestAnimationFrame(this.raf):null)};get isAnimating(){if(this.animate.isRunning)return!0;for(let e of this.nestedInstances)if(e.isAnimating)return!0;return!1}startRaf(){if(this._adopter)return this._adopter.startRaf();this.options.autoRaf&&this._rafId===null&&(this._rafId=requestAnimationFrame(e=>{this.time=e-1e3/60,this.raf(e)}))}scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this._isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);m===this.targetScroll?(l?.(this),u?.(this)):(this.userData=p??{},r?(this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.internalReset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()})):(a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.internalReset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}}),this.startRaf()))}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let e of this.nestedInstances)e.rootElement.isConnected||(this.nestedInstances.delete(e),e.destroy())}isNestedAdoptable(e){return!(p.has(e)||e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement||e instanceof HTMLSelectElement||e.isContentEditable)}adoptNestedScroller(e,t){let r=getComputedStyle(e),i=[`auto`,`overlay`,`scroll`].includes(r.overflowX)&&e.scrollWidth>e.clientWidth,a=[`auto`,`overlay`,`scroll`].includes(r.overflowY)&&e.scrollHeight>e.clientHeight,o=i&&!a?`horizontal`:`vertical`,s=window.lenis?.horizontal,c=new n({wrapper:e,content:e.firstElementChild??e,eventsTarget:e,orientation:o,gestureOrientation:o,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});c._adopter=this,window.lenis&&(window.lenis.horizontal=s),this.nestedInstances.add(c),t.event.type.includes(`touch`)&&(c.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,c.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,c.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,c.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),c.onVirtualScroll(t)}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)||(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked||this._isManuallyLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=m,globalThis.Lenis.prototype=m.prototype})();
 //# sourceMappingURL=lenis.min.js.map</script>
-<script>/* Motion kit: GSAP + ScrollTrigger + SplitText + Lenis, with React Bits-style effects in vanilla JS.
-   Markup hooks (add to elements):
-   data-split        headline: words rise in (React Bits "SplitText"/"BlurText")
-   data-reveal       fade + rise on scroll (optional value = delay in s)
-   data-stagger      children fade + rise one after another on scroll
-   data-parallax="0.15"  image/background drifts on scroll (desktop / capable devices only)
-   data-clip         image reveals with a clip-path wipe
-   data-count="1250" number counts up (React Bits "CountUp"); data-suffix="+" optional
-   data-magnet       button gently follows the cursor (React Bits "Magnet"), pointer devices only
-   data-tilt         card tilts in 3D toward the cursor (React Bits "TiltedCard"), pointer devices only
-   data-shiny        text gets a moving shine (React Bits "ShinyText"), CSS only
-   data-marquee      children scroll horizontally forever
-   Low-end gating: phones with <=4 cores or <=3GB RAM, or Save-Data, get light mode:
-   no Lenis, no parallax, no tilt/magnet, shorter animations. Reduced-motion users get no motion at all. */
+<script>
+/* Motion kit v2: GSAP + ScrollTrigger + SplitText + Lenis, with React Bits-style effects in vanilla JS.
+   Works on phones too: only truly low-end devices (or a slow measured frame rate) drop to light mode.
+   Markup hooks:
+   BASICS
+   data-split          headline words rise in (React Bits "SplitText")
+   data-split="chars"  letters rise in with a slight rotation (use on short display words)
+   data-reveal         fade + rise on scroll (value = delay in s)
+   data-stagger        children fade + rise one after another
+   data-clip           image reveals with a clip-path wipe
+   data-parallax="0.15" element drifts on scroll (phones get half the distance)
+   data-count="1250"   number counts up; data-suffix="+" optional
+   data-marquee="28"   children scroll horizontally forever (value = seconds per loop)
+   data-magnet / data-tilt   pointer devices only
+   data-shiny          moving shine on text (CSS)
+   SIGNATURE EFFECTS (pick 2-3 per site; each is visible on phones too)
+   data-hscroll        pinned horizontal scroll gallery. Markup: <section data-hscroll><div class="mk-track">...panels...</div></section>
+   data-stack          sticky stacking cards: direct children stack; the ones underneath scale back and darken.
+                       Give children position:sticky; top:<n>px yourself (mk-stack-card adds sticky top:80px by default).
+   data-zoom           "window to full-bleed": a small inset frame grows to full screen while pinned.
+                       Markup: <section data-zoom><div class="mk-zoom-frame"><img ...></div><div class="mk-zoom-in">overlay text</div></section>
+   data-velocity="40"  marquee whose speed and skew react to scroll velocity (React Bits "ScrollVelocity")
+   data-scramble       text decodes from random glyphs when it enters (React Bits "DecryptedText")
+   data-trail          image trail following the pointer inside the element (React Bits "ImageTrail").
+                       Put source images inside <div class="mk-trail-src" hidden><img src=..>..</div>. On touch it auto-plays.
+   data-cursor         (on <body>) custom cursor that grows over [data-cursor-label="View"] elements (desktop only)
+   data-intro          (on <body>) page-load curtain with a 0-100 counter, then wipes away (~1.5s)
+   data-fill           paragraph words fill in as you scroll through it (React Bits "ScrollReveal")
+   data-spin="180"     element rotates with scroll (badges, stamps, SVG marks)
+   Reduced-motion users get no motion. */
 (function(){
   var d=document, w=window, H=d.documentElement;
   var reduce=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse=w.matchMedia('(pointer: coarse)').matches;
   var cores=navigator.hardwareConcurrency||4, mem=navigator.deviceMemory||4;
   var saveData=navigator.connection&&navigator.connection.saveData;
-  var lowEnd=saveData||cores<=2||mem<=2;
-  var light=lowEnd||(coarse&&w.innerWidth<1024);
-  H.classList.add('mk-js'); if(light) H.classList.add('mk-light');
-  w.MK={light:light,lowEnd:lowEnd,reduce:reduce};
+  var lowEnd=!!(saveData||cores<=2||mem<=2);
+  var light=lowEnd;
+  H.classList.add('mk-js'); if(coarse) H.classList.add('mk-touch'); if(light) H.classList.add('mk-light');
+  w.MK={light:light,lowEnd:lowEnd,reduce:reduce,coarse:coarse};
   if(!w.gsap||reduce){H.classList.add('mk-static');return;}
   gsap.registerPlugin(ScrollTrigger); if(w.SplitText) gsap.registerPlugin(SplitText);
   gsap.config({force3D:true}); gsap.ticker.lagSmoothing(500,33);
-  var dur=light?.6:.9, ease='power3.out';
+  if(coarse) ScrollTrigger.config({ignoreMobileResize:true});
+  var dur=light?.6:.9, ease='power3.out', heavy=[];
 
-  // Lenis smooth scroll: desktop/capable only; touch keeps native scrolling (smoothest on Android)
-  if(!light&&!coarse&&w.Lenis){
+  // Measure the real frame rate for 1.2s: a slow phone drops to light mode and the scrubbed extras are removed.
+  (function(){var n=0,t0=0,last=0,slow=0;function f(t){if(!t0){t0=last=t;}else{var dt=t-last;last=t;n++;if(dt>34)slow++;}
+    if(t-t0<1200){requestAnimationFrame(f);}else if(n>10&&slow/n>.35){light=w.MK.light=true;H.classList.add('mk-light');
+      heavy.forEach(function(st){try{st.kill(true);}catch(e){}});d.dispatchEvent(new Event('mk:light'));}}
+    requestAnimationFrame(f);})();
+
+  if(!coarse&&!light&&w.Lenis){
     var lenis=new Lenis({lerp:.1,smoothWheel:true});
     lenis.on('scroll',ScrollTrigger.update);
     gsap.ticker.add(function(t){lenis.raf(t*1000);});
@@ -718,29 +813,40 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
     d.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&d.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-80});}});});
   }
 
-  // Split headlines
+  // Intro curtain
+  var introDelay=0;
+  if(d.body.hasAttribute('data-intro')){
+    var cv=d.createElement('div');cv.className='mk-intro';cv.setAttribute('aria-hidden','true');cv.innerHTML='<span class="mk-intro-n">0</span>';
+    d.body.appendChild(cv);var io={v:0},num=cv.firstChild;introDelay=1.2;
+    gsap.timeline().to(io,{v:100,duration:.85,ease:'power2.inOut',onUpdate:function(){num.textContent=Math.round(io.v);}})
+      .to(cv,{clipPath:'inset(0 0 100% 0)',duration:.6,ease:'power4.inOut'},'+=.05').add(function(){cv.remove();});
+  }
+
   d.querySelectorAll('[data-split]').forEach(function(el){
     if(!w.SplitText){gsap.from(el,{y:30,opacity:0,duration:dur,ease:ease});return;}
-    var s=new SplitText(el,{type:'words',wordsClass:'mk-w',mask:'words'});
+    var chars=el.dataset.split==='chars';
+    var s=new SplitText(el,{type:chars?'words,chars':'words',wordsClass:'mk-w',charsClass:'mk-c',mask:chars?'chars':'words'});
     var inHero=el.getBoundingClientRect().top<w.innerHeight;
-    gsap.from(s.words,{yPercent:110,opacity:0,duration:dur*1.1,ease:'power4.out',stagger:light?.03:.06,
-      scrollTrigger:inHero?null:{trigger:el,start:'top 85%',once:true},delay:inHero?.15:0});
+    gsap.from(chars?s.chars:s.words,{yPercent:chars?120:110,rotate:chars?8:0,opacity:0,duration:dur*1.1,ease:'power4.out',stagger:chars?.025:(light?.03:.06),
+      scrollTrigger:inHero?null:{trigger:el,start:'top 85%',once:true},delay:inHero?.15+introDelay:0});
   });
   d.querySelectorAll('[data-reveal]').forEach(function(el){
-    gsap.from(el,{y:light?20:36,opacity:0,duration:dur,ease:ease,delay:parseFloat(el.dataset.reveal)||0,
-      scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    var inHero=el.getBoundingClientRect().top<w.innerHeight;
+    gsap.from(el,{y:light?20:36,opacity:0,duration:dur,ease:ease,delay:(parseFloat(el.dataset.reveal)||0)+(inHero?introDelay:0),
+      scrollTrigger:inHero?null:{trigger:el,start:'top 88%',once:true}});
   });
   d.querySelectorAll('[data-stagger]').forEach(function(el){
     gsap.from(el.children,{y:light?18:40,opacity:0,duration:dur,ease:ease,stagger:light?.05:.09,
       scrollTrigger:{trigger:el,start:'top 85%',once:true}});
   });
   d.querySelectorAll('[data-clip]').forEach(function(el){
-    gsap.fromTo(el,{clipPath:'inset(12% 12% 12% 12% round 18px)',scale:1.06},{clipPath:'inset(0% 0% 0% 0% round 0px)',scale:1,duration:dur*1.3,ease:'power3.inOut',
+    gsap.fromTo(el,{clipPath:'inset(12% 12% 12% 12%)',scale:1.06},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:dur*1.3,ease:'power3.inOut',
       scrollTrigger:{trigger:el,start:'top 85%',once:true}});
   });
-  if(!light) d.querySelectorAll('[data-parallax]').forEach(function(el){
-    var a=parseFloat(el.dataset.parallax)||.15;
-    gsap.fromTo(el,{yPercent:-a*50},{yPercent:a*50,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+  d.querySelectorAll('[data-parallax]').forEach(function(el){
+    var a=(parseFloat(el.dataset.parallax)||.15)*(coarse?.5:1);
+    var tw=gsap.fromTo(el,{yPercent:-a*50},{yPercent:a*50,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+    heavy.push(tw.scrollTrigger);
   });
   d.querySelectorAll('[data-count]').forEach(function(el){
     var end=parseFloat(el.dataset.count), suf=el.dataset.suffix||'', o={v:0};
@@ -753,6 +859,89 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
     inner.innerHTML+=inner.innerHTML;
     gsap.to(inner,{xPercent:-50,duration:parseFloat(el.dataset.marquee)||28,ease:'none',repeat:-1});
   });
+
+  // Velocity marquee
+  d.querySelectorAll('[data-velocity]').forEach(function(el){
+    var inner=el.firstElementChild; if(!inner) return;
+    inner.innerHTML+=inner.innerHTML;
+    var base=parseFloat(el.dataset.velocity)||40, x=0, sign=el.dataset.dir==='right'?1:-1, dir=sign, boost=0, vis=false;
+    var skew=gsap.quickTo(inner,'skewX',{duration:.4});
+    ScrollTrigger.create({trigger:el,start:'top bottom',end:'bottom top',onToggle:function(s){vis=s.isActive;},
+      onUpdate:function(s){var v=s.getVelocity();boost=Math.min(Math.abs(v)/400,6);dir=(v<0?-1:1)*sign*-1;skew(gsap.utils.clamp(-8,8,v/-300));}});
+    var wid=0; function m(){wid=inner.scrollWidth/2;} m(); w.addEventListener('resize',m); w.addEventListener('load',m);
+    gsap.ticker.add(function(t,dt){if(!vis||!wid)return;boost*=.94;x+=dir*(wid/(base*60))*(1+boost)*(dt/16.7);if(x<=-wid)x+=wid;if(x>0)x-=wid;gsap.set(inner,{x:x});});
+  });
+
+  // Pinned horizontal scroll
+  d.querySelectorAll('[data-hscroll]').forEach(function(sec){
+    var tr=sec.querySelector('.mk-track'); if(!tr) return;
+    var dist=function(){return Math.max(0,tr.scrollWidth-sec.clientWidth);};
+    gsap.to(tr,{x:function(){return -dist();},ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:function(){return '+='+dist();},pin:true,scrub:coarse?.6:1,invalidateOnRefresh:true,anticipatePin:1}});
+  });
+
+  // Sticky stacking cards
+  d.querySelectorAll('[data-stack]').forEach(function(wrap){
+    var cards=[].slice.call(wrap.children);
+    cards.forEach(function(c,i){c.classList.add('mk-stack-card');c.style.zIndex=i+1;if(i===cards.length-1)return;
+      var top=parseFloat(getComputedStyle(c).top)||80;
+      var tw=gsap.to(c,{scale:.92,filter:'brightness(.62)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top '+top+'px',scrub:true}});
+      heavy.push(tw.scrollTrigger);});
+  });
+
+  // Window to full-bleed zoom
+  d.querySelectorAll('[data-zoom]').forEach(function(sec){
+    var fr=sec.querySelector('.mk-zoom-frame'); if(!fr) return;
+    var img=fr.querySelector('img,video');
+    var tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+=120%',pin:true,scrub:coarse?.5:1}});
+    tl.fromTo(fr,{clipPath:coarse?'inset(24% 12% 24% 12%)':'inset(22% 30% 22% 30%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none'},0);
+    if(img) tl.fromTo(img,{scale:1.25},{scale:1,ease:'none'},0);
+    sec.querySelectorAll('.mk-zoom-in').forEach(function(t){tl.fromTo(t,{opacity:0,y:40},{opacity:1,y:0,ease:'none',duration:.3},.62);});
+  });
+
+  // Decode text
+  var GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>';
+  d.querySelectorAll('[data-scramble]').forEach(function(el){
+    var txt=el.textContent; el.setAttribute('aria-label',txt);
+    var run=function(){var f=0,tot=Math.min(26,Math.max(12,txt.length));(function step(){f++;var out='';for(var i=0;i<txt.length;i++){var ch=txt[i];out+=(ch===' '||i<(f/tot)*txt.length)?ch:GL[(Math.random()*GL.length)|0];}el.textContent=out;if(f<tot)setTimeout(step,34);else el.textContent=txt;})();};
+    ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:run});
+  });
+
+  // Scroll-driven word fill
+  d.querySelectorAll('[data-fill]').forEach(function(el){
+    if(!w.SplitText) return;
+    var s=new SplitText(el,{type:'words',wordsClass:'mk-fw'});
+    gsap.fromTo(s.words,{opacity:.18},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}});
+  });
+
+  d.querySelectorAll('[data-spin]').forEach(function(el){
+    gsap.to(el,{rotate:parseFloat(el.dataset.spin)||180,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  // Image trail
+  d.querySelectorAll('[data-trail]').forEach(function(area){
+    var src=area.querySelector('.mk-trail-src'); if(!src) return;
+    var urls=[].map.call(src.querySelectorAll('img'),function(i){return i.getAttribute('src');}); if(!urls.length) return;
+    var pool=[],k=0,lx=-999,ly=-999;
+    for(var i=0;i<8;i++){var im=d.createElement('img');im.className='mk-trail-img';im.alt='';im.decoding='async';im.loading='lazy';im.src=urls[i%urls.length];area.appendChild(im);pool.push(im);}
+    function drop(x,y){var im=pool[k%pool.length];im.src=urls[k%urls.length];k++;
+      gsap.killTweensOf(im);gsap.set(im,{x:x,y:y,xPercent:-50,yPercent:-50,scale:.6,opacity:1,zIndex:k,rotate:gsap.utils.random(-7,7)});
+      gsap.to(im,{scale:1,duration:.5,ease:'power3.out'});gsap.to(im,{opacity:0,scale:.82,duration:.7,delay:.75,ease:'power2.in'});}
+    if(!coarse){area.addEventListener('pointermove',function(e){var r=area.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(Math.hypot(x-lx,y-ly)>90){lx=x;ly=y;drop(x,y);}});}
+    var on=false,t=0,auto=coarse;
+    ScrollTrigger.create({trigger:area,start:'top 80%',end:'bottom 20%',onToggle:function(s){on=s.isActive;}});
+    if(!coarse) area.addEventListener('pointerenter',function(){auto=false;});
+    setInterval(function(){if(!on||!auto||light)return;t+=.55;var r=area.getBoundingClientRect();drop(r.width*(.5+.32*Math.cos(t)),r.height*(.5+.28*Math.sin(t*1.3)));},440);
+    if(!coarse) auto=true;
+  });
+
+  // Custom cursor
+  if(!coarse&&d.body.hasAttribute('data-cursor')){
+    var cu=d.createElement('div');cu.className='mk-cursor';cu.setAttribute('aria-hidden','true');cu.innerHTML='<span></span>';d.body.appendChild(cu);
+    var cx=gsap.quickTo(cu,'x',{duration:.25,ease:'power3'}),cy=gsap.quickTo(cu,'y',{duration:.25,ease:'power3'});
+    w.addEventListener('pointermove',function(e){cx(e.clientX);cy(e.clientY);H.classList.add('mk-cursor-on');});
+    d.querySelectorAll('[data-cursor-label]').forEach(function(a){a.addEventListener('pointerenter',function(){cu.firstChild.textContent=a.dataset.cursorLabel;cu.classList.add('is-big');});a.addEventListener('pointerleave',function(){cu.classList.remove('is-big');});});
+  }
+
   if(!coarse&&!light){
     d.querySelectorAll('[data-magnet]').forEach(function(el){
       var xs=gsap.quickTo(el,'x',{duration:.4,ease:'power3'}), ys=gsap.quickTo(el,'y',{duration:.4,ease:'power3'});
@@ -768,6 +957,7 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
   }
   w.addEventListener('load',function(){ScrollTrigger.refresh();});
 })();
+
 </script>
 
 <!-- liquid-hero: unicorn.studio-style "liquid gloss" on a photo.
@@ -782,7 +972,9 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
 <script>
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||(window.MK&&window.MK.light)) return;
+  const FORCE=/[?&]fx=1/.test(location.search)||window.__FXFORCE;
+  const coarse=matchMedia('(pointer: coarse)').matches;
+  if(reduce||(window.MK&&window.MK.lowEnd&&!FORCE)) return;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const FS=`precision highp float;varying vec2 v;uniform sampler2D tx;uniform vec2 res,img,m;uniform float t,st,gl,hv;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -814,7 +1006,7 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
     const c=document.createElement('canvas'); c.className='lq-canvas'; c.setAttribute('aria-hidden','true');
     const gl=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}); if(!gl) return;
     const dbg=gl.getExtension('WEBGL_debug_renderer_info');
-    if(dbg&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))) return;
+    if(!FORCE&&dbg&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))) return;
     const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o;};
     const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return; gl.useProgram(pr);
@@ -831,13 +1023,20 @@ footer{background:var(--espresso);color:var(--bone);padding:clamp(60px,8vw,110px
       gl.uniform2f(U('img'),src.naturalWidth,src.naturalHeight);
       el.appendChild(c); el.classList.add('lq-on');
       let mx=.65,my=.45,tx2=mx,ty2=my,hv=0,htarget=0,vis=true,last=0;const t0=performance.now();
-      const size=()=>{const d=Math.min(devicePixelRatio||1,1.25);c.width=el.clientWidth*d;c.height=el.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(U('res'),c.width,c.height);};
+      const size=()=>{const d=FORCE?1:coarse?Math.min((devicePixelRatio||1)*.5,.9):Math.min(devicePixelRatio||1,1.25);c.width=el.clientWidth*d;c.height=el.clientHeight*d;gl.viewport(0,0,c.width,c.height);gl.uniform2f(U('res'),c.width,c.height);};
       size(); addEventListener('resize',size);
       const host=el.closest('section')||el;
       host.addEventListener('pointermove',e=>{const R=el.getBoundingClientRect();tx2=(e.clientX-R.left)/R.width;ty2=(e.clientY-R.top)/R.height;htarget=1;});
       host.addEventListener('pointerleave',()=>htarget=0);
+      let auto=true; host.addEventListener('pointerenter',()=>{if(!coarse)auto=false;});
+      let slow=0,frames=0,dead=false;
+      const kill=()=>{dead=true;c.remove();el.classList.remove('lq-on');};
+      document.addEventListener('mk:light',()=>{if(!FORCE)kill();});
       new IntersectionObserver(([en])=>vis=en.isIntersecting).observe(el);
-      const loop=now=>{requestAnimationFrame(loop); if(!vis||now-last<16) return; last=now;
+      const cap=coarse?32:16;
+      const loop=now=>{if(dead)return;requestAnimationFrame(loop); if(!vis||now-last<cap) return; const dt=now-last; last=now;
+        if(!FORCE&&frames<90){frames++; if(dt>60&&frames>5) slow++; if(frames===90&&slow>30){kill();return;}}
+        if(auto){const k=(now-t0)/1000; tx2=.5+.28*Math.cos(k*.45); ty2=.45+.22*Math.sin(k*.6); htarget=.8;}
         mx+=(tx2-mx)*.08;my+=(ty2-my)*.08;hv+=(htarget-hv)*.04;
         gl.uniform1f(U('t'),(now-t0)/1000);gl.uniform2f(U('m'),mx,my);gl.uniform1f(U('hv'),.35+hv*.65);
         gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};

@@ -27,6 +27,11 @@ labelled as such on the page.
 | Shafaq n Kami Salon | Emailed shafaqnkamisalon@gmail.com | Follow up: WhatsApp 0317 7225511 |
 | Iram Asif Beauty Salon | Emailed irambeautysalon@gmail.com | Follow up: WhatsApp 0302 4689737 |
 | The Makeup Atelier | Emailed contact@themakeupatelier.com | No phone found; message their Instagram |
+| Padel Arena (K21 Club, Model Town) | Emailed padelarena.pk@gmail.com | Follow up: WhatsApp 0341 3911999, or call 0321 8477666 |
+| Prime Padel Haus (DHA Phase 4, Sector KK) | No email or phone found | Instagram DM or visit; send padel video + demo |
+| Padel Nexus (Main Canal Rd, Harbanspura) | No email | WhatsApp 0324 7233507: send video + demo |
+| Sportsvilla 360 (Shadiwal Rd, Johar Town) | No email | WhatsApp 0321 4620379: send video + demo |
+| Maidaan Sports Arena (Block L, Johar Town) | No email | WhatsApp 0325 1181822: send video + demo |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 
@@ -81,3 +86,9 @@ Assalam o Alaikum! I'm Shehryar, a 14-year-old web designer from Lahore. Yesterd
 designed for [BRAND] (screenshots attached here too). It lets customers order/book straight on WhatsApp and is built
 to show up on Google. Full website PKR 50,000, live within a week. Can I send you the demo to try on your phone?
 Shehryar, 0321 0077442
+
+## What to send on WhatsApp
+Each brand folder has `<brand>-preview.mp4` (a 19-second phone recording showing the animations) and `index.html` (the working demo). Send the video first, then the demo file.
+
+## One photo, one website
+`_shared/photo-registry.txt` records which site owns each photo. `_shared/claim-photo.sh` claims a photo; `_shared/check-photos.sh <brand>` must print nothing before a site is sent.
