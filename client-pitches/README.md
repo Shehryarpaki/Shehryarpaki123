@@ -22,6 +22,11 @@ labelled as such on the page.
 | Castello Banquet Hall | Emailed castellobanquethalls@gmail.com | Follow up: WhatsApp 0326 2333666 |
 | Heaven Marquee Bahria Town | Emailed heavenmarquee118@gmail.com | Follow up: WhatsApp 0302 9056010 |
 | Dental Professionals | Emailed team.dentalprofessionals@gmail.com | Follow up: WhatsApp 0308 4441414, or 042 3576 1414 |
+| Mehwish Almas (salon) | Emailed Info@mehwishalmas.com | No phone found; visit 35-Z DHA Phase 3 or message their Instagram |
+| Hifsa Khan Salon | Emailed info@hifsakhansalon.com | Follow up: WhatsApp 0304 1111820 |
+| Shafaq n Kami Salon | Emailed shafaqnkamisalon@gmail.com | Follow up: WhatsApp 0317 7225511 |
+| Iram Asif Beauty Salon | Emailed irambeautysalon@gmail.com | Follow up: WhatsApp 0302 4689737 |
+| The Makeup Atelier | Emailed contact@themakeupatelier.com | No phone found; message their Instagram |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 
