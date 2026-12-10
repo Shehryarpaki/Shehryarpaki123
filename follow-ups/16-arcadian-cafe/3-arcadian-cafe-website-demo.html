@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcadian Cafe Lahore | Brunch, Steaks &amp; Desserts | Reserve or Order Online</title>
+<meta name="description" content="Arcadian Cafe Lahore: all-day brunch, continental, steaks, pastas, hi-tea and desserts in Gulberg, Packages Mall, DHA Phase 6 and Emporium Mall. Reserve a table or order on WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Arcadian Cafe",
+  "servesCuisine": ["Continental", "Brunch", "Steaks", "Pasta", "Desserts", "Cafe"],
+  "priceRange": "PKR 1,500 - 6,000",
+  "telephone": "+92-321-9555400",
+  "acceptsReservations": "True",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "28-K Gulberg II, Mini Market, opposite Mobilink House",
+    "addressLocality": "Lahore",
+    "addressRegion": "Punjab",
+    "addressCountry": "PK"
+  },
+  "department": [
+    {"@type": "Restaurant", "name": "Arcadian Cafe - Packages Mall", "telephone": "+92-305-6932222",
+     "address": {"@type": "PostalAddress", "streetAddress": "G21-22 Ground Floor, Gate 4, Packages Mall, Walton Road", "addressLocality": "Lahore", "addressCountry": "PK"}},
+    {"@type": "Restaurant", "name": "Arcadian Cafe - DHA Phase 6",
+     "address": {"@type": "PostalAddress", "streetAddress": "DHA Phase 6", "addressLocality": "Lahore", "addressCountry": "PK"}},
+    {"@type": "Restaurant", "name": "Arcadian Cafe - Emporium Mall",
+     "address": {"@type": "PostalAddress", "streetAddress": "Emporium Mall, Johar Town", "addressLocality": "Lahore", "addressCountry": "PK"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --cream:#FAF5EC; --cream-2:#F2EADB; --paper:#FFFDF8;
+  --forest:#1F3A2E; --forest-2:#2C4E3E; --forest-ink:#14261E;
+  --brass:#B08A47; --brass-2:#D4B57A; --brass-ink:#8A6A2F;
+  --ink:#1E241F; --muted:#5A6058; --line:#E4D9C4;
+  --wa:#1E8E4E;
+  --r:18px; --r-lg:28px;
+  --shadow:0 1px 2px rgba(20,38,30,.06),0 12px 32px -12px rgba(20,38,30,.22);
+  --serif:"Fraunces",Georgia,serif; --sans:"Nunito",system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em;color:var(--forest-ink)}
+p{margin:0}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(32px,5vw,50px);margin-top:12px}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:18px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s;font-family:var(--sans)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px -8px rgba(30,142,78,.6)}
+.btn-wa:hover{background:#177a42;transform:translateY(-2px)}
+.btn-brass{background:var(--brass-2);color:var(--forest-ink)}
+.btn-brass:hover{background:#e2c690;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(250,245,236,.5);color:var(--cream)}
+.btn-ghost:hover{background:rgba(250,245,236,.1);border-color:var(--cream)}
+.btn-forest{background:var(--forest);color:var(--cream)}
+.btn-forest:hover{background:var(--forest-2);transform:translateY(-2px)}
+.btn-outline{border-color:var(--forest);color:var(--forest)}
+.btn-outline:hover{background:var(--forest);color:var(--cream)}
+
+/* ribbon + header */
+.ribbon{background:var(--forest-ink);color:var(--brass-2);font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.03em}
+.ribbon strong{color:var(--cream);font-weight:700}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,245,236,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:40px;height:40px;flex:none}
+.logo-text{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--forest-ink);line-height:1}
+.logo-text small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--brass-ink);font-weight:800;margin-top:3px}
+.nav-links{display:none;gap:28px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:700;font-size:15px;color:var(--forest);padding:8px 0;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--brass);transform:scaleX(0);transition:transform .25s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav .btn{min-height:46px;padding:0 18px;font-size:15px}
+.nav-call{display:none}
+@media(min-width:960px){.nav-links{display:flex}.nav-call{display:inline-flex}}
+
+/* hero */
+.hero{position:relative;background:var(--forest);color:var(--cream);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 60% 70% at 85% 20%,rgba(212,181,122,.22),transparent 60%),radial-gradient(ellipse 50% 60% at 0% 100%,rgba(20,38,30,.9),transparent 70%)}
+.hero-pattern{position:absolute;inset:0;z-index:-1;opacity:.07}
+.hero-grid{display:grid;gap:44px;padding:56px 0 72px;align-items:center}
+.hero h1{color:var(--cream);font-size:clamp(42px,8.4vw,80px);font-weight:600;margin-top:18px}
+.hero h1 em{font-style:italic;color:var(--brass-2);font-weight:400}
+.hero .eyebrow{color:var(--brass-2)}
+.hero-lede{font-size:19px;color:rgba(250,245,236,.86);margin-top:20px;max-width:520px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:15px;color:rgba(250,245,236,.8)}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:18px;height:18px;color:var(--brass-2)}
+.hero-art{position:relative;max-width:520px;width:100%;margin-inline:auto}
+.plate-card{position:relative;aspect-ratio:1/1;border-radius:50% 50% var(--r-lg) var(--r-lg);background:linear-gradient(160deg,#2f5644,#1a3227);border:1.5px solid rgba(212,181,122,.45);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.plate-card svg{width:100%;height:100%}
+.float-chip{position:absolute;background:var(--paper);color:var(--forest-ink);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}
+.float-chip b{font-family:var(--serif);font-size:20px;display:block}
+.float-chip .ic{width:38px;height:38px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;color:var(--brass-ink);flex:none}
+.float-chip .ic svg{width:20px;height:20px}
+.chip-a{left:-6px;bottom:28px}
+.chip-b{right:-6px;top:30px}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.1fr .9fr;padding:84px 0 100px}.chip-a{left:-30px}.chip-b{right:-24px}}
+
+@media(max-width:480px){.hero-ctas .btn{width:100%}.ribbon{font-size:11.5px;letter-spacing:0}}
+/* trust strip */
+.strip{background:var(--forest-ink);color:var(--cream)}
+.strip-row{display:flex;gap:14px 40px;flex-wrap:wrap;justify-content:center;padding:18px 0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-2)}
+.strip-row span{display:inline-flex;align-items:center;gap:10px}
+.strip-row span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+
+/* quick actions */
+.quick{display:grid;gap:16px;margin-top:-40px;position:relative;z-index:2}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.q:hover{transform:translateY(-4px);border-color:var(--brass)}
+.q .ic{width:50px;height:50px;border-radius:14px;background:var(--forest);color:var(--brass-2);display:grid;place-items:center;flex:none}
+.q .ic svg{width:24px;height:24px}
+.q h3{font-size:22px}
+.q p{color:var(--muted);font-size:15px;margin-top:4px}
+.q .go{font-weight:800;color:var(--brass-ink);font-size:14px;margin-top:8px;display:inline-flex;gap:6px;align-items:center}
+@media(min-width:760px){.quick{grid-template-columns:repeat(3,1fr)}}
+
+/* menu */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:700 15px var(--sans);color:var(--forest);cursor:pointer;transition:all .2s}
+.tab[aria-selected="true"]{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.tab:hover{border-color:var(--forest)}
+.menu-grid{display:grid;gap:20px}
+@media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.dish:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dish[hidden]{display:none}
+.ph{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.ph svg.art{width:62%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 14px 18px rgba(20,38,30,.25))}
+.ph::before{content:"";position:absolute;inset:12px;border:1px solid rgba(176,138,71,.4);border-radius:18px;pointer-events:none;z-index:2}
+.ph .cap{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;background:rgba(255,253,248,.9);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.ph-a{background:radial-gradient(circle at 50% 45%,#f7e9cd,#e8d3ab 70%)}
+.ph-b{background:radial-gradient(circle at 50% 45%,#dfe9df,#bccfbf 70%)}
+.ph-c{background:radial-gradient(circle at 50% 45%,#f4dccb,#e2bba0 70%)}
+.ph-d{background:radial-gradient(circle at 50% 45%,#efe4d0,#d8c4a0 70%)}
+.dish-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dish-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dish h3{font-size:23px}
+.price{font-weight:800;color:var(--forest);white-space:nowrap;font-size:16px}
+.price small{font-weight:700;color:var(--brass-ink);font-size:11px;letter-spacing:.06em;display:block;text-align:right}
+.dish p{color:var(--muted);font-size:15.5px}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink);background:#F5ECDA;padding:4px 10px;border-radius:999px}
+.menu-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--cream-2);border-radius:var(--r);padding:20px 24px}
+.menu-note p{color:var(--muted);font-size:15px}
+
+/* app band */
+.app{background:var(--forest);color:var(--cream);border-radius:var(--r-lg);overflow:hidden;position:relative;display:grid;gap:30px;padding:44px 28px}
+.app h2{color:var(--cream);font-size:clamp(30px,4.6vw,46px);margin-top:12px}
+.app .eyebrow{color:var(--brass-2)}
+.app p{color:rgba(250,245,236,.82);margin-top:14px;max-width:460px}
+.app ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.app li{display:flex;gap:10px;align-items:center}
+.app li svg{width:20px;height:20px;color:var(--brass-2);flex:none}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--forest-ink);border:1px solid rgba(212,181,122,.35);color:var(--cream);text-decoration:none;border-radius:14px;padding:10px 18px;min-height:56px;transition:border-color .2s,transform .2s}
+.store:hover{border-color:var(--brass-2);transform:translateY(-2px)}
+.store svg{width:26px;height:26px}
+.store span{font-size:11px;line-height:1.2;color:rgba(250,245,236,.7)}
+.store b{display:block;font-size:17px;color:var(--cream)}
+.phone{width:240px;height:460px;margin-inline:auto;border-radius:40px;background:#0f1d16;padding:12px;box-shadow:0 40px 70px -25px rgba(0,0,0,.7),inset 0 0 0 1.5px rgba(212,181,122,.4)}
+.screen{width:100%;height:100%;border-radius:30px;background:var(--cream);overflow:hidden;display:flex;flex-direction:column}
+.screen-top{background:var(--forest);padding:28px 16px 18px;color:var(--cream)}
+.screen-top small{font-size:10px;letter-spacing:.2em;color:var(--brass-2);font-weight:800}
+.screen-top div{font-family:var(--serif);font-size:20px}
+.screen-list{padding:12px;display:grid;gap:10px}
+.s-item{background:#fff;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;border:1px solid var(--line)}
+.s-thumb{width:42px;height:42px;border-radius:10px;flex:none}
+.s-item b{font-size:12.5px;display:block;color:var(--forest-ink);line-height:1.2}
+.s-item i{font-style:normal;font-size:11px;color:var(--muted)}
+.s-btn{margin:auto 12px 14px;background:var(--forest);color:var(--cream);text-align:center;border-radius:999px;padding:10px;font-weight:800;font-size:13px}
+@media(min-width:900px){.app{grid-template-columns:1.2fr .8fr;padding:64px;align-items:center}}
+
+/* reserve */
+.reserve-grid{display:grid;gap:36px}
+@media(min-width:960px){.reserve-grid{grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}}
+.contact-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.contact-list a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:14px 16px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:border-color .2s}
+.contact-list a:hover{border-color:var(--brass)}
+.contact-list .ic{width:44px;height:44px;border-radius:12px;background:var(--cream-2);color:var(--forest);display:grid;place-items:center;flex:none}
+.contact-list svg{width:22px;height:22px}
+.contact-list b{display:block;color:var(--forest-ink)}
+.contact-list span{font-size:14px;color:var(--muted)}
+form.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 22px;box-shadow:var(--shadow)}
+@media(min-width:640px){form.card{padding:36px}}
+.seg{display:flex;background:var(--cream-2);border-radius:999px;padding:5px;margin-bottom:22px}
+.seg label{flex:1;text-align:center;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:11px 10px;border-radius:999px;font-weight:800;font-size:15px;color:var(--forest);transition:background .2s,color .2s}
+.seg input:checked+span{background:var(--forest);color:var(--cream)}
+.seg input:focus-visible+span{outline:3px solid var(--brass);outline-offset:2px}
+.fields{display:grid;gap:16px}
+@media(min-width:640px){.fields{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:var(--forest-ink)}
+.field input,.field select,.field textarea{width:100%;min-height:50px;border:1.5px solid #D6CAB2;background:#fff;border-radius:14px;padding:12px 14px;font:16px var(--sans);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 4px rgba(31,58,46,.12)}
+.field .err{display:none;color:#A3261B;font-size:13.5px;font-weight:700;margin-top:6px}
+.field.invalid input,.field.invalid select{border-color:#A3261B}
+.field.invalid .err{display:block}
+.form-foot{margin-top:22px;display:grid;gap:12px}
+.form-foot .btn{width:100%}
+.form-foot p{font-size:13.5px;color:var(--muted);text-align:center}
+.success{display:none;text-align:center;padding:20px 6px}
+.success .tick{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;background:#E3F1E7;color:var(--wa);display:grid;place-items:center}
+.success .tick svg{width:34px;height:34px}
+.success h3{font-size:28px}
+.success p{color:var(--muted);margin:10px auto 20px;max-width:380px}
+form.done .form-body{display:none}
+form.done .success{display:block}
+
+/* branches */
+.branches{display:grid;gap:18px}
+@media(min-width:640px){.branches{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.branches{grid-template-columns:repeat(4,1fr)}}
+.branch{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.branch::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:1.5px solid rgba(176,138,71,.3)}
+.branch .num{font-family:var(--serif);font-style:italic;color:var(--brass-ink);font-size:16px}
+.branch h3{font-size:25px}
+.branch address{font-style:normal;color:var(--muted);font-size:15.5px;flex:1}
+.branch .tel{font-weight:800;color:var(--forest);text-decoration:none;font-size:15px;display:inline-flex;gap:8px;align-items:center;min-height:32px}
+.branch .tel svg{width:16px;height:16px}
+.branch .btn{min-height:46px;font-size:15px;margin-top:6px}
+
+/* reviews */
+.reviews-band{background:var(--cream-2)}
+.rating-hero{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-bottom:32px}
+.stars{display:flex;gap:3px;color:var(--brass)}
+.stars svg{width:20px;height:20px}
+.reviews{display:grid;gap:18px}
+@media(min-width:760px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{background:var(--paper);border-radius:var(--r-lg);padding:28px;border:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.review blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.4;color:var(--forest-ink)}
+.review .src{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:auto}
+.review .src svg{width:16px;height:16px}
+.ph-note{font-size:13px;color:var(--muted);margin-top:18px;font-style:italic}
+
+/* events */
+.events{display:grid;gap:20px}
+@media(min-width:900px){.events{grid-template-columns:1.1fr .9fr}}
+.ev-main{background:linear-gradient(150deg,var(--forest),var(--forest-ink));color:var(--cream);border-radius:var(--r-lg);padding:36px 28px;position:relative;overflow:hidden}
+.ev-main h3{color:var(--cream);font-size:clamp(28px,4vw,38px)}
+.ev-main p{color:rgba(250,245,236,.82);margin-top:12px;max-width:440px}
+.ev-main .btn{margin-top:24px}
+.ev-main svg.deco{position:absolute;right:-20px;bottom:-20px;width:200px;opacity:.14;color:var(--brass-2)}
+.ev-list{display:grid;gap:14px}
+.ev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:16px;align-items:flex-start}
+.ev .ic{width:46px;height:46px;border-radius:12px;background:var(--cream-2);color:var(--brass-ink);display:grid;place-items:center;flex:none}
+.ev .ic svg{width:22px;height:22px}
+.ev h4{margin:0;font-family:var(--serif);font-size:20px;color:var(--forest-ink);font-weight:600}
+.ev p{color:var(--muted);font-size:15px;margin-top:2px}
+
+/* faq */
+.faq{max-width:820px;display:grid;gap:12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:0 22px}
+details[open]{border-color:var(--brass)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:800;font-size:17px;color:var(--forest-ink);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:28px;height:28px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;flex:none;transition:transform .25s;color:var(--forest)}
+summary .pm svg{width:16px;height:16px}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted)}
+
+/* cta band + footer */
+.cta-band{background:var(--forest);color:var(--cream);text-align:center;padding:76px 0;position:relative;overflow:hidden}
+.cta-band h2{color:var(--cream);font-size:clamp(34px,6vw,58px)}
+.cta-band h2 em{color:var(--brass-2);font-weight:400}
+.cta-band p{color:rgba(250,245,236,.82);margin:14px auto 0;max-width:520px}
+.cta-band .hero-ctas{justify-content:center}
+footer{background:var(--forest-ink);color:rgba(250,245,236,.75);padding:56px 0 110px;font-size:15px}
+.foot-grid{display:grid;gap:30px}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+footer h4{font-family:var(--serif);color:var(--cream);font-size:19px;margin:0 0 12px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none;color:rgba(250,245,236,.8)}
+footer a:hover{color:var(--brass-2)}
+footer .logo-text{color:var(--cream)}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,181,122,.35);display:grid;place-items:center}
+.socials svg{width:20px;height:20px}
+.credit{border-top:1px solid rgba(212,181,122,.2);margin-top:40px;padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px}
+.credit b{color:var(--brass-2)}
+
+/* floating wa */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:30px;height:30px}
+
+/* subtle load-in for hero only; below-fold content is never hidden */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  .hero-grid>div{animation:rise .8s ease both}
+  .hero-grid>.hero-art{animation-delay:.15s}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></g></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-google" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22ZM6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9ZM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.7 9.4 6 12 6Z"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></g></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></g></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></g></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8s2.3-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.4 4.4 0 0 1-2.6-4.1ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.2 4.2 0 0 0-1 3.1c1.1.1 2.2-.6 3-1.4Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8 1 .6l10.6-10-10.6-10c-.5-.2-1 .1-1 .6Zm12.4 7.2L6.6 3.2l11.7 6.7-1.9 1.9Zm0 4.4 1.9 1.9-11.7 6.7 9.8-8.6Zm2.8-3.9 2.3 1.3c.6.4.6 1.2 0 1.6l-2.3 1.3-2.1-2.1Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="ribbon" role="note">Concept redesign by <strong>Shehryar</strong> - not the official website</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Arcadian Cafe home">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1F3A2E"/><path d="M10 29V19a10 10 0 0 1 20 0v10" fill="none" stroke="#D4B57A" stroke-width="2"/><path d="M15 29v-9a5 5 0 0 1 10 0v9" fill="none" stroke="#D4B57A" stroke-width="1.5"/><path d="M8 29h24" stroke="#D4B57A" stroke-width="2"/></svg>
+      <span class="logo-text">Arcadian<small>CAFE · LAHORE</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#app">App</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:10px">
+      <a class="btn btn-outline nav-call" href="tel:+923219555400"><svg><use href="#i-phone"/></svg>Call</a>
+      <a class="btn btn-forest" href="#reserve">Reserve</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="hero-pattern" width="100%" height="100%" aria-hidden="true"><defs><pattern id="arch" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M10 80V45a30 30 0 0 1 60 0v35" fill="none" stroke="#D4B57A" stroke-width="1.4"/><path d="M25 80V48a15 15 0 0 1 30 0v32" fill="none" stroke="#D4B57A" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#arch)"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Gulberg · Packages · DHA · Emporium</span>
+      <h1>Lahore's favourite <em>brunch</em>, all day long.</h1>
+      <p class="hero-lede">Steaks, pastas, stacked pancakes and slow afternoon hi-tea across four Arcadian cafes. Book your table or order in under a minute on WhatsApp.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/923219555400?text=Hi%20Arcadian%20Cafe!%20I'd%20like%20to%20reserve%20a%20table%20%2F%20place%20an%20order." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Reserve on WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+923219555400"><svg><use href="#i-phone"/></svg>Call 0321-9555400</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg><use href="#i-clock"/></svg>Open daily, breakfast till late</span>
+        <span><svg><use href="#i-pin"/></svg>4 branches across Lahore</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="plate-card">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="plate" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".8" stop-color="#F2EADB"/><stop offset="1" stop-color="#D9CCB2"/></radialGradient>
+            <radialGradient id="pan" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#E7B46A"/><stop offset="1" stop-color="#B9773A"/></radialGradient>
+            <linearGradient id="syrup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A5418"/><stop offset="1" stop-color="#6E3A10"/></linearGradient>
+          </defs>
+          <circle cx="200" cy="230" r="150" fill="rgba(0,0,0,.25)"/>
+          <circle cx="200" cy="220" r="150" fill="url(#plate)"/>
+          <circle cx="200" cy="220" r="118" fill="none" stroke="#B08A47" stroke-width="1.5" opacity=".55"/>
+          <!-- pancake stack -->
+          <ellipse cx="200" cy="262" rx="92" ry="26" fill="#A9682F"/>
+          <ellipse cx="200" cy="254" rx="92" ry="26" fill="url(#pan)"/>
+          <ellipse cx="200" cy="238" rx="90" ry="25" fill="#A9682F"/>
+          <ellipse cx="200" cy="230" rx="90" ry="25" fill="url(#pan)"/>
+          <ellipse cx="200" cy="214" rx="88" ry="24" fill="#A9682F"/>
+          <ellipse cx="200" cy="206" rx="88" ry="24" fill="url(#pan)"/>
+          <path d="M130 204c20-14 120-14 140 0 4 8-6 14-14 22-6 6-4 20-10 20s-4-14-10-16c-10-4-30 4-44 2-10-2-6 18-14 18s-4-14-10-18c-12-6-42-12-38-28Z" fill="url(#syrup)" opacity=".92"/>
+          <rect x="182" y="178" width="34" height="22" rx="4" fill="#FBE7A6"/>
+          <rect x="182" y="178" width="34" height="8" rx="4" fill="#FFF3C9"/>
+          <!-- berries -->
+          <circle cx="238" cy="190" r="10" fill="#4B2A5C"/><circle cx="252" cy="198" r="8" fill="#5A3270"/><circle cx="160" cy="194" r="9" fill="#B3243A"/><path d="M157 186l3-6 3 6" stroke="#2E6B3E" stroke-width="2" fill="none"/>
+          <!-- mint -->
+          <path d="M212 176c10-14 26-10 26-10s-4 16-20 16" fill="#3E8A55"/>
+          <!-- cutlery -->
+          <rect x="356" y="110" width="8" height="200" rx="4" fill="#D4B57A"/>
+          <rect x="36" y="110" width="8" height="200" rx="4" fill="#D4B57A"/>
+          <path d="M30 110v40a10 10 0 0 0 20 0v-40" fill="none" stroke="#D4B57A" stroke-width="4"/>
+        </svg>
+      </div>
+      <div class="float-chip chip-a"><div class="ic"><svg><use href="#i-star"/></svg></div><div><b>Brunch, all day</b>Pancakes, eggs &amp; more</div></div>
+      <div class="float-chip chip-b"><div class="ic"><svg><use href="#i-mobile"/></svg></div><div><b>Order via app</b>Arcadian Fine Dine</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap strip-row"><span>Brunch</span><span>Continental</span><span>Steaks</span><span>Pastas</span><span>Hi-Tea</span><span>Desserts &amp; Shakes</span></div></div>
+
+<div class="wrap" style="padding-top:0">
+  <div class="quick" style="margin-top:40px">
+    <a class="q reveal" href="#reserve"><div class="ic"><svg><use href="#i-cal"/></svg></div><div><h3>Reserve a table</h3><p>Birthdays, brunch dates, family dinners.</p><span class="go">Book now <svg width="16" height="16"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="q reveal" href="https://wa.me/923219555400?text=Hi%20Arcadian%20Cafe!%20I'd%20like%20to%20place%20an%20order." target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-bag"/></svg></div><div><h3>Order online</h3><p>Delivery or takeaway, straight from WhatsApp.</p><span class="go">Start order <svg width="16" height="16"><use href="#i-arrow"/></svg></span></div></a>
+    <a class="q reveal" href="#app"><div class="ic"><svg><use href="#i-mobile"/></svg></div><div><h3>Get the app</h3><p>Arcadian Cafe - Fine Dine on iOS &amp; Android.</p><span class="go">Download <svg width="16" height="16"><use href="#i-arrow"/></svg></span></div></a>
+  </div>
+</div>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Menu highlights</span>
+      <h2>The plates Lahore keeps coming back for</h2>
+      <p>A taste of the menu, from weekend brunch to a proper steak dinner. Prices shown are sample prices for this concept.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menu categories">
+      <button class="tab" role="tab" aria-selected="true" data-f="all">All</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="brunch">Brunch</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="mains">Mains</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="sweet">Desserts &amp; Shakes</button>
+    </div>
+    <div class="menu-grid">
+      <article class="dish reveal" data-c="brunch">
+        <div class="ph ph-a"><svg class="art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="100" rx="90" ry="32" fill="#fff"/><ellipse cx="100" cy="96" rx="90" ry="32" fill="#FFFDF8"/><ellipse cx="72" cy="88" rx="30" ry="16" fill="#fff" stroke="#eee"/><circle cx="72" cy="86" r="10" fill="#F2B233"/><ellipse cx="128" cy="90" rx="34" ry="12" fill="#C58A4B"/><ellipse cx="128" cy="86" rx="34" ry="12" fill="#E1A764"/><path d="M98 104c10 4 30 4 40-4" stroke="#7FAF5A" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="148" cy="104" r="6" fill="#C9362F"/></svg><span class="cap">Your dish photo here</span></div>
+        <div class="dish-body"><span class="tag">Signature</span><div class="dish-top"><h3>Arcadian Big Breakfast</h3><div class="price">PKR 1,895<small>SAMPLE</small></div></div><p>Eggs your way, chicken sausages, hash brown, baked beans, sauteed mushrooms and toasted sourdough.</p></div>
+      </article>
+      <article class="dish reveal" data-c="brunch">
+        <div class="ph ph-d"><svg class="art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="108" rx="84" ry="26" fill="#FFFDF8"/><ellipse cx="100" cy="98" rx="56" ry="16" fill="#B9773A"/><ellipse cx="100" cy="92" rx="56" ry="16" fill="#E2A960"/><ellipse cx="100" cy="80" rx="54" ry="15" fill="#B9773A"/><ellipse cx="100" cy="74" rx="54" ry="15" fill="#E7B46A"/><path d="M62 72c12-10 64-10 76 0 2 6-6 10-10 16-4 4-8-6-12-4-8 2-24 4-32 0-6-2-6 10-10 8s-14-12-12-20Z" fill="#8A4A14"/><circle cx="118" cy="64" r="6" fill="#3E2A5A"/><circle cx="86" cy="66" r="6" fill="#B3243A"/></svg><span class="cap">Your dish photo here</span></div>
+        <div class="dish-body"><span class="tag">Brunch</span><div class="dish-top"><h3>Buttermilk Pancake Stack</h3><div class="price">PKR 1,450<small>SAMPLE</small></div></div><p>Three fluffy pancakes, whipped butter, maple syrup and fresh berries.</p></div>
+      </article>
+      <article class="dish reveal" data-c="mains">
+        <div class="ph ph-c"><svg class="art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="102" rx="90" ry="30" fill="#2A2A2A"/><ellipse cx="100" cy="98" rx="86" ry="27" fill="#3A3A3A"/><path d="M50 92c0-16 30-24 56-20 22 4 34 14 30 24-4 10-30 14-54 12-20-2-32-6-32-16Z" fill="#6B2E1C"/><path d="M60 86l60 0M58 94l66 0" stroke="#3A160C" stroke-width="3" opacity=".7"/><path d="M60 90c10-6 40-8 60-2" stroke="#9B4A2E" stroke-width="3" fill="none" opacity=".6"/><ellipse cx="146" cy="96" rx="16" ry="9" fill="#E8C680"/><path d="M38 96c4-4 10-4 14 0" stroke="#7FAF5A" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="cap">Your dish photo here</span></div>
+        <div class="dish-body"><span class="tag">Chef's pick</span><div class="dish-top"><h3>Tenderloin Steak, Pepper Sauce</h3><div class="price">PKR 3,950<small>SAMPLE</small></div></div><p>Grilled beef tenderloin, creamy peppercorn sauce, mashed potato and buttered vegetables.</p></div>
+      </article>
+      <article class="dish reveal" data-c="mains">
+        <div class="ph ph-a"><svg class="art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="104" rx="88" ry="28" fill="#FFFDF8"/><ellipse cx="100" cy="94" rx="58" ry="20" fill="#F2DCA0"/><path d="M58 92c10-10 20 6 30-4s20 8 30-2 18 6 26 0M60 98c12-8 22 4 32-4s22 6 32-2 16 4 22 0" stroke="#E7C27A" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="84" cy="86" r="5" fill="#C9362F"/><circle cx="116" cy="90" r="5" fill="#C9362F"/><path d="M96 80l6-6 6 6" stroke="#3E8A55" stroke-width="3" fill="none"/></svg><span class="cap">Your dish photo here</span></div>
+        <div class="dish-body"><span class="tag">Best seller</span><div class="dish-top"><h3>Creamy Chicken Alfredo</h3><div class="price">PKR 2,250<small>SAMPLE</small></div></div><p>Fettuccine tossed in parmesan cream with grilled chicken and garlic bread on the side.</p></div>
+      </article>
+      <article class="dish reveal" data-c="sweet">
+        <div class="ph ph-c"><svg class="art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="112" rx="70" ry="20" fill="#FFFDF8"/><path d="M70 110 64 50h72l-6 60Z" fill="#E9E2D3" opacity=".7"/><path d="M68 66h64l-4 44H72Z" fill="#7A4A2A"/><path d="M66 50h68c0 12-68 12-68 0Z" fill="#fff"/><circle cx="84" cy="44" r="12" fill="#fff"/><circle cx="104" cy="40" r="14" fill="#fff"/><circle cx="120" cy="46" r="10" fill="#fff"/><path d="M80 40c6 4 30 4 40-4" stroke="#5C2E14" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="110" y="10" width="6" height="40" rx="3" fill="#B08A47" transform="rotate(14 113 30)"/></svg><span class="cap">Your shake photo here</span></div>
+        <div class="dish-body"><span class="tag">Shakes</span><div class="dish-top"><h3>Lotus Biscoff Freakshake</h3><div class="price">PKR 1,150<small>SAMPLE</small></div></div><p>Thick Biscoff shake, whipped cream, caramel drizzle and crushed biscuit.</p></div>
+      </article>
+      <article class="dish reveal" data-c="sweet">
+        <div class="ph ph-d"><svg class="art" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="110" rx="80" ry="22" fill="#FFFDF8"/><path d="M60 104V62l80-14v56Z" fill="#4A2616"/><path d="M60 62l80-14 0 12-80 14Z" fill="#6B3A20"/><path d="M60 80l80-12M60 94l80-12" stroke="#2E160B" stroke-width="3"/><path d="M60 62c8 6 14-2 22 4s14-4 22 2 14-6 22 0 10-6 14-8" stroke="#2E160B" stroke-width="5" fill="none"/><circle cx="128" cy="44" r="8" fill="#B3243A"/></svg><span class="cap">Your dessert photo here</span></div>
+        <div class="dish-body"><span class="tag">Dessert</span><div class="dish-top"><h3>Molten Chocolate Fudge Cake</h3><div class="price">PKR 1,050<small>SAMPLE</small></div></div><p>Warm, rich chocolate cake with a gooey centre and a scoop of vanilla ice cream.</p></div>
+      </article>
+    </div>
+    <div class="menu-note reveal">
+      <p>Full menu, live prices and deals are in the Arcadian Cafe app, or ask us on WhatsApp.</p>
+      <a class="btn btn-forest" href="https://wa.me/923219555400?text=Hi!%20Could%20you%20share%20the%20full%20Arcadian%20Cafe%20menu%3F" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Get the full menu</a>
+    </div>
+  </div>
+</section>
+
+<section id="app" style="padding-bottom:84px">
+  <div class="wrap">
+    <div class="app reveal">
+      <div>
+        <span class="eyebrow">Arcadian Cafe - Fine Dine app</span>
+        <h2>Your table, your order, in your pocket.</h2>
+        <p>Browse the full menu, order for delivery or pick-up, and book your next brunch without making a single call.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Order ahead and skip the wait</li>
+          <li><svg><use href="#i-check"/></svg>Reserve at any of the 4 branches</li>
+          <li><svg><use href="#i-check"/></svg>App-only deals and new menu drops</li>
+        </ul>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/search?term=Arcadian%20Cafe" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg><span>Download on the<b>App Store</b></span></a>
+          <a class="store" href="https://play.google.com/store/search?q=Arcadian%20Cafe%20Fine%20Dine&amp;c=apps" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span>Get it on<b>Google Play</b></span></a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-top"><small>GOOD MORNING</small><div>What are we having?</div></div>
+          <div class="screen-list">
+            <div class="s-item"><div class="s-thumb" style="background:radial-gradient(circle,#E7B46A,#B9773A)"></div><div><b>Pancake Stack</b><i>Brunch · PKR 1,450</i></div></div>
+            <div class="s-item"><div class="s-thumb" style="background:radial-gradient(circle,#9B4A2E,#4A1E12)"></div><div><b>Tenderloin Steak</b><i>Mains · PKR 3,950</i></div></div>
+            <div class="s-item"><div class="s-thumb" style="background:radial-gradient(circle,#F2DCA0,#D9B66A)"></div><div><b>Chicken Alfredo</b><i>Pasta · PKR 2,250</i></div></div>
+            <div class="s-item"><div class="s-thumb" style="background:radial-gradient(circle,#C69A6B,#7A4A2A)"></div><div><b>Biscoff Shake</b><i>Shakes · PKR 1,150</i></div></div>
+          </div>
+          <div class="s-btn">View cart · 3 items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reserve" style="background:var(--cream-2)">
+  <div class="wrap reserve-grid">
+    <div class="reveal">
+      <span class="eyebrow">Reserve or order</span>
+      <h2 style="font-size:clamp(32px,5vw,50px);margin-top:12px">Save your seat at Arcadian</h2>
+      <p style="color:var(--muted);margin-top:14px;font-size:18px">Fill this in and we'll open WhatsApp with your request ready to send. The team confirms on the same chat.</p>
+      <ul class="contact-list">
+        <li><a href="https://wa.me/923219555400" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span><span><b>WhatsApp 0321-9555400</b><span>Fastest way to book or order</span></span></a></li>
+        <li><a href="tel:+923219555400"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><b>Call 0321-9555400</b><span>Gulberg &amp; general bookings</span></span></a></li>
+        <li><a href="tel:+923056932222"><span class="ic"><svg><use href="#i-phone"/></svg></span><span><b>Call 0305-6932222</b><span>Packages Mall branch</span></span></a></li>
+      </ul>
+    </div>
+    <form class="card reveal" id="bookForm" novalidate>
+      <div class="form-body">
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend class="sr">Request type</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" value="Table reservation" checked><span>Reserve a table</span></label>
+            <label><input type="radio" name="type" value="Order (delivery / takeaway)"><span>Place an order</span></label>
+          </div>
+        </fieldset>
+        <div class="fields">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+          <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required><div class="err">Enter a valid Pakistani mobile number.</div></div>
+          <div class="field full"><label for="f-branch">Branch</label>
+            <select id="f-branch" name="branch" required>
+              <option value="">Choose a branch</option>
+              <option>Gulberg II (28-K, Mini Market)</option>
+              <option>Packages Mall</option>
+              <option>DHA Phase 6</option>
+              <option>Emporium Mall</option>
+            </select><div class="err">Please choose a branch.</div></div>
+          <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required><div class="err">Pick today or a future date.</div></div>
+          <div class="field"><label for="f-time">Time</label><input id="f-time" name="time" type="time" required><div class="err">Please choose a time.</div></div>
+          <div class="field full" id="guestsField"><label for="f-guests">Guests</label>
+            <select id="f-guests" name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7-10</option><option>10+ (event)</option></select></div>
+          <div class="field full"><label for="f-notes" id="notesLabel">Special requests (optional)</label><textarea id="f-notes" name="notes" placeholder="Birthday, high chair, window seat..."></textarea></div>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-wa"><svg><use href="#i-wa"/></svg>Send via WhatsApp</button>
+          <p>No payment needed. Your details are only used to confirm your booking.</p>
+        </div>
+      </div>
+      <div class="success" role="status" aria-live="polite">
+        <div class="tick"><svg><use href="#i-check"/></svg></div>
+        <h3>Almost done!</h3>
+        <p>We've opened WhatsApp with your request. Just hit send and the Arcadian team will confirm shortly.</p>
+        <a class="btn btn-wa" id="waAgain" href="https://wa.me/923219555400" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Open WhatsApp again</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="branches">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Find us</span>
+      <h2>Four cafes across Lahore</h2>
+      <p>Same menu, same warmth. Pick the one closest to you.</p>
+    </div>
+    <div class="branches">
+      <article class="branch reveal"><span class="num">No. 01 · Flagship</span><h3>Gulberg II</h3><address>28-K Gulberg II, Mini Market, opposite Mobilink House, Lahore</address><a class="tel" href="tel:+923219555400"><svg><use href="#i-phone"/></svg>0321-9555400</a><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Arcadian%20Cafe%2028-K%20Gulberg%20II%20Lahore" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Get directions</a></article>
+      <article class="branch reveal"><span class="num">No. 02</span><h3>Packages Mall</h3><address>G21-22, Ground Floor, Gate 4, Packages Mall, Walton Road, Lahore</address><a class="tel" href="tel:+923056932222"><svg><use href="#i-phone"/></svg>0305-6932222</a><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Arcadian%20Cafe%20Packages%20Mall%20Lahore" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Get directions</a></article>
+      <article class="branch reveal"><span class="num">No. 03</span><h3>DHA Phase 6</h3><address>DHA Phase 6, Lahore</address><a class="tel" href="tel:+923219555400"><svg><use href="#i-phone"/></svg>0321-9555400</a><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Arcadian%20Cafe%20DHA%20Phase%206%20Lahore" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Get directions</a></article>
+      <article class="branch reveal"><span class="num">No. 04</span><h3>Emporium Mall</h3><address>Emporium Mall, Johar Town, Lahore</address><a class="tel" href="tel:+923219555400"><svg><use href="#i-phone"/></svg>0321-9555400</a><a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Arcadian%20Cafe%20Emporium%20Mall%20Lahore" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Get directions</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-band" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="rating-hero reveal">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Social proof</span>
+        <h2 id="rev-h">What Lahore says</h2>
+      </div>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal" style="margin:0"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>"Our go-to weekend brunch spot. The pancakes never miss."</blockquote><figcaption class="src"><svg><use href="#i-google"/></svg>Google review</figcaption></figure>
+      <figure class="review reveal" style="margin:0"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>"Steak cooked exactly right and the staff were so warm."</blockquote><figcaption class="src"><svg><use href="#i-google"/></svg>Google review</figcaption></figure>
+      <figure class="review reveal" style="margin:0"><div class="stars" aria-label="5 out of 5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>"Lovely ambience for family dinners. Desserts are a must."</blockquote><figcaption class="src"><svg><use href="#i-google"/></svg>Google review</figcaption></figure>
+    </div>
+    <p class="ph-note">Placeholder quotes for this concept. On the live site, these would pull in your real Google reviews.</p>
+  </div>
+</section>
+
+<section class="section" id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Events &amp; hi-tea</span>
+      <h2>Celebrate it at Arcadian</h2>
+    </div>
+    <div class="events">
+      <div class="ev-main reveal">
+        <svg class="deco" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 38V18a16 16 0 0 1 32 0v20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 38V20a8 8 0 0 1 16 0v18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="eyebrow" style="color:var(--brass-2)">Private bookings</span>
+        <h3 style="margin-top:12px">Birthdays, bridal showers &amp; office lunches</h3>
+        <p>Reserved seating, set hi-tea or brunch menus and a custom cake on request. Tell us the date and headcount and we'll send options.</p>
+        <a class="btn btn-brass" href="https://wa.me/923219555400?text=Hi%20Arcadian%20Cafe!%20I'd%20like%20to%20ask%20about%20an%20event%20booking." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Plan an event</a>
+      </div>
+      <div class="ev-list">
+        <div class="ev reveal"><div class="ic"><svg><use href="#i-cake"/></svg></div><div><h4>Birthdays &amp; surprises</h4><p>Decor-friendly tables and cake arranged in advance.</p></div></div>
+        <div class="ev reveal"><div class="ic"><svg><use href="#i-cup"/></svg></div><div><h4>Hi-tea for groups</h4><p>Savouries, sweets and endless chai for get-togethers.</p></div></div>
+        <div class="ev reveal"><div class="ic"><svg><use href="#i-brief"/></svg></div><div><h4>Corporate &amp; catering</h4><p>Team lunches, client meetings and platters to your office.</p></div></div>
+        <div class="ev reveal"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h4>Large family dinners</h4><p>Groups of 10+ seated together. Book a day ahead.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Do I need a reservation?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Walk-ins are welcome, but weekend brunch and evenings get busy. A quick WhatsApp booking guarantees your table.</p></details>
+      <details><summary>Do you deliver?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Yes. Order through the Arcadian Cafe - Fine Dine app or message us on WhatsApp at 0321-9555400 for delivery or takeaway.</p></details>
+      <details><summary>Until what time is breakfast served?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Brunch favourites are available through the day. Please confirm timings with your branch, as they can vary.</p></details>
+      <details><summary>Can you host a birthday or office event?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Absolutely. Send your date, branch and headcount on WhatsApp and we'll share set menus and seating options.</p></details>
+      <details><summary>Is there parking?<span class="pm"><svg><use href="#i-plus"/></svg></span></summary><p>Packages Mall and Emporium Mall branches have mall parking. Gulberg and DHA have nearby street and market parking.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap reveal">
+    <h2>Brunch is better <em>booked</em>.</h2>
+    <p>Grab your table at Arcadian in under a minute.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="https://wa.me/923219555400?text=Hi%20Arcadian%20Cafe!%20I'd%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Reserve on WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+923219555400"><svg><use href="#i-phone"/></svg>Call now</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2C4E3E"/><path d="M10 29V19a10 10 0 0 1 20 0v10" fill="none" stroke="#D4B57A" stroke-width="2"/><path d="M15 29v-9a5 5 0 0 1 10 0v9" fill="none" stroke="#D4B57A" stroke-width="1.5"/><path d="M8 29h24" stroke="#D4B57A" stroke-width="2"/></svg><span class="logo-text">Arcadian<small>CAFE · LAHORE</small></span></a>
+        <p style="margin-top:14px;max-width:340px">All-day brunch, continental plates, steaks, pastas and desserts. Four branches across Lahore.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://wa.me/923219555400" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Visit</h4><ul><li><a href="#branches">Gulberg II</a></li><li><a href="#branches">Packages Mall</a></li><li><a href="#branches">DHA Phase 6</a></li><li><a href="#branches">Emporium Mall</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+923219555400">0321-9555400</a></li><li><a href="tel:+923056932222">0305-6932222 (Packages)</a></li><li><a href="#reserve">Reserve a table</a></li><li><a href="#app">Get the app</a></li></ul></div>
+    </div>
+    <div class="credit">
+      <span>&copy; Arcadian Cafe. Menu prices on this page are samples.</span>
+      <span>Concept designed by <b>Shehryar</b> - 0321 0077442</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/923219555400?text=Hi%20Arcadian%20Cafe!" target="_blank" rel="noopener" aria-label="Chat with Arcadian Cafe on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+// menu tabs
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    var f=t.dataset.f;
+    document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b===t)});
+    document.querySelectorAll('.dish').forEach(function(d){d.hidden=!(f==='all'||d.dataset.c===f)});
+  });
+});
+// form
+(function(){
+  var form=document.getElementById('bookForm'),date=document.getElementById('f-date');
+  var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  date.min=today.toISOString().slice(0,10);
+  var guests=document.getElementById('guestsField'),notesL=document.getElementById('notesLabel'),notes=document.getElementById('f-notes');
+  form.querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',function(){
+    var order=r.value.indexOf('Order')===0&&r.checked;
+    guests.style.display=order?'none':'';
+    notesL.textContent=order?'Your order (items & quantities)':'Special requests (optional)';
+    notes.placeholder=order?'e.g. 1 Big Breakfast, 2 Biscoff shakes. Delivery to...':'Birthday, high chair, window seat...';
+  })});
+  function setErr(el,bad){el.closest('.field').classList.toggle('invalid',bad);el.setAttribute('aria-invalid',bad)}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=form.name,p=form.phone,b=form.branch,d=form.date,t=form.time,ok=true,first=null;
+    var phoneOk=/^(\+?92|0)?3\d{2}[\s-]?\d{7}$/.test(p.value.replace(/\s+/g,''));
+    [[n,!n.value.trim()],[p,!phoneOk],[b,!b.value],[d,!d.value||d.value<d.min],[t,!t.value]].forEach(function(x){setErr(x[0],x[1]);if(x[1]){ok=false;first=first||x[0]}});
+    if(!ok){first.focus();return}
+    var type=form.type.value,isOrder=type.indexOf('Order')===0;
+    var msg='Hi Arcadian Cafe! '+(isOrder?'I would like to place an order.':'I would like to reserve a table.')+
+      '\nName: '+n.value.trim()+'\nPhone: '+p.value.trim()+'\nBranch: '+b.value+'\nDate: '+d.value+'\nTime: '+t.value+
+      (isOrder?'':'\nGuests: '+form.guests.value)+(notes.value.trim()?'\n'+(isOrder?'Order: ':'Notes: ')+notes.value.trim():'');
+    var url='https://wa.me/923219555400?text='+encodeURIComponent(msg);
+    document.getElementById('waAgain').href=url;
+    form.classList.add('done');
+    window.open(url,'_blank','noopener');
+  });
+  form.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',function(){if(el.closest('.field')&&el.closest('.field').classList.contains('invalid'))setErr(el,false)})});
+})();
+</script>
+</body>
+</html>
