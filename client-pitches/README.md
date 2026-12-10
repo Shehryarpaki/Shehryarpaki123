@@ -28,10 +28,20 @@ labelled as such on the page.
 | Iram Asif Beauty Salon | Emailed irambeautysalon@gmail.com | Follow up: WhatsApp 0302 4689737 |
 | The Makeup Atelier | Emailed contact@themakeupatelier.com | No phone found; message their Instagram |
 | Padel Arena (K21 Club, Model Town) | Emailed padelarena.pk@gmail.com | Follow up: WhatsApp 0341 3911999, or call 0321 8477666 |
-| Prime Padel Haus (DHA Phase 4, Sector KK) | No email or phone found | Instagram DM or visit; send padel video + demo |
+| Prime Padel Haus (DHA Phase 4, Sector KK) | No email; WhatsApp 0325 0515333 (from Turfy) | WhatsApp: send video + demo (site now has their real logo) |
 | Padel Nexus (Main Canal Rd, Harbanspura) | No email | WhatsApp 0324 7233507: send video + demo |
 | Sportsvilla 360 (Shadiwal Rd, Johar Town) | No email | WhatsApp 0321 4620379: send video + demo |
 | Maidaan Sports Arena (Block L, Johar Town) | No email | WhatsApp 0325 1181822: send video + demo |
+| Dessert Directory (DHA Ph3) | Emailed dessertdirectory@gmail.com, Dec 10 | WhatsApp 0321 7070707 · dessertdirectory.pk free |
+| The Sweet Factory (Lake City + DHA Ph6) | Emailed tsflakecity@gmail.com, Dec 10 | WhatsApp 0344 8567177 · thesweetfactory.pk free |
+| Wah G Wah Caterers (Canal Rd) | Emailed waw.caterers@ + wgw.caterers@gmail.com, Dec 10 | WhatsApp 0321 8333386 · their site has a broken logo; real logo used |
+| Noor's Catering (Gulberg 2) | Emailed noorsplanning@gmail.com, Dec 10 | WhatsApp 0300 4917194 · noorscatering.pk free |
+| Khussa Mahal (Liberty) | Emailed khussamahal9@gmail.com, Dec 10 | WhatsApp 0321 5555678 · khussamahal.pk free |
+| Cam Studio (Gulberg) | Emailed camstudioofficiall@gmail.com, Dec 10 | WhatsApp 0323 7104959 · camstudio.pk free |
+| Decoria by Isha Sameen (DHA) | Emailed decoriabyishasameen@gmail.com, Dec 10 | WhatsApp 0326 0567987 · decoriabyisha.pk free |
+| Wardrobe by Zahra | Emailed wardrobebyzahraofficial@gmail.com, Dec 10 | WhatsApp 0341 5918304 · wardrobebyzahra.pk free |
+| Prestige Car Detailing (Kamahan) | Emailed prestige.ceramic.detailing@gmail.com, Dec 10 | WhatsApp 0300 1122568 · prestigedetailing.pk free |
+| Shine Care (home service) | Emailed shani03094221420@gmail.com, Dec 10 | WhatsApp 0309 4221420 · shinecare.pk free |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 
