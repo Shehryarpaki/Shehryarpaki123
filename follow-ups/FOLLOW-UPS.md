@@ -1,5 +1,7 @@
 # Follow-ups
 
+**Easier: open `FOLLOW-UPS.html`.** It shows every brand's live website with the message already typed. Run `python3 follow-ups/build-dashboard.py` to refresh it after changes.
+
 Tap **Open WhatsApp (50k)**, or **70k** for brands you know personally (then bargain down to 50k): the message is already typed. Then attach the photo (and video if there is one) from the brand's folder. If they reply yes, send the `website-demo.html` file.
 
 ## 1. Emailed, no reply yet: follow up now
