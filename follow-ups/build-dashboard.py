@@ -37,10 +37,17 @@ def dedupe(h):
         if k not in blocks: blocks[k] = b; order.append(k)
         return f'\u0001{k}\u0001'
     return re.sub(r'<(script|style)\b[^>]*>.*?</\1>', rep, h, flags=re.S)
-for b in brands: b['site'] = dedupe(b['site'])
-payload = json.dumps({'blocks': blocks, 'sites': {str(b['no']): b['site'] for b in brands}}, separators=(',', ':'))
+from PIL import Image
+import io
+def photo(folder):
+    f = os.path.join(ROOT, folder, '1-send-this-photo.jpg')
+    if not os.path.exists(f): return ''
+    im = Image.open(f).convert('RGB'); im.thumbnail((1200, 1200))
+    bio = io.BytesIO(); im.save(bio, 'JPEG', quality=72, optimize=True); return base64.b64encode(bio.getvalue()).decode()
+for b in brands: b['site'] = dedupe(b['site']); b['photo'] = photo(b['folder'])
+payload = json.dumps({'blocks': blocks, 'sites': {str(b['no']): b['site'] for b in brands}, 'photos': {str(b['no']): b['photo'] for b in brands}}, separators=(',', ':'))
 blob = base64.b64encode(gzip.compress(payload.encode('utf8'), 9)).decode()
-meta = [{k: v for k, v in b.items() if k != 'site'} for b in brands]
+meta = [{k: v for k, v in b.items() if k not in ('site', 'photo')} for b in brands]
 
 PAGE = r'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -71,6 +78,7 @@ textarea{display:block;width:calc(100% - 28px);margin:10px 14px 0;min-height:150
 .btns{display:flex;gap:8px;padding:10px 14px 6px}
 .btn{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:6px;border-radius:10px;padding:12px;font:700 14px system-ui;text-decoration:none;border:0;cursor:pointer}
 .go{background:var(--wa);color:#fff}.cp{background:#ece7dc;color:var(--ink)}
+.btns.sm .btn{padding:9px;font-size:12.5px;font-weight:600}.sh{background:#1f3a2e;color:#fff}.dl,.dp{background:#ece7dc;color:var(--ink)}
 .att{padding:0 14px 14px;color:var(--mute);font-size:12.5px}
 .att code{background:#f1ede4;padding:1px 5px;border-radius:5px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -79,18 +87,18 @@ textarea{display:block;width:calc(100% - 28px);margin:10px 14px 0;min-height:150
 .full-ov iframe{width:100%;height:100%;border:0;background:#fff}
 .full-ov button{position:absolute;top:10px;right:10px;z-index:2;border:0;border-radius:999px;padding:9px 14px;font:700 13px system-ui;background:#fff;cursor:pointer}
 </style></head><body>
-<header><h1>Follow-ups</h1><p>Scroll a card to see the live website. Pick 50k or 70k, then Open WhatsApp: the message is already typed. Attach the photo and video from the brand's folder.</p>
+<header><h1>Follow-ups</h1><p>Pick 50k or 70k. <b>1. Open WhatsApp</b> opens the brand's chat with the message typed: send it. Then come back and tap <b>2. Send website file + photo</b>, choose WhatsApp and the same chat. If buttons don't work inside the Claude app, open this file in Chrome or Safari.</p>
 </header><nav class="tabs" id="tabs"></nav>
 <main id="list"><p>Loading…</p></main>
 <div class="full-ov" id="ov"><button id="ovx">Close ✕</button><iframe id="ovf" sandbox="allow-scripts allow-popups allow-forms" title="Website full screen"></iframe></div>
 <div class="toast" id="toast">Copied</div>
 <script>
 const META=__META__, SECS=__SECS__, B64="__BLOB__";
-let SITES=null, BLOCKS=null;
+let SITES=null, BLOCKS=null, PHOTOS=null;
 async function unpack(){
   const bin=Uint8Array.from(atob(B64),c=>c.charCodeAt(0));
   const ds=new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const j=JSON.parse(await new Response(ds).text()); SITES=j.sites; BLOCKS=j.blocks;
+  const j=JSON.parse(await new Response(ds).text()); SITES=j.sites; BLOCKS=j.blocks; PHOTOS=j.photos;
 }
 const site=no=>(SITES[no]||'').replace(/\u0001(\w+)\u0001/g,(_,k)=>BLOCKS[k]||'');
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -104,12 +112,24 @@ function render(sec){
       <div class="prev"><div class="ph-load">Website loads when you scroll here…</div></div>
       <div class="ctrl"><span class="seg"><button aria-pressed="true" data-p="50">50k</button><button aria-pressed="false" data-p="70">70k</button></span><button class="full">Open website full screen</button></div>
       <textarea aria-label="Message">${esc(b.m50)}</textarea>
-      <div class="btns">${b.wa?`<a class="btn go" target="_blank" rel="noopener">Open WhatsApp</a>`:''}<button class="btn cp">Copy message</button></div>
-      <div class="att">Attach from folder <code>follow-ups/${b.folder}</code>: 1-send-this-photo.jpg${b.sec!=='3'?', 2-send-this-video.mp4':''}. If they say yes, send the website-demo.html file.</div>`;
+      <div class="btns">${b.wa?`<a class="btn go" target="_blank" rel="noopener">1. Open WhatsApp</a>`:''}<button class="btn sh">${b.wa?'2. ':''}Send website file + photo</button></div>
+      <div class="btns sm"><button class="btn cp">Copy message</button><button class="btn dl">Save website file</button><button class="btn dp">Save photo</button></div>
+      ${b.sec!=='3'?`<div class="att">Video (optional): <code>follow-ups/${b.folder}/2-send-this-video.mp4</code></div>`:''}`;
     const ta=c.querySelector('textarea'), go=c.querySelector('.go');
     const upd=()=>{if(go)go.href=`https://wa.me/${b.wa}?text=${encodeURIComponent(ta.value)}`};
     ta.addEventListener('input',upd); upd();
     c.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>{c.querySelectorAll('.seg button').forEach(y=>y.setAttribute('aria-pressed',y===x));ta.value=x.dataset.p==='70'?b.m70:b.m50;upd()});
+    const file=()=>new File([site(b.no)],`${b.slug}-website.html`,{type:'text/html'});
+    const pic=()=>PHOTOS[b.no]?new File([Uint8Array.from(atob(PHOTOS[b.no]),x=>x.charCodeAt(0))],`${b.slug}-website.jpg`,{type:'image/jpeg'}):null;
+    const save=f=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Saved '+f.name)};
+    c.querySelector('.dl').onclick=()=>save(file());
+    c.querySelector('.dp').onclick=()=>{const p=pic();p?save(p):toast('No photo for this brand')};
+    c.querySelector('.sh').onclick=async()=>{
+      const f=file(), p=pic(); const tries=[p?[f,p]:[f],[f]];
+      if(navigator.share&&navigator.canShare){for(const files of tries){if(navigator.canShare({files})){
+        try{await navigator.share({files,title:b.name+' website',text:'Here is the website I made for '+b.name+'. Open the file to try it on your phone.'});return}catch(e){if(e.name==='AbortError')return}}}}
+      save(f); toast('Sharing not available here: file saved. Attach it in WhatsApp as a Document.');
+    };
     c.querySelector('.cp').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand('copy')}toast('Message copied')};
     c.querySelector('.full').onclick=()=>{$('#ovf').srcdoc=site(b.no);$('#ov').classList.add('on')};
     L.appendChild(c); io.observe(c.querySelector('.prev'));
