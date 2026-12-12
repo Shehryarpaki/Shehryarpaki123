@@ -1,0 +1,11 @@
+{"_before":"<section class=\"section reserve\" id=\"reserve\"","_style":"--qz-bg:#f1e9db;--qz-ink:#24261f;--qz-muted:#5d5a50;--qz-line:#e2d7c3;--qz-card:#fffdf8;--qz-accent:#3d4a2f;--qz-accent-ink:#f8f3ea;--qz-paper:#fffdf8;--qz-display:'Cormorant Garamond',Georgia,'Times New Roman',serif",
+"kicker":"Before you arrive","title":"Plan dinner for the table","sub":"Choose courses for your party, see the bill take shape, and send it to the restaurant on WhatsApp.",
+"merchant":"Cafe Aylanto","merchantSub":"M.M. Alam Road · Lahore","whatsapp":"923132952686","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Starters","items":[{"name":"Bruschetta Trio","price":1450,"unit":"per plate","qty":1,"max":20},{"name":"Cream of Mushroom Soup","price":1250,"unit":"per bowl","max":20},{"name":"Caesar Salad","price":1650,"unit":"per plate","max":20},{"name":"Mediterranean Salad","price":1550,"unit":"per plate","max":20}]},
+ {"label":"Mains","items":[{"name":"Aylanto Tenderloin Steak","price":4950,"unit":"per plate","qty":2,"max":20},{"name":"Lamb Chops, Rosemary Jus","price":5250,"unit":"per plate","max":20},{"name":"Grilled Salmon","price":5450,"unit":"per plate","max":20},{"name":"Chicken Piccata","price":2850,"unit":"per plate","max":20}]},
+ {"label":"Pasta","items":[{"name":"Seafood Linguine","price":3450,"unit":"per plate","max":20},{"name":"Fettuccine Alfredo","price":2450,"unit":"per plate","max":20},{"name":"Beef Lasagne","price":2750,"unit":"per plate","max":20},{"name":"Penne Arrabbiata","price":2150,"unit":"per plate","max":20}]},
+ {"label":"Desserts","items":[{"name":"Chocolate Fudge Cake","price":1450,"unit":"per slice","qty":2,"max":20},{"name":"Tiramisu","price":1350,"unit":"per portion","max":20},{"name":"New York Cheesecake","price":1350,"unit":"per slice","max":20},{"name":"Creme Brulee","price":1250,"unit":"per portion","max":20}]}
+],
+"note":"Sample prices for this concept. Aylanto confirms your final bill on WhatsApp.",
+"thanks":"Shukriya! See you at Aylanto"}

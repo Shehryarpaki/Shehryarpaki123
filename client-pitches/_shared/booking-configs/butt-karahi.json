@@ -1,0 +1,10 @@
+{"_before":"<section id=\"order\" aria-labelledby=\"order-title\"","_style":"--qz-bg:#17110D;--qz-ink:#FFF3E0;--qz-muted:#D9C6AE;--qz-line:#3A2A1F;--qz-card:#221812;--qz-accent:#FF5A1F;--qz-accent-ink:#0E0B09;--qz-paper:#FFF3E0;--qz-display:'Anton',Impact,'Arial Narrow',sans-serif",
+"kicker":"Karahi calculator","title":"Load up the karahi order","sub":"Pick your karahi by the kilo, add naan and sides, and slide to send it to the branch on WhatsApp.",
+"merchant":"Butt Karahi","merchantSub":"Lakshmi Chowk · Lahore","whatsapp":"923354005826","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Karahi","items":[{"name":"Desi Ghee Mutton Karahi","price":5200,"unit":"per kg","qty":1,"max":10},{"name":"Makhan Karahi","price":3400,"unit":"per kg","max":10},{"name":"Chicken Karahi","price":2600,"unit":"per kg","qty":1,"max":10},{"name":"Mutton Karahi (half kg)","price":2700,"unit":"per half kg","max":10},{"name":"Chicken Karahi (half kg)","price":1400,"unit":"per half kg","max":10}]},
+ {"label":"Coals & deals","items":[{"name":"Chicken Tikka","price":550,"unit":"per piece","max":30},{"name":"Seekh Kabab (4 pcs)","price":900,"unit":"per plate","max":20},{"name":"Family Dawat Deal","price":7900,"unit":"per deal","max":5}]},
+ {"label":"Naan & sides","items":[{"name":"Roghni / Kalonji Naan","price":90,"unit":"each","qty":4,"max":40},{"name":"Plain Naan","price":50,"unit":"each","max":40},{"name":"Raita / Salad","price":150,"unit":"each","max":10},{"name":"Cold drink (1.5 L)","price":300,"unit":"per bottle","max":10}]}
+],
+"note":"Sample prices for this concept. The branch confirms the final bill on WhatsApp.",
+"thanks":"Shukriya! Karahi on the way"}

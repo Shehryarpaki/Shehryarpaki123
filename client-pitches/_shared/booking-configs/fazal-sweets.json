@@ -1,0 +1,10 @@
+{"_before":"<section class=\"order\" id=\"order\"","_style":"--qz-bg:#F7EBD3;--qz-ink:#1F1A14;--qz-muted:#4A4136;--qz-line:#E6D6B4;--qz-card:#FFF8EA;--qz-accent:#0E3B2C;--qz-accent-ink:#FFF8EA;--qz-paper:#FFFDF6;--qz-display:'Cormorant Garamond',Georgia,serif",
+"kicker":"Mithai counter","title":"Pack your mithai box","sub":"Pick sweets by the kilo, add cakes and nimko, and send the order to Fazal on WhatsApp in one slide.",
+"merchant":"Fazal Sweets & Bakers","merchantSub":"Johar Town · Lahore","whatsapp":"923228444717","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Mithai","items":[{"name":"Gulab Jamun","price":1600,"unit":"per kg","qty":2,"max":20},{"name":"Barfi","price":1800,"unit":"per kg","qty":1,"max":20},{"name":"Ras Malai","price":1500,"unit":"per dozen","max":20},{"name":"Laddu","price":1400,"unit":"per kg","max":20},{"name":"Fresh Jalebi","price":900,"unit":"per kg","max":20}]},
+ {"label":"Cakes & bakes","items":[{"name":"Celebration Cake","price":2200,"unit":"per 2 lb","max":10},{"name":"Cookies & Biscuits","price":1200,"unit":"per kg","max":20},{"name":"Savoury Bakes","price":120,"unit":"per piece","step":6,"max":120}]},
+ {"label":"Nimko","items":[{"name":"Special Mix Nimko","price":1100,"unit":"per kg","max":20},{"name":"Daal Moth","price":1000,"unit":"per kg","max":20},{"name":"Masala Peanuts","price":950,"unit":"per kg","max":20},{"name":"Nimko Gift Tin","price":1800,"unit":"per tin","max":50}]}
+],
+"note":"Sample prices for this concept. Fazal confirms the final quote on WhatsApp.",
+"thanks":"Shukriya! Mithai ready hai"}

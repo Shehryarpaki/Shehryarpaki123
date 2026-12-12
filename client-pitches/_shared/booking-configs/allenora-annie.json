@@ -1,0 +1,10 @@
+{"_before":"<section class=\"book\" id=\"book\"","_style":"--qz-bg:#FBF1EE;--qz-ink:#2B1B22;--qz-muted:#6B5560;--qz-line:#E3C7C0;--qz-card:#FFFFFF;--qz-accent:#8E3A50;--qz-accent-ink:#FBF1EE;--qz-paper:#FFFAF8;--qz-display:'Cormorant Garamond',Georgia,serif",
+"kicker":"Bridal planner","title":"Build your bridal look","sub":"Pick your functions and extras, see what it comes to, then send the plan to the salon on WhatsApp.",
+"merchant":"Alle'nora Annie's Salons","merchantSub":"Gulberg III · Lahore","whatsapp":"923214003123","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Single function look","price":60000,"unit":"per look","qty":1,"min":0,"max":3},{"name":"Barat + Walima","price":110000,"unit":"per package","min":0,"max":3},{"name":"Complete Bride","price":175000,"unit":"per package","min":0,"max":3},{"name":"Trial look","price":10000,"unit":"per trial","qty":1,"min":0,"max":3}]},
+ {"label":"Party & hair","items":[{"name":"Party makeup","price":12000,"unit":"per person","qty":2,"min":0,"max":10},{"name":"Hair styling","price":3000,"unit":"per person","min":0,"max":10},{"name":"Hair colour","price":8000,"unit":"per service","min":0,"max":5}]},
+ {"label":"Skin & nails","items":[{"name":"Facial","price":5000,"unit":"per session","min":0,"max":6},{"name":"Mani + pedi","price":2500,"unit":"per session","min":0,"max":6},{"name":"Pre-bridal programme","price":25000,"unit":"per programme","min":0,"max":1}]}
+],
+"note":"Sample prices for this concept. The salon confirms your final quote on WhatsApp.",
+"thanks":"Shukriya! See you in the chair"}

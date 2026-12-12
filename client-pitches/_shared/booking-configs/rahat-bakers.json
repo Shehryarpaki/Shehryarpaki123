@@ -1,0 +1,9 @@
+{"_before":"<section class=\"order-sec\" id=\"order\"","_style":"--qz-bg:#F3E8D4;--qz-ink:#2B1810;--qz-muted:#6B5444;--qz-line:#E0CDAE;--qz-card:#FFFCF6;--qz-accent:#2B1810;--qz-accent-ink:#FBF5EA;--qz-paper:#FFFCF6;--qz-display:'Playfair Display',Georgia,serif",
+"kicker":"From the Rahat counter","title":"Order the cake and the chai tray","sub":"Pick a cake, add pastries and tea-time bakes, and slide to send the order to Rahat on WhatsApp.",
+"merchant":"Rahat Bakers","merchantSub":"Cantt · Lahore","whatsapp":"923004383800","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Cakes & mithai","items":[{"name":"Celebration cake","price":2400,"unit":"per 2 lb","qty":1,"max":10},{"name":"Celebration cake, large","price":4600,"unit":"per 4 lb","max":10},{"name":"Pastries","price":220,"unit":"per piece","qty":6,"step":2,"max":60},{"name":"Mithai box","price":1600,"unit":"per kg","max":20}]},
+ {"label":"Tea-time","items":[{"name":"Milk bread","price":180,"unit":"per loaf","max":20},{"name":"Cake rusk","price":350,"unit":"per pack","max":20},{"name":"Nankhatai","price":350,"unit":"per pack","max":20},{"name":"Chicken patties","price":150,"unit":"per piece","step":2,"max":60}]}
+],
+"note":"Sample prices for this concept. Rahat confirms the final quote on WhatsApp.",
+"thanks":"Shukriya! Chai ready rakhein"}
