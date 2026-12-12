@@ -1,0 +1,12 @@
+{"_before":"<section class=\"sec book\" id=\"book\"","_style":"--qz-bg:#FAFCFB;--qz-ink:#0F2236;--qz-muted:#4A5D70;--qz-line:#DCE7E4;--qz-card:#EEF8F5;--qz-accent:#0F766E;--qz-accent-ink:#FFFFFF;--qz-paper:#FFFFFF;--qz-display:'Instrument Serif',Georgia,serif",
+"kicker":"Plan your visit","title":"See what your visit might cost","sub":"Pick the treatments you have in mind, see a rough starting total, then slide to send the list to the front desk on WhatsApp.",
+"merchant":"Dental Professionals","merchantSub":"Gulberg · Lahore","whatsapp":"923084441414","currency":"Rs","chartBy":"item",
+"waIntro":"Assalam o Alaikum! I would like to book a visit for:",
+"tabs":[
+ {"label":"Check-ups","items":[{"name":"General check-up","price":2000,"unit":"per visit","qty":1},{"name":"Cleaning, scale & polish","price":4000,"unit":"per visit","qty":1},{"name":"Tooth-coloured filling","price":3500,"unit":"per tooth"},{"name":"Digital X-ray","price":1500,"unit":"per film"}]},
+ {"label":"Treatment","items":[{"name":"Root canal","price":12000,"unit":"per tooth"},{"name":"Crown or veneer","price":15000,"unit":"per tooth"},{"name":"Braces or aligners consult","price":3000,"unit":"per visit"},{"name":"Implant assessment","price":5000,"unit":"per visit"}]},
+ {"label":"Packages","items":[{"name":"Check-up & consult","price":2500,"unit":"per visit"},{"name":"Clean, polish & whiten","price":22000,"unit":"per package","qty":1},{"name":"Smile consultation","price":5000,"unit":"per visit"}]}
+],
+"note":"Sample prices for this concept. Your dentist confirms the exact fee after examination, and the front desk replies on WhatsApp.",
+"slideLabel":"Slide to send on WhatsApp",
+"thanks":"Shukriya! Send this on WhatsApp"}

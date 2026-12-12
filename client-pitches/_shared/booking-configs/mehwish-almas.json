@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec\" id=\"book\"","_style":"--qz-bg:#f1ebe1;--qz-ink:#100d0c;--qz-muted:#62564d;--qz-line:#c9bdab;--qz-card:#e8e0d2;--qz-accent:#5e0f19;--qz-accent-ink:#f6efe5;--qz-paper:#faf6ef;--qz-display:'Bodoni Moda',Didot,'Bodoni 72','Times New Roman',serif",
+"kicker":"§ 05½ · Plan the looks","title":"Plan your wedding looks","sub":"Choose from the menu, see a starting total for every event, then slide to send the list to the studio on WhatsApp.",
+"merchant":"Mehwish Almas Salon","merchantSub":"DHA Phase III · Lahore","whatsapp":"923210077442","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Barat, makeup & hair","price":120000,"unit":"per look","qty":1},{"name":"Walima, makeup & hair","price":95000,"unit":"per look"},{"name":"Nikkah","price":80000,"unit":"per look"},{"name":"Mehndi, fresh flowers","price":70000,"unit":"per look"},{"name":"Bridal trial","price":15000,"unit":"per trial"}]},
+ {"label":"Party & hair","items":[{"name":"Party makeup","price":18000,"unit":"per sitting","qty":1},{"name":"Formal hair styling","price":8000,"unit":"per sitting"},{"name":"Cut and blow-dry","price":5500,"unit":"per sitting"},{"name":"Colour and gloss","price":14000,"unit":"per sitting"},{"name":"Keratin treatment","price":28000,"unit":"per sitting"}]},
+ {"label":"Skin & hands","items":[{"name":"Signature facial","price":9000,"unit":"per sitting"},{"name":"Pre-bridal skin course","price":40000,"unit":"4 sittings","qty":1},{"name":"Manicure and pedicure","price":6500,"unit":"per sitting"},{"name":"Gel nails","price":4500,"unit":"per sitting"}]}
+],
+"note":"Sample prices for this concept. The final quote depends on the artist and the date, and comes on WhatsApp.",
+"thanks":"Shukriya! Send this on WhatsApp"}

@@ -25,7 +25,7 @@ s = re.sub(r'<!-- ==== BOOKING KIT v1.*?<!-- ==== /BOOKING KIT ==== -->\n?', '',
 
 if s.count(before) != 1:
     sys.exit(f'anchor found {s.count(before)} times in {idx}: {before!r}')
-sec = f'<section data-qz id="plan" class="{klass}" style="{style}" aria-label="Plan and price your order"></section>\n'
+sec = f'<section data-qz id="plan" class="{klass}" style="{style.replace(chr(34), "&quot;")}" aria-label="Plan and price your order"></section>\n'
 s = s.replace(before, sec + before, 1)
 cj = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
 tail = f'<script type="application/json" id="qz-config">{cj}</script>\n{kit}\n'

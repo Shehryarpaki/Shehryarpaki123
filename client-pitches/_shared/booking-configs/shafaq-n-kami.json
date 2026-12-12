@@ -1,0 +1,11 @@
+{"_before":"<section class=\"book\" aria-labelledby=\"bk-h\"","_style":"--qz-bg:#f6eee5;--qz-ink:#2b1a15;--qz-muted:#6b4e43;--qz-line:rgba(59,36,29,.22);--qz-card:#efe3d6;--qz-accent:#3b241d;--qz-accent-ink:#e9c8b8;--qz-paper:#fcf8f3;--qz-display:'Bodoni Moda',Didot,'Times New Roman',serif",
+"kicker":"Plan · price","title":"Build your bridal look","sub":"Pick from the rate card, add the mehndi and the lashes, then slide to send the list to the salon on WhatsApp.",
+"merchant":"Shafaq n Kami Salon","merchantSub":"Gulberg III · Lahore","whatsapp":"923177225511","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Barat, with dupatta","price":45000,"unit":"per look","qty":1},{"name":"Walima","price":35000,"unit":"per look"},{"name":"Nikkah","price":30000,"unit":"per look"},{"name":"Mehndi look","price":25000,"unit":"per look"},{"name":"Bridal trial","price":8000,"unit":"per trial"}]},
+ {"label":"Party","items":[{"name":"Party makeup with hair","price":9000,"unit":"per look","qty":1},{"name":"Eye makeup only","price":3500,"unit":"per service"},{"name":"Strip lashes, applied","price":1500,"unit":"per pair"},{"name":"Lash extensions, classic","price":6000,"unit":"per set"}]},
+ {"label":"Hair & skin","items":[{"name":"Blow-dry","price":2500,"unit":"per service"},{"name":"Updo or curls","price":4000,"unit":"per service"},{"name":"Keratin","price":15000,"unit":"per service"},{"name":"Pre-bridal hydration","price":7500,"unit":"per facial"},{"name":"Spa ritual","price":6000,"unit":"per session"}]},
+ {"label":"Hands","items":[{"name":"Manicure","price":2000,"unit":"per service"},{"name":"Pedicure","price":2500,"unit":"per service"},{"name":"Gel colour","price":3500,"unit":"per service"},{"name":"Bridal mehndi","price":12000,"unit":"per bride","qty":1}]}
+],
+"note":"Sample prices for this concept only. Bridal quotes are confirmed on WhatsApp after your trial.",
+"thanks":"Shukriya! Send this on WhatsApp"}

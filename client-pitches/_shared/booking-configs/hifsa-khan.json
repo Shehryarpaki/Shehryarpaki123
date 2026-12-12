@@ -1,0 +1,11 @@
+{"_before":"<section class=\"sec dark\" id=\"book\"","_style":"--qz-bg:#F4EFE7;--qz-ink:#1D1B19;--qz-muted:#5E5850;--qz-line:rgba(29,27,25,.22);--qz-card:#ECE5DA;--qz-accent:#7A4124;--qz-accent-ink:#F4EFE7;--qz-paper:#FBF8F3;--qz-display:'Instrument Serif',Georgia,serif",
+"kicker":"(05½) Plan it","title":"Plan your salon day","sub":"Pick from the rate card, see the starting total, then slide to send the list to the front desk on WhatsApp.",
+"merchant":"Hifsa Khan Salon","merchantSub":"Four branches · Lahore","whatsapp":"923041111820","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Hair","items":[{"name":"Cut & blow-dry","price":3500,"unit":"per service","qty":1},{"name":"Global colour","price":9000,"unit":"per service"},{"name":"Highlights & balayage","price":18000,"unit":"per service"},{"name":"Keratin treatment","price":20000,"unit":"per service"},{"name":"Hair spa","price":4500,"unit":"per service"}]},
+ {"label":"Skin & nails","items":[{"name":"Signature facial","price":6000,"unit":"per service","qty":1},{"name":"Hydrating facial","price":8000,"unit":"per service"},{"name":"Manicure","price":2000,"unit":"per service"},{"name":"Pedicure","price":2500,"unit":"per service"},{"name":"Gel polish, hands","price":3000,"unit":"per service"}]},
+ {"label":"Makeup","items":[{"name":"Eid & daytime","price":6000,"unit":"per look"},{"name":"Party makeup","price":8000,"unit":"per look","qty":1},{"name":"Engagement & nikkah","price":25000,"unit":"per look"},{"name":"Hairstyling only","price":3500,"unit":"per service"}]},
+ {"label":"Bridal","items":[{"name":"Bridal trial","price":10000,"unit":"per trial"},{"name":"Mehndi","price":35000,"unit":"per look"},{"name":"Barat: hair, makeup, dupatta","price":60000,"unit":"per look"},{"name":"Walima","price":45000,"unit":"per look"}]}
+],
+"note":"Sample starting prices for this concept, not the salon's real rates. Your stylist confirms the final quote on WhatsApp.",
+"thanks":"Shukriya! Send this on WhatsApp"}

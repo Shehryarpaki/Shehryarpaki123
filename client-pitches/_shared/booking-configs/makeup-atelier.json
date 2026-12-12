@@ -1,0 +1,10 @@
+{"_before":"<section class=\"book cream\" id=\"book\"","_style":"--qz-bg:#24160f;--qz-ink:#efe4d2;--qz-muted:#bfa98f;--qz-line:rgba(239,228,210,.18);--qz-card:#2f1e15;--qz-accent:#e0745c;--qz-accent-ink:#24160f;--qz-paper:#f4ecdf;--qz-display:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif",
+"kicker":"Price the day","title":"Price your wedding faces","sub":"Add your looks, the family and the hair, see a starting total, then slide to send the list to the studio on WhatsApp.",
+"merchant":"The Makeup Atelier","merchantSub":"DHA Phase 3 · Lahore","whatsapp":"923210077442","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Barat, makeup & hair","price":85000,"unit":"per look","qty":1},{"name":"Walima, makeup & hair","price":65000,"unit":"per look"},{"name":"Nikkah","price":50000,"unit":"per look"},{"name":"Mehndi","price":45000,"unit":"per look"},{"name":"Bridal trial","price":15000,"unit":"per trial"}]},
+ {"label":"Occasion","items":[{"name":"Engagement","price":35000,"unit":"per look"},{"name":"Party or Eid","price":15000,"unit":"per look"},{"name":"Family of the bride","price":12000,"unit":"per face","qty":2,"max":12},{"name":"Editorial or shoot","price":25000,"unit":"half day"}]},
+ {"label":"Hair & lessons","items":[{"name":"Waves or blow-dry","price":6000,"unit":"per service"},{"name":"Updo or bun","price":8000,"unit":"per service"},{"name":"Dupatta setting","price":3000,"unit":"per service","qty":1},{"name":"One-to-one lesson","price":20000,"unit":"about 2 hours"}]}
+],
+"note":"Sample prices for this concept. The studio confirms the date and the final quote on WhatsApp.",
+"thanks":"Shukriya! Send this on WhatsApp"}

@@ -1,0 +1,11 @@
+{"_before":"<section class=\"book\" id=\"book\"","_style":"--qz-bg:#F7F3EC;--qz-ink:#2A1F19;--qz-muted:#5A4A3E;--qz-line:rgba(42,31,25,.18);--qz-card:#E8DDCC;--qz-accent:#7A4631;--qz-accent-ink:#F7F3EC;--qz-paper:#FBF8F2;--qz-display:'Cormorant Garamond',Georgia,'Times New Roman',serif",
+"kicker":"06 Plan it","title":"Put your wedding looks together","sub":"Choose from the rate card, watch the starting total add up, then slide to send it to us on WhatsApp.",
+"merchant":"Iram Asif Beauty & Care","merchantSub":"DHA Phase 6 · Lahore","whatsapp":"923024689737","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Barat","price":45000,"unit":"per look","qty":1},{"name":"Walima","price":38000,"unit":"per look"},{"name":"Nikkah","price":32000,"unit":"per look"},{"name":"Mehndi","price":25000,"unit":"per look"},{"name":"Bridal trial","price":8000,"unit":"per trial"}]},
+ {"label":"Hair","items":[{"name":"Cut and blow-dry","price":3500,"unit":"per service"},{"name":"Blow-dry or styling","price":2500,"unit":"per service"},{"name":"Global colour","price":9000,"unit":"per service"},{"name":"Highlights or balayage","price":14000,"unit":"per service"},{"name":"Keratin treatment","price":18000,"unit":"per service"}]},
+ {"label":"Skin","items":[{"name":"Hydrating facial","price":5500,"unit":"per session","qty":1},{"name":"Deep clean-up","price":3500,"unit":"per session"},{"name":"Brightening facial","price":6500,"unit":"per session"},{"name":"Pre-bridal skin plan","price":18000,"unit":"per plan"}]},
+ {"label":"Occasions","items":[{"name":"Party makeup","price":9000,"unit":"per look","qty":1},{"name":"Mother of the bride","price":12000,"unit":"per look"},{"name":"Manicure and pedicure","price":4000,"unit":"per service"},{"name":"Gel polish","price":2500,"unit":"per service"}]}
+],
+"note":"Sample starting prices for this concept. The final quote is agreed with you on WhatsApp before any work begins.",
+"thanks":"Shukriya! Send this on WhatsApp"}

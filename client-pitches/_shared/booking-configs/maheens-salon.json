@@ -1,0 +1,69 @@
+{
+ "_before": "<section class=\"sec book\" id=\"book\"",
+ "_style": "--qz-bg:#FBF7F0;--qz-ink:#2A1A1C;--qz-muted:#6B5558;--qz-line:rgba(42,26,28,.16);--qz-card:#F4ECDF;--qz-accent:#4A0E17;--qz-accent-ink:#FBF7F0;--qz-paper:#FFFDF9;--qz-display:'Cormorant Garamond',Georgia,'Times New Roman',serif",
+ "kicker": "Plan & price",
+ "title": "Build your bridal look",
+ "sub": "Pick a package and the extras for your family, see the starting total, then slide to send the list to Maheen's.",
+ "merchant": "Maheen's Bridal Salon & Spa",
+ "merchantSub": "Gulberg · Lahore",
+ "whatsapp": "923210077442",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Bridal packages",
+   "items": [
+    {
+     "name": "Glow Plan, pre-bridal",
+     "price": 25000,
+     "unit": "per package",
+     "qty": 1
+    },
+    {
+     "name": "The Bride, barat",
+     "price": 95000,
+     "unit": "per package",
+     "qty": 1
+    },
+    {
+     "name": "The Trousseau, 3 events",
+     "price": 165000,
+     "unit": "per package"
+    }
+   ]
+  },
+  {
+   "label": "Salon & spa",
+   "items": [
+    {
+     "name": "Party makeup",
+     "price": 12000,
+     "unit": "per look",
+     "qty": 1
+    },
+    {
+     "name": "Hair",
+     "price": 6000,
+     "unit": "per service"
+    },
+    {
+     "name": "Facial",
+     "price": 5500,
+     "unit": "per service"
+    },
+    {
+     "name": "Spa ritual",
+     "price": 9000,
+     "unit": "per session"
+    },
+    {
+     "name": "Mani-pedi",
+     "price": 4500,
+     "unit": "per service"
+    }
+   ]
+  }
+ ],
+ "note": "Sample prices for this concept. The final quote comes on WhatsApp after your consultation.",
+ "thanks": "Shukriya! Send this on WhatsApp"
+}
