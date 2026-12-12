@@ -989,6 +989,7 @@ dialog[open] .prog i{animation:prog 9s linear forwards}
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "Call sheet · Budget", "title": "Cost out your wedding week", "sub": "Pick the coverage for each event, see the budget build up, then send the whole call sheet to us on WhatsApp.", "merchant": "Cam Studio", "merchantSub": "Gulberg · Lahore", "whatsapp": "923237104959", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Mehndi", "items": [{"name": "Mehndi photo", "price": 60000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Mehndi film", "price": 90000, "unit": "per event", "max": 2}, {"name": "Mehndi photo + film", "price": 140000, "unit": "per event", "max": 2}, {"name": "Mehndi drone", "price": 25000, "unit": "add-on", "max": 1}]}, {"label": "Barat", "items": [{"name": "Barat photo", "price": 60000, "unit": "per event", "max": 2}, {"name": "Barat film", "price": 90000, "unit": "per event", "max": 2}, {"name": "Barat photo + film", "price": 140000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Barat drone", "price": 25000, "unit": "add-on", "qty": 1, "max": 1}]}, {"label": "Walima", "items": [{"name": "Walima photo", "price": 60000, "unit": "per event", "max": 2}, {"name": "Walima film", "price": 90000, "unit": "per event", "max": 2}, {"name": "Walima photo + film", "price": 140000, "unit": "per event", "max": 2}, {"name": "Walima drone", "price": 25000, "unit": "add-on", "max": 1}]}], "note": "Sample prices for this concept. Your real quote depends on dates and city and comes on WhatsApp.", "slideLabel": "Slide to send the call sheet", "thanks": "That's a wrap. Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1086,6 +1087,9 @@ dialog[open] .prog i{animation:prog 9s linear forwards}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

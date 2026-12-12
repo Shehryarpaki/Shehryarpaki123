@@ -1040,6 +1040,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan · price", "title": "Build your bridal look", "sub": "Pick from the rate card, add the mehndi and the lashes, then slide to send the list to the salon on WhatsApp.", "merchant": "Shafaq n Kami Salon", "merchantSub": "Gulberg III · Lahore", "whatsapp": "923177225511", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bridal", "items": [{"name": "Barat, with dupatta", "price": 45000, "unit": "per look", "qty": 1}, {"name": "Walima", "price": 35000, "unit": "per look"}, {"name": "Nikkah", "price": 30000, "unit": "per look"}, {"name": "Mehndi look", "price": 25000, "unit": "per look"}, {"name": "Bridal trial", "price": 8000, "unit": "per trial"}]}, {"label": "Party", "items": [{"name": "Party makeup with hair", "price": 9000, "unit": "per look", "qty": 1}, {"name": "Eye makeup only", "price": 3500, "unit": "per service"}, {"name": "Strip lashes, applied", "price": 1500, "unit": "per pair"}, {"name": "Lash extensions, classic", "price": 6000, "unit": "per set"}]}, {"label": "Hair & skin", "items": [{"name": "Blow-dry", "price": 2500, "unit": "per service"}, {"name": "Updo or curls", "price": 4000, "unit": "per service"}, {"name": "Keratin", "price": 15000, "unit": "per service"}, {"name": "Pre-bridal hydration", "price": 7500, "unit": "per facial"}, {"name": "Spa ritual", "price": 6000, "unit": "per session"}]}, {"label": "Hands", "items": [{"name": "Manicure", "price": 2000, "unit": "per service"}, {"name": "Pedicure", "price": 2500, "unit": "per service"}, {"name": "Gel colour", "price": 3500, "unit": "per service"}, {"name": "Bridal mehndi", "price": 12000, "unit": "per bride", "qty": 1}]}], "note": "Sample prices for this concept only. Bridal quotes are confirmed on WhatsApp after your trial.", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1137,6 +1138,9 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

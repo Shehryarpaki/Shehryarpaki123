@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec dark\" id=\"book\"","_style":"--qz-bg:#e6d7b8;--qz-ink:#0c1530;--qz-muted:#4b5470;--qz-line:rgba(12,21,48,.22);--qz-card:#f4efe4;--qz-accent:#0c1530;--qz-accent-ink:#e6d7b8;--qz-paper:#fbf8f1;--qz-display:'Bricolage Grotesque',system-ui,sans-serif",
+"kicker":"06½ / Hisaab","title":"Price your game night","sub":"Futsal or cricket, add the hours and the extras, and one slide sends the full plan to Maidaan on WhatsApp.",
+"merchant":"Maidaan Sports Arena","merchantSub":"Block L, Johar Town · Lahore","whatsapp":"923251181822","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Futsal","items":[{"name":"Futsal court, one hour","price":4000,"unit":"per hour","qty":1,"max":6},{"name":"Futsal court, 90 min","price":5500,"unit":"per 90 min","max":4},{"name":"Late shift hour","price":4500,"unit":"per hour","max":4}]},
+ {"label":"Cricket","items":[{"name":"Net session, one hour","price":2500,"unit":"per hour","qty":1,"max":6},{"name":"Match slot, two hours","price":7000,"unit":"per slot","max":3},{"name":"Weekend match slot","price":8000,"unit":"per slot","max":3}]},
+ {"label":"Extras","items":[{"name":"Tape balls","price":600,"unit":"per pack","max":6},{"name":"Bibs set","price":800,"unit":"per set","max":4},{"name":"Water crate","price":800,"unit":"per crate","max":6}]}
+],
+"note":"Sample prices for this concept only. Real rates, and what is included, are confirmed on WhatsApp.",
+"waIntro":"Assalam o alaikum Maidaan, we want to book:","thanks":"Shabash! Send this on WhatsApp"}

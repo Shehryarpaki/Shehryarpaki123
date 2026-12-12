@@ -965,6 +965,7 @@ details p{margin:0 0 22px 52px;max-width:60ch}
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "(04½) Before the ticket", "title": "Load up the tray", "sub": "Pick scoops, sundaes and shakes for the car or the whole party, watch the total, then slide it to the counter on WhatsApp.", "merchant": "The Sweet Factory", "merchantSub": "Lake City · Lahore", "whatsapp": "923448567177", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Scoops", "items": [{"name": "Single scoop", "price": 300, "unit": "each", "qty": 2, "max": 30}, {"name": "Double scoop", "price": 550, "unit": "each", "max": 30}, {"name": "Waffle cone swap", "price": 100, "unit": "each", "max": 30}, {"name": "Family tub", "price": 1400, "unit": "per tub", "max": 10}]}, {"label": "Sundaes", "items": [{"name": "Hot fudge sundae", "price": 650, "unit": "each", "qty": 1, "max": 20}, {"name": "Brownie sundae", "price": 750, "unit": "each", "max": 20}, {"name": "Banana split", "price": 800, "unit": "each", "max": 20}, {"name": "Cookies & cream", "price": 700, "unit": "each", "max": 20}]}, {"label": "Shakes", "items": [{"name": "Vanilla shake", "price": 500, "unit": "each", "max": 20}, {"name": "Strawberry shake", "price": 550, "unit": "each", "qty": 1, "max": 20}, {"name": "Oreo shake", "price": 650, "unit": "each", "max": 20}, {"name": "Mango shake", "price": 550, "unit": "each", "max": 20}]}], "note": "Sample prices for this concept. The shop confirms the real total on WhatsApp.", "slideLabel": "Slide to send to the counter", "thanks": "Shukriya! Ready when you pull up"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1062,6 +1063,9 @@ details p{margin:0 0 22px 52px;max-width:60ch}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

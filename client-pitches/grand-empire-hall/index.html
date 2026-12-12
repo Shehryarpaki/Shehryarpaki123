@@ -1066,6 +1066,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Menu + decor, one quote", "title": "Plan your function at Grand Empire", "sub": "Choose a package, set your guest count and add the decor you want. The quote builds itself, and one slide sends it to us on WhatsApp.", "merchant": "Grand Empire Hall", "merchantSub": "Saddar Cantt · Lahore", "whatsapp": "923215555067", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Packages", "items": [{"name": "Silver package", "price": 2500, "unit": "per head", "step": 25, "max": 1200}, {"name": "Gold package", "price": 3500, "unit": "per head", "qty": 150, "step": 25, "max": 1200}, {"name": "Empire package", "price": 5000, "unit": "per head", "step": 25, "max": 1200}]}, {"label": "Menu add-ons", "items": [{"name": "BBQ live counter", "price": 450, "unit": "per head", "step": 25, "max": 1200}, {"name": "Extra main (qorma or karahi)", "price": 300, "unit": "per head", "step": 25, "max": 1200}, {"name": "Gulab jamun & kheer", "price": 200, "unit": "per head", "step": 25, "max": 1200}, {"name": "Welcome drinks", "price": 120, "unit": "per head", "step": 25, "max": 1200}]}, {"label": "Decor", "items": [{"name": "Floral theme stage", "price": 120000, "unit": "per function", "qty": 1, "max": 3}, {"name": "Floral ceiling", "price": 150000, "unit": "per function", "max": 3}, {"name": "Entrance walkway & lighting", "price": 60000, "unit": "per function", "max": 3}, {"name": "Table centrepieces", "price": 2000, "unit": "per table", "step": 5, "max": 120}]}], "note": "Package rates are the sample prices on this concept page, add-ons and decor are samples too. We send the final menu and decor quote on WhatsApp.", "waIntro": "Assalam o Alaikum Grand Empire Hall! Please send a quote for:", "thanks": "Shukriya! Send on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1163,6 +1164,9 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

@@ -1017,6 +1017,7 @@ footer{background:var(--navy);color:var(--foam);padding:clamp(60px,8vw,110px) va
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "(06½) Your wash list", "title": "Plan the clean for your driveway", "sub": "Pick a package for each car at home, add the extras, and slide the list to Shine Care on WhatsApp.", "merchant": "Shine Care", "merchantSub": "Home visits · Lahore", "whatsapp": "923094221420", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Outside", "items": [{"name": "Wash & wax", "price": 2500, "unit": "per package", "qty": 1, "max": 4}, {"name": "Wash & wax, SUV", "price": 3500, "unit": "per package", "max": 4}, {"name": "Engine bay wipe-down", "price": 1500, "unit": "per package", "max": 4}]}, {"label": "Inside", "items": [{"name": "Interior deep clean", "price": 6000, "unit": "per package", "qty": 1, "max": 4}, {"name": "Seat shampoo only", "price": 3500, "unit": "per package", "max": 4}, {"name": "Odour treatment", "price": 2000, "unit": "per package", "max": 4}]}, {"label": "Protection", "items": [{"name": "Ceramic coating", "price": 35000, "unit": "per package", "max": 2}, {"name": "Headlight restore", "price": 3000, "unit": "per pair", "max": 4}, {"name": "Glass water-repellent", "price": 2500, "unit": "per package", "max": 4}]}], "note": "Sample prices for this concept. Shine Care confirms the final price and the slot on WhatsApp.", "waIntro": "Assalam o alaikum Shine Care, please book this home visit:", "thanks": "Shukriya! Press send on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1114,6 +1115,9 @@ footer{background:var(--navy);color:var(--foam);padding:clamp(60px,8vw,110px) va
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

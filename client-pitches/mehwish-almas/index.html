@@ -1014,6 +1014,7 @@ details p{padding:0 34px 22px 50px;color:var(--ink2);max-width:64ch}
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "§ 05½ · Plan the looks", "title": "Plan your wedding looks", "sub": "Choose from the menu, see a starting total for every event, then slide to send the list to the studio on WhatsApp.", "merchant": "Mehwish Almas Salon", "merchantSub": "DHA Phase III · Lahore", "whatsapp": "923210077442", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bridal", "items": [{"name": "Barat, makeup & hair", "price": 120000, "unit": "per look", "qty": 1}, {"name": "Walima, makeup & hair", "price": 95000, "unit": "per look"}, {"name": "Nikkah", "price": 80000, "unit": "per look"}, {"name": "Mehndi, fresh flowers", "price": 70000, "unit": "per look"}, {"name": "Bridal trial", "price": 15000, "unit": "per trial"}]}, {"label": "Party & hair", "items": [{"name": "Party makeup", "price": 18000, "unit": "per sitting", "qty": 1}, {"name": "Formal hair styling", "price": 8000, "unit": "per sitting"}, {"name": "Cut and blow-dry", "price": 5500, "unit": "per sitting"}, {"name": "Colour and gloss", "price": 14000, "unit": "per sitting"}, {"name": "Keratin treatment", "price": 28000, "unit": "per sitting"}]}, {"label": "Skin & hands", "items": [{"name": "Signature facial", "price": 9000, "unit": "per sitting"}, {"name": "Pre-bridal skin course", "price": 40000, "unit": "4 sittings", "qty": 1}, {"name": "Manicure and pedicure", "price": 6500, "unit": "per sitting"}, {"name": "Gel nails", "price": 4500, "unit": "per sitting"}]}], "note": "Sample prices for this concept. The final quote depends on the artist and the date, and comes on WhatsApp.", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1111,6 +1112,9 @@ details p{padding:0 34px 22px 50px;color:var(--ink2);max-width:64ch}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

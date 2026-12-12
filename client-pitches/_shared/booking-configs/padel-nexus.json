@@ -1,0 +1,10 @@
+{"_before":"<section class=\"book\" id=\"book\"","_style":"--qz-bg:#f3ecdf;--qz-ink:#132018;--qz-muted:#4c5a50;--qz-line:rgba(19,32,24,.16);--qz-card:#faf6ee;--qz-accent:#b4532d;--qz-accent-ink:#faf6ee;--qz-paper:#fffdf8;--qz-display:'Gloock',Georgia,'Times New Roman',serif",
+"kicker":"(03½) Price your week","title":"Plan your hours on the canal","sub":"Add the courts and coaching you want, watch the total, and slide to send the whole plan to the club on WhatsApp.",
+"merchant":"Padel Nexus","merchantSub":"Main Canal Road · Lahore","whatsapp":"923247233507","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Pay & play","items":[{"name":"Court, daytime","price":5000,"unit":"per hour","max":6},{"name":"Court, evening & weekend","price":6000,"unit":"per hour","qty":1,"max":6},{"name":"Court, late night","price":5500,"unit":"per hour","max":6}]},
+ {"label":"Coaching","items":[{"name":"Coaching, one-to-one","price":3500,"unit":"per session","qty":1,"max":8},{"name":"Coaching, two friends","price":5000,"unit":"per session","max":8},{"name":"Beginner block, 4 sessions","price":12000,"unit":"per block","max":2}]},
+ {"label":"Extras","items":[{"name":"Racket hire","price":500,"unit":"per racket","max":8},{"name":"New balls","price":1500,"unit":"per can","max":6},{"name":"Corporate round-robin setup","price":15000,"unit":"per evening","max":2}]}
+],
+"note":"Sample prices for this concept. The club sets the real rates and confirms on WhatsApp.",
+"waIntro":"Assalam o alaikum Padel Nexus, here is what we want to book:","thanks":"Shabash! Send this on WhatsApp"}

@@ -1,0 +1,94 @@
+{
+ "_before": "<section class=\"sec book\" id=\"book\"",
+ "_style": "--qz-bg:#0b0b0c;--qz-ink:#d9dce1;--qz-muted:#a7acb4;--qz-line:rgba(217,220,225,.14);--qz-card:#1b1c1f;--qz-accent:#ff5b1f;--qz-accent-ink:#0b0b0c;--qz-paper:#eceef1;--qz-display:'Saira',system-ui,sans-serif",
+ "kicker": "04½ · Build the spec",
+ "title": "Spec your car's treatment",
+ "sub": "Pick the work your car needs, see where the money goes, and slide the spec over to us on WhatsApp.",
+ "merchant": "Prestige Car Detailing",
+ "merchantSub": "Near Kamahan Roundabout · Lahore",
+ "whatsapp": "923001122568",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Protection",
+   "items": [
+    {
+     "name": "Ceramic, paint only",
+     "price": 35000,
+     "unit": "per car",
+     "qty": 1,
+     "max": 2
+    },
+    {
+     "name": "Ceramic, full car",
+     "price": 55000,
+     "unit": "per car",
+     "max": 2
+    },
+    {
+     "name": "PPF, front kit",
+     "price": 120000,
+     "unit": "per car",
+     "max": 2
+    },
+    {
+     "name": "PPF, full body",
+     "price": 380000,
+     "unit": "per car",
+     "max": 2
+    }
+   ]
+  },
+  {
+   "label": "Correction & tint",
+   "items": [
+    {
+     "name": "Correction, one-step",
+     "price": 28000,
+     "unit": "per car",
+     "qty": 1,
+     "max": 2
+    },
+    {
+     "name": "Correction, multi-step",
+     "price": 45000,
+     "unit": "per car",
+     "max": 2
+    },
+    {
+     "name": "Window tint, full car",
+     "price": 15000,
+     "unit": "per car",
+     "max": 2
+    }
+   ]
+  },
+  {
+   "label": "Interior",
+   "items": [
+    {
+     "name": "Interior, full cabin",
+     "price": 10000,
+     "unit": "per car",
+     "max": 2
+    },
+    {
+     "name": "Leather clean & condition",
+     "price": 6000,
+     "unit": "per car",
+     "max": 2
+    },
+    {
+     "name": "Engine bay detail",
+     "price": 5000,
+     "unit": "per car",
+     "max": 2
+    }
+   ]
+  }
+ ],
+ "note": "Sample prices for a sedan in this concept. The final quote comes on WhatsApp after we see the car.",
+ "waIntro": "Assalam o alaikum Prestige, I want this done on my car:",
+ "thanks":"Shukriya! Send this on WhatsApp"
+}

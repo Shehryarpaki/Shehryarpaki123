@@ -939,6 +939,7 @@ footer{background:var(--navy);color:var(--chalk);padding:60px var(--pad) 26px;ov
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "06½ / Hisaab", "title": "Price your game night", "sub": "Futsal or cricket, add the hours and the extras, and one slide sends the full plan to Maidaan on WhatsApp.", "merchant": "Maidaan Sports Arena", "merchantSub": "Block L, Johar Town · Lahore", "whatsapp": "923251181822", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Futsal", "items": [{"name": "Futsal court, one hour", "price": 4000, "unit": "per hour", "qty": 1, "max": 6}, {"name": "Futsal court, 90 min", "price": 5500, "unit": "per 90 min", "max": 4}, {"name": "Late shift hour", "price": 4500, "unit": "per hour", "max": 4}]}, {"label": "Cricket", "items": [{"name": "Net session, one hour", "price": 2500, "unit": "per hour", "qty": 1, "max": 6}, {"name": "Match slot, two hours", "price": 7000, "unit": "per slot", "max": 3}, {"name": "Weekend match slot", "price": 8000, "unit": "per slot", "max": 3}]}, {"label": "Extras", "items": [{"name": "Tape balls", "price": 600, "unit": "per pack", "max": 6}, {"name": "Bibs set", "price": 800, "unit": "per set", "max": 4}, {"name": "Water crate", "price": 800, "unit": "per crate", "max": 6}]}], "note": "Sample prices for this concept only. Real rates, and what is included, are confirmed on WhatsApp.", "waIntro": "Assalam o alaikum Maidaan, we want to book:", "thanks": "Shabash! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1036,6 +1037,9 @@ footer{background:var(--navy);color:var(--chalk);padding:60px var(--pad) 26px;ov
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

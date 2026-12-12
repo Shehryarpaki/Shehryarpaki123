@@ -915,6 +915,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Room by room", "title": "Furnish the house at factory price", "sub": "Add the pieces for each room, see what the house comes to, then send the list to the factory on WhatsApp for an exact quote.", "merchant": "MK Furniture Factory", "merchantSub": "Shami Shaheed Road · Lahore", "whatsapp": "923267950000", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Lounge", "items": [{"name": "Sofa set, 5-seater", "price": 85000, "unit": "per piece", "qty": 1, "max": 4}, {"name": "L-shape corner sofa", "price": 110000, "unit": "per piece", "max": 4}, {"name": "Accent chair", "price": 22000, "unit": "per piece", "max": 8}, {"name": "TV unit", "price": 35000, "unit": "per piece", "max": 4}]}, {"label": "Bedroom", "items": [{"name": "King bed set", "price": 120000, "unit": "per set", "qty": 1, "max": 5}, {"name": "2-door wardrobe", "price": 70000, "unit": "per piece", "max": 5}, {"name": "Side table", "price": 12000, "unit": "per piece", "max": 8}]}, {"label": "Dining", "items": [{"name": "6-seater dining table", "price": 65000, "unit": "per set", "qty": 1, "max": 3}, {"name": "4-seater dining table", "price": 45000, "unit": "per set", "max": 3}, {"name": "8-seater dining table", "price": 95000, "unit": "per set", "max": 3}]}], "note": "Sample prices for this concept. MK sends the exact factory quote on WhatsApp.", "slideLabel": "Slide to send to the factory", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1012,6 +1013,9 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

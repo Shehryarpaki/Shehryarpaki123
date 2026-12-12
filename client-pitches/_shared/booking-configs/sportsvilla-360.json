@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec book wrap\" id=\"book\"","_style":"--qz-bg:#F2EAD8;--qz-ink:#17130F;--qz-muted:#4A4036;--qz-line:rgba(23,19,15,.22);--qz-card:#f8f2e4;--qz-accent:#A3201C;--qz-accent-ink:#F2EAD8;--qz-paper:#fbf8f0;--qz-display:'Big Shoulders Stencil Display',Impact,sans-serif",
+"kicker":"03½ / The bill","title":"Book a match night","sub":"Pick your sport, your hours and the occasion. The bill adds up as you go and one slide sends it to us on WhatsApp.",
+"merchant":"Sportsvilla 360","merchantSub":"Johar Town · Lahore","whatsapp":"923214620379","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Cricket","items":[{"name":"Cricket slot, daytime","price":3500,"unit":"per hour","max":6},{"name":"Cricket slot, evening","price":4500,"unit":"per hour","qty":1,"max":6},{"name":"Cricket league night","price":5000,"unit":"per hour","max":4}]},
+ {"label":"Futsal","items":[{"name":"Futsal slot, daytime","price":3000,"unit":"per hour","max":6},{"name":"Futsal slot, evening","price":4000,"unit":"per hour","qty":1,"max":6},{"name":"Futsal league night","price":4500,"unit":"per hour","max":4}]},
+ {"label":"Occasions","items":[{"name":"Birthday match, 2 hours","price":9000,"unit":"per package","max":2},{"name":"Office game, 2 hours","price":10000,"unit":"per package","max":2},{"name":"Kit & bibs","price":1000,"unit":"per team","max":4},{"name":"Water crate","price":800,"unit":"per crate","max":6}]}
+],
+"note":"Sample prices for this concept. Real rates and the slot are confirmed on WhatsApp.",
+"waIntro":"Assalam o alaikum Sportsvilla 360, here is our team sheet:","thanks":"See you on the pitch!"}

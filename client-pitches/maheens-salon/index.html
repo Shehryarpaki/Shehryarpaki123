@@ -1111,6 +1111,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan & price", "title": "Build your bridal look", "sub": "Pick a package and the extras for your family, see the starting total, then slide to send the list to Maheen's.", "merchant": "Maheen's Bridal Salon & Spa", "merchantSub": "Gulberg · Lahore", "whatsapp": "923210077442", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bridal packages", "items": [{"name": "Glow Plan, pre-bridal", "price": 25000, "unit": "per package", "qty": 1}, {"name": "The Bride, barat", "price": 95000, "unit": "per package", "qty": 1}, {"name": "The Trousseau, 3 events", "price": 165000, "unit": "per package"}]}, {"label": "Salon & spa", "items": [{"name": "Party makeup", "price": 12000, "unit": "per look", "qty": 1}, {"name": "Hair", "price": 6000, "unit": "per service"}, {"name": "Facial", "price": 5500, "unit": "per service"}, {"name": "Spa ritual", "price": 9000, "unit": "per session"}, {"name": "Mani-pedi", "price": 4500, "unit": "per service"}]}], "note": "Sample prices for this concept. The final quote comes on WhatsApp after your consultation.", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1208,6 +1209,9 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

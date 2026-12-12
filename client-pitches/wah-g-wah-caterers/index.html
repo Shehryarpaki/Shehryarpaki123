@@ -1088,6 +1088,7 @@ details p{padding:0 0 22px;color:#4a3d30;max-width:56ch}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Daawat ka hisaab", "title": "Plan the menu for your guests", "sub": "Set the headcount for each function, add the BBQ counter and the extras. The degs add themselves up, and one slide sends it to us on WhatsApp.", "merchant": "Wah G Wah Caterers", "merchantSub": "Canal Road · Lahore", "whatsapp": "923218333386", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Functions", "items": [{"name": "Mehndi menu", "price": 1800, "unit": "per head", "step": 25, "max": 1500}, {"name": "Barat menu", "price": 2400, "unit": "per head", "qty": 150, "step": 25, "max": 1500}, {"name": "Walima menu", "price": 2600, "unit": "per head", "step": 25, "max": 1500}, {"name": "Corporate lunch", "price": 1200, "unit": "per head", "step": 25, "max": 1500}]}, {"label": "Live BBQ", "items": [{"name": "Live BBQ counter", "price": 650, "unit": "per head", "qty": 150, "step": 25, "max": 1500}, {"name": "Fish tikka (winter)", "price": 400, "unit": "per head", "step": 25, "max": 1500}, {"name": "Live chaat & kabab counter", "price": 350, "unit": "per head", "step": 25, "max": 1500}]}, {"label": "Extras", "items": [{"name": "Chai on rotation", "price": 120, "unit": "per head", "step": 25, "max": 1500}, {"name": "Roghni naan upgrade", "price": 80, "unit": "per head", "step": 25, "max": 1500}, {"name": "Dessert table", "price": 300, "unit": "per head", "step": 25, "max": 1500}, {"name": "Event management, full night", "price": 75000, "unit": "per event", "max": 3}]}], "note": "Function and BBQ rates are the sample prices on this concept page, extras are samples too. The final quote comes on WhatsApp.", "waIntro": "Assalam o Alaikum Wah G Wah! Please send a quote for this menu:", "thanks": "Shukriya! WhatsApp pe bhejein"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1185,6 +1186,9 @@ details p{padding:0 0 22px;color:#4a3d30;max-width:56ch}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

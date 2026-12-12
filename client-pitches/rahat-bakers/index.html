@@ -646,6 +646,7 @@ footer.site ul{list-style:none}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "From the Rahat counter", "title": "Order the cake and the chai tray", "sub": "Pick a cake, add pastries and tea-time bakes, and slide to send the order to Rahat on WhatsApp.", "merchant": "Rahat Bakers", "merchantSub": "Cantt · Lahore", "whatsapp": "923004383800", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Cakes & mithai", "items": [{"name": "Celebration cake", "price": 2400, "unit": "per 2 lb", "qty": 1, "max": 10}, {"name": "Celebration cake, large", "price": 4600, "unit": "per 4 lb", "max": 10}, {"name": "Pastries", "price": 220, "unit": "per piece", "qty": 6, "step": 2, "max": 60}, {"name": "Mithai box", "price": 1600, "unit": "per kg", "max": 20}]}, {"label": "Tea-time", "items": [{"name": "Milk bread", "price": 180, "unit": "per loaf", "max": 20}, {"name": "Cake rusk", "price": 350, "unit": "per pack", "max": 20}, {"name": "Nankhatai", "price": 350, "unit": "per pack", "max": 20}, {"name": "Chicken patties", "price": 150, "unit": "per piece", "step": 2, "max": 60}]}], "note": "Sample prices for this concept. Rahat confirms the final quote on WhatsApp.", "thanks": "Shukriya! Chai ready rakhein"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -743,6 +744,9 @@ footer.site ul{list-style:none}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

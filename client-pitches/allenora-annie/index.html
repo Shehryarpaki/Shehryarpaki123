@@ -681,6 +681,7 @@ footer .logo-t span{color:var(--gold-lt)}
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Bridal planner", "title": "Build your bridal look", "sub": "Pick your functions and extras, see what it comes to, then send the plan to the salon on WhatsApp.", "merchant": "Alle'nora Annie's Salons", "merchantSub": "Gulberg III · Lahore", "whatsapp": "923214003123", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bridal", "items": [{"name": "Single function look", "price": 60000, "unit": "per look", "qty": 1, "min": 0, "max": 3}, {"name": "Barat + Walima", "price": 110000, "unit": "per package", "min": 0, "max": 3}, {"name": "Complete Bride", "price": 175000, "unit": "per package", "min": 0, "max": 3}, {"name": "Trial look", "price": 10000, "unit": "per trial", "qty": 1, "min": 0, "max": 3}]}, {"label": "Party & hair", "items": [{"name": "Party makeup", "price": 12000, "unit": "per person", "qty": 2, "min": 0, "max": 10}, {"name": "Hair styling", "price": 3000, "unit": "per person", "min": 0, "max": 10}, {"name": "Hair colour", "price": 8000, "unit": "per service", "min": 0, "max": 5}]}, {"label": "Skin & nails", "items": [{"name": "Facial", "price": 5000, "unit": "per session", "min": 0, "max": 6}, {"name": "Mani + pedi", "price": 2500, "unit": "per session", "min": 0, "max": 6}, {"name": "Pre-bridal programme", "price": 25000, "unit": "per programme", "min": 0, "max": 1}]}], "note": "Sample prices for this concept. The salon confirms your final quote on WhatsApp.", "thanks": "Shukriya! See you in the chair"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -778,6 +779,9 @@ footer .logo-t span{color:var(--gold-lt)}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

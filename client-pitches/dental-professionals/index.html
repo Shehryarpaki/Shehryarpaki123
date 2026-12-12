@@ -1117,6 +1117,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan your visit", "title": "See what your visit might cost", "sub": "Pick the treatments you have in mind, see a rough starting total, then slide to send the list to the front desk on WhatsApp.", "merchant": "Dental Professionals", "merchantSub": "Gulberg · Lahore", "whatsapp": "923084441414", "currency": "Rs", "chartBy": "item", "waIntro": "Assalam o Alaikum! I would like to book a visit for:", "tabs": [{"label": "Check-ups", "items": [{"name": "General check-up", "price": 2000, "unit": "per visit", "qty": 1}, {"name": "Cleaning, scale & polish", "price": 4000, "unit": "per visit", "qty": 1}, {"name": "Tooth-coloured filling", "price": 3500, "unit": "per tooth"}, {"name": "Digital X-ray", "price": 1500, "unit": "per film"}]}, {"label": "Treatment", "items": [{"name": "Root canal", "price": 12000, "unit": "per tooth"}, {"name": "Crown or veneer", "price": 15000, "unit": "per tooth"}, {"name": "Braces or aligners consult", "price": 3000, "unit": "per visit"}, {"name": "Implant assessment", "price": 5000, "unit": "per visit"}]}, {"label": "Packages", "items": [{"name": "Check-up & consult", "price": 2500, "unit": "per visit"}, {"name": "Clean, polish & whiten", "price": 22000, "unit": "per package", "qty": 1}, {"name": "Smile consultation", "price": 5000, "unit": "per visit"}]}], "note": "Sample prices for this concept. Your dentist confirms the exact fee after examination, and the front desk replies on WhatsApp.", "slideLabel": "Slide to send on WhatsApp", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1214,6 +1215,9 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

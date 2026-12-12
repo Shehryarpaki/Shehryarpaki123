@@ -720,6 +720,7 @@ document.querySelectorAll('.tab').forEach(function(t){
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Table for the gang", "title": "Plan brunch for the table", "sub": "Add plates for everyone, watch the bill add up, and slide to send the order to Arcadian on WhatsApp.", "merchant": "Arcadian Cafe", "merchantSub": "Gulberg II · Lahore", "whatsapp": "923219555400", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Brunch", "items": [{"name": "Arcadian Big Breakfast", "price": 1895, "unit": "per plate", "qty": 2, "max": 20}, {"name": "Buttermilk Pancake Stack", "price": 1450, "unit": "per plate", "qty": 1, "max": 20}, {"name": "Eggs Benedict", "price": 1650, "unit": "per plate", "max": 20}, {"name": "French Toast, berries", "price": 1350, "unit": "per plate", "max": 20}]}, {"label": "Mains & pasta", "items": [{"name": "Tenderloin Steak, Pepper Sauce", "price": 3950, "unit": "per plate", "max": 20}, {"name": "Creamy Chicken Alfredo", "price": 2250, "unit": "per plate", "max": 20}, {"name": "Grilled Chicken, Mushroom Sauce", "price": 2650, "unit": "per plate", "max": 20}, {"name": "Smash Burger & Fries", "price": 2150, "unit": "per plate", "max": 20}]}, {"label": "Shakes & dessert", "items": [{"name": "Lotus Biscoff Freakshake", "price": 1150, "unit": "per glass", "qty": 2, "max": 20}, {"name": "Molten Chocolate Fudge Cake", "price": 1050, "unit": "per slice", "max": 20}, {"name": "Iced Spanish Latte", "price": 850, "unit": "per glass", "max": 20}]}], "note": "Sample prices for this concept. Arcadian confirms the final bill on WhatsApp.", "thanks": "Shukriya! Table ho jaye?"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -817,6 +818,9 @@ document.querySelectorAll('.tab').forEach(function(t){
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
 .qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+[data-qz] header.qz-head{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;z-index:auto}
+[data-qz] .qz-val,[data-qz] .qz-total,[data-qz] .qz-legend b{font-variant-numeric:lining-nums tabular-nums}
+.qz-receipt p.qz-c{white-space:normal;text-align:center}
 #qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
 @media (max-width:860px){
   .qz-head{grid-template-columns:1fr}

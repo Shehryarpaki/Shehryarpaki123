@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec wrap\" id=\"book\"","_style":"--qz-bg:#090b0a;--qz-ink:#f2f0e8;--qz-muted:#a9b0a8;--qz-line:rgba(242,240,232,.16);--qz-card:#101411;--qz-accent:#ffb547;--qz-accent-ink:#090b0a;--qz-paper:#f2f0e8;--qz-display:'Big Shoulders Display',Impact,sans-serif",
+"kicker":"Fig. 03½ · Court night","title":"Book a court night","sub":"Pick your hours and your extras, the total adds itself up, and one slide sends it to the club on WhatsApp.",
+"merchant":"Padel Arena","merchantSub":"K21 Club, Model Town · Lahore","whatsapp":"923413911999","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Courts","items":[{"name":"Court 1, 60 min","price":6000,"unit":"per hour","qty":1,"max":6},{"name":"Court 2, 60 min","price":6000,"unit":"per hour","max":6},{"name":"Either court, 90 min","price":8500,"unit":"per 90 min","max":4}]},
+ {"label":"Gear","items":[{"name":"Racket hire","price":500,"unit":"per racket","qty":2,"max":8},{"name":"New balls","price":1500,"unit":"per can","qty":1,"max":6},{"name":"Grip tape","price":400,"unit":"each","max":8}]},
+ {"label":"Coaching","items":[{"name":"Beginner coaching","price":3500,"unit":"per session","max":6},{"name":"Group clinic, up to 4","price":9000,"unit":"per session","max":4},{"name":"Find a fourth player","price":1500,"unit":"per player","max":3}]}
+],
+"note":"Sample prices for this concept only. Padel Arena confirms the real rate and the slot on WhatsApp.",
+"waIntro":"Assalam o alaikum Padel Arena, I want to book this court night:","slideLabel":"Slide to send on WhatsApp","thanks":"Shukriya! See you on court"}
