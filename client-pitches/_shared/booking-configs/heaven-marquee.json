@@ -1,0 +1,101 @@
+{
+ "_before": "<section class=\"sec book\" id=\"book\"",
+ "_style": "--qz-bg:#F4E1DA;--qz-ink:#2B1F1E;--qz-muted:#5A4A47;--qz-line:rgba(43,31,30,.14);--qz-card:#FFFDFB;--qz-accent:#8E3B4D;--qz-accent-ink:#FFFDFB;--qz-paper:#FFFDFB;--qz-display:'Cormorant Infant',Georgia,serif",
+ "kicker": "Dream it, then price it",
+ "title": "Plan your night by the canal",
+ "sub": "Pick a package, add your guest count and the little touches. Watch the estimate come together, then slide to send it to us.",
+ "merchant": "Heaven Marquee",
+ "merchantSub": "Bahria Town · Lahore",
+ "whatsapp": "923029056010",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Packages",
+   "items": [
+    {
+     "name": "Blush package",
+     "price": 2500,
+     "unit": "per head",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Pearl package",
+     "price": 3800,
+     "unit": "per head",
+     "qty": 150,
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Gold package",
+     "price": 5200,
+     "unit": "per head",
+     "step": 25,
+     "max": 1000
+    }
+   ]
+  },
+  {
+   "label": "Florals & light",
+   "items": [
+    {
+     "name": "Fresh floral stage",
+     "price": 95000,
+     "unit": "per function",
+     "qty": 1,
+     "max": 3
+    },
+    {
+     "name": "Fairy-light ceiling & drapes",
+     "price": 70000,
+     "unit": "per function",
+     "max": 3
+    },
+    {
+     "name": "Floral entrance arch",
+     "price": 45000,
+     "unit": "per function",
+     "max": 3
+    },
+    {
+     "name": "Table flowers",
+     "price": 1800,
+     "unit": "per table",
+     "step": 5,
+     "max": 100
+    }
+   ]
+  },
+  {
+   "label": "Sweet extras",
+   "items": [
+    {
+     "name": "Dessert & tea station",
+     "price": 350,
+     "unit": "per head",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Live BBQ counter",
+     "price": 450,
+     "unit": "per head",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Mehndi chaat corner",
+     "price": 250,
+     "unit": "per head",
+     "step": 25,
+     "max": 1000
+    }
+   ]
+  }
+ ],
+ "note": "Package rates are the sample prices on this concept page, extras are samples too. We confirm the real quote on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Heaven Marquee! I am planning a function and would like a quote for:",
+ "thanks": "Shukriya! Send this on WhatsApp"
+}

@@ -1,0 +1,110 @@
+{
+ "_before": "<section class=\"sec quote\" id=\"quote\"",
+ "_style": "--qz-bg:#211a14;--qz-ink:#f4ecdc;--qz-muted:#b9ab94;--qz-line:rgba(244,236,220,.16);--qz-card:#2c231b;--qz-accent:#e8962e;--qz-accent-ink:#15110d;--qz-paper:#f4ecdc;--qz-display:'Rozha One',Georgia,serif",
+ "kicker": "Daawat ka hisaab",
+ "title": "Plan the menu for your guests",
+ "sub": "Set the headcount for each function, add the BBQ counter and the extras. The degs add themselves up, and one slide sends it to us on WhatsApp.",
+ "merchant": "Wah G Wah Caterers",
+ "merchantSub": "Canal Road · Lahore",
+ "whatsapp": "923218333386",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Functions",
+   "items": [
+    {
+     "name": "Mehndi menu",
+     "price": 1800,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Barat menu",
+     "price": 2400,
+     "unit": "per head",
+     "qty": 150,
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Walima menu",
+     "price": 2600,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Corporate lunch",
+     "price": 1200,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    }
+   ]
+  },
+  {
+   "label": "Live BBQ",
+   "items": [
+    {
+     "name": "Live BBQ counter",
+     "price": 650,
+     "unit": "per head",
+     "qty": 150,
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Fish tikka (winter)",
+     "price": 400,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Live chaat & kabab counter",
+     "price": 350,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    }
+   ]
+  },
+  {
+   "label": "Extras",
+   "items": [
+    {
+     "name": "Chai on rotation",
+     "price": 120,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Roghni naan upgrade",
+     "price": 80,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Dessert table",
+     "price": 300,
+     "unit": "per head",
+     "step": 25,
+     "max": 1500
+    },
+    {
+     "name": "Event management, full night",
+     "price": 75000,
+     "unit": "per event",
+     "max": 3
+    }
+   ]
+  }
+ ],
+ "note": "Function and BBQ rates are the sample prices on this concept page, extras are samples too. The final quote comes on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Wah G Wah! Please send a quote for this menu:",
+ "thanks": "Shukriya! WhatsApp pe bhejein"
+}

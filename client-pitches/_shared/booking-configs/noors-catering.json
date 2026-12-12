@@ -1,0 +1,98 @@
+{
+ "_before": "<section class=\"enq\" id=\"enquire\"",
+ "_style": "--qz-bg:#e6dfcf;--qz-ink:#141813;--qz-muted:#4a5944;--qz-line:rgba(20,24,19,.14);--qz-card:#f6f2e9;--qz-accent:#26302a;--qz-accent-ink:#efe9dd;--qz-paper:#f6f2e9;--qz-display:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif",
+ "kicker": "The menu, the table, the room",
+ "title": "Plan an evening at Noor’s",
+ "sub": "Choose a menu for your guest list, add the table decor and a room. The estimate fills in as you go, then one slide sends it to us.",
+ "merchant": "Noor’s Catering",
+ "merchantSub": "Gulberg II · Lahore",
+ "whatsapp": "923004917194",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Menus",
+   "items": [
+    {
+     "name": "Hi-tea",
+     "price": 1500,
+     "unit": "per head",
+     "step": 5,
+     "max": 120
+    },
+    {
+     "name": "Iftar spread",
+     "price": 1800,
+     "unit": "per head",
+     "step": 5,
+     "max": 120
+    },
+    {
+     "name": "Family dinner",
+     "price": 2600,
+     "unit": "per head",
+     "qty": 60,
+     "step": 5,
+     "max": 120
+    },
+    {
+     "name": "Nikkah menu",
+     "price": 3200,
+     "unit": "per head",
+     "step": 5,
+     "max": 120
+    }
+   ]
+  },
+  {
+   "label": "The table",
+   "items": [
+    {
+     "name": "Motia garlands",
+     "price": 6000,
+     "unit": "per set",
+     "max": 5
+    },
+    {
+     "name": "Table & floral decor",
+     "price": 35000,
+     "unit": "per event",
+     "qty": 1,
+     "max": 1
+    },
+    {
+     "name": "Candles & linen upgrade",
+     "price": 12000,
+     "unit": "per event",
+     "max": 1
+    }
+   ]
+  },
+  {
+   "label": "The room",
+   "items": [
+    {
+     "name": "The Hall (50–60 guests)",
+     "price": 40000,
+     "unit": "per evening",
+     "max": 1
+    },
+    {
+     "name": "The Lawn (100–120 guests)",
+     "price": 65000,
+     "unit": "per evening",
+     "max": 1
+    },
+    {
+     "name": "Dholki corner setup",
+     "price": 15000,
+     "unit": "per event",
+     "max": 1
+    }
+   ]
+  }
+ ],
+ "note": "Menu and decor rates are the sample prices on this concept page, room and extras are samples too. Noor’s confirms the final quote on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Noor’s! I am planning an evening and would like a quote for:",
+ "thanks": "Shukriya! Send it to Noor’s"
+}

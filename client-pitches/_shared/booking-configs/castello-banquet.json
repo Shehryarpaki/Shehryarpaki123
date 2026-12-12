@@ -1,0 +1,108 @@
+{
+ "_before": "<section class=\"sec book\" id=\"book\"",
+ "_style": "--qz-bg:#2E0B13;--qz-ink:#F8F3EA;--qz-muted:#E5CF9F;--qz-line:rgba(229,207,159,.22);--qz-card:#3E111C;--qz-accent:#C9A45C;--qz-accent-ink:#2E0B13;--qz-paper:#F8F3EA;--qz-display:'Cormorant Garamond',Georgia,serif",
+ "kicker": "Plan your evening",
+ "title": "Price your event at Castello",
+ "sub": "Pick a package, set your guest count and add the extras. The estimate and receipt update as you go, then one slide sends it to our coordinator.",
+ "merchant": "Castello Banquet Hall",
+ "merchantSub": "Lahore Cantt · Lahore",
+ "whatsapp": "923262333666",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Packages",
+   "items": [
+    {
+     "name": "Classic package",
+     "price": 2800,
+     "unit": "per guest",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Signature package",
+     "price": 3900,
+     "unit": "per guest",
+     "qty": 150,
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Royal package",
+     "price": 5500,
+     "unit": "per guest",
+     "step": 25,
+     "max": 1000
+    }
+   ]
+  },
+  {
+   "label": "Menu extras",
+   "items": [
+    {
+     "name": "Extra BBQ item",
+     "price": 350,
+     "unit": "per guest",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Live station (karahi or pasta)",
+     "price": 450,
+     "unit": "per guest",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Dessert bar",
+     "price": 400,
+     "unit": "per guest",
+     "step": 25,
+     "max": 1000
+    },
+    {
+     "name": "Kashmiri chai & coffee",
+     "price": 150,
+     "unit": "per guest",
+     "step": 25,
+     "max": 1000
+    }
+   ]
+  },
+  {
+   "label": "Décor & extras",
+   "items": [
+    {
+     "name": "Floral entrance & aisle",
+     "price": 85000,
+     "unit": "per event",
+     "qty": 1,
+     "max": 2
+    },
+    {
+     "name": "Fresh table centrepieces",
+     "price": 2500,
+     "unit": "per table",
+     "step": 5,
+     "max": 80
+    },
+    {
+     "name": "Golf-course photo session",
+     "price": 25000,
+     "unit": "per slot",
+     "max": 2
+    },
+    {
+     "name": "Bridal room styling",
+     "price": 20000,
+     "unit": "per event",
+     "max": 1
+    }
+   ]
+  }
+ ],
+ "note": "Package rates are the sample prices on this concept page, extras are samples too. Our coordinator sends the final quote on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Castello team! I would like a quote for my event:",
+ "thanks": "Shukriya! Send on WhatsApp"
+}

@@ -1,0 +1,108 @@
+{
+ "_before": "<section class=\"sec book on-dark\" id=\"book\"",
+ "_style": "--qz-bg:#F5EEDF;--qz-ink:#14182B;--qz-muted:#4A4F63;--qz-line:rgba(11,20,48,.14);--qz-card:#FBF8F1;--qz-accent:#13204A;--qz-accent-ink:#E9D29A;--qz-paper:#FBF8F1;--qz-display:'Cormorant Garamond',Georgia,'Times New Roman',serif",
+ "kicker": "Menu + decor, one quote",
+ "title": "Plan your function at Grand Empire",
+ "sub": "Choose a package, set your guest count and add the decor you want. The quote builds itself, and one slide sends it to us on WhatsApp.",
+ "merchant": "Grand Empire Hall",
+ "merchantSub": "Saddar Cantt · Lahore",
+ "whatsapp": "923215555067",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Packages",
+   "items": [
+    {
+     "name": "Silver package",
+     "price": 2500,
+     "unit": "per head",
+     "step": 25,
+     "max": 1200
+    },
+    {
+     "name": "Gold package",
+     "price": 3500,
+     "unit": "per head",
+     "qty": 150,
+     "step": 25,
+     "max": 1200
+    },
+    {
+     "name": "Empire package",
+     "price": 5000,
+     "unit": "per head",
+     "step": 25,
+     "max": 1200
+    }
+   ]
+  },
+  {
+   "label": "Menu add-ons",
+   "items": [
+    {
+     "name": "BBQ live counter",
+     "price": 450,
+     "unit": "per head",
+     "step": 25,
+     "max": 1200
+    },
+    {
+     "name": "Extra main (qorma or karahi)",
+     "price": 300,
+     "unit": "per head",
+     "step": 25,
+     "max": 1200
+    },
+    {
+     "name": "Gulab jamun & kheer",
+     "price": 200,
+     "unit": "per head",
+     "step": 25,
+     "max": 1200
+    },
+    {
+     "name": "Welcome drinks",
+     "price": 120,
+     "unit": "per head",
+     "step": 25,
+     "max": 1200
+    }
+   ]
+  },
+  {
+   "label": "Decor",
+   "items": [
+    {
+     "name": "Floral theme stage",
+     "price": 120000,
+     "unit": "per function",
+     "qty": 1,
+     "max": 3
+    },
+    {
+     "name": "Floral ceiling",
+     "price": 150000,
+     "unit": "per function",
+     "max": 3
+    },
+    {
+     "name": "Entrance walkway & lighting",
+     "price": 60000,
+     "unit": "per function",
+     "max": 3
+    },
+    {
+     "name": "Table centrepieces",
+     "price": 2000,
+     "unit": "per table",
+     "step": 5,
+     "max": 120
+    }
+   ]
+  }
+ ],
+ "note": "Package rates are the sample prices on this concept page, add-ons and decor are samples too. We send the final menu and decor quote on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Grand Empire Hall! Please send a quote for:",
+ "thanks": "Shukriya! Send on WhatsApp"
+}

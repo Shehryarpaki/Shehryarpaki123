@@ -1,0 +1,95 @@
+{
+ "_before": "<section class=\"section\" id=\"book\"",
+ "_style": "--qz-bg:#f4ecdb;--qz-ink:#2a1a14;--qz-muted:#5b4a40;--qz-line:rgba(42,26,20,.14);--qz-card:#fbf6ec;--qz-accent:#6b1528;--qz-accent-ink:#f1d999;--qz-paper:#fbf6ec;--qz-display:'Cormorant Garamond',Georgia,serif",
+ "kicker": "Bring the khandaan",
+ "title": "Price your table at Ziafat",
+ "sub": "Count the grown-ups and the kids, pick your sitting and add a cake for the birthday guest. Under 4 eats free. One slide sends it to us on WhatsApp.",
+ "merchant": "Ziafat Gulberg",
+ "merchantSub": "Gulberg II · Lahore",
+ "whatsapp": "923456789104",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Buffet",
+   "items": [
+    {
+     "name": "Dinner buffet, adult",
+     "price": 3300,
+     "unit": "per person + tax",
+     "qty": 8,
+     "max": 200
+    },
+    {
+     "name": "Dinner buffet, kids 4–10",
+     "price": 1650,
+     "unit": "per child + tax",
+     "qty": 3,
+     "max": 100
+    },
+    {
+     "name": "Lunch buffet, adult",
+     "price": 2700,
+     "unit": "per person + tax",
+     "max": 200
+    },
+    {
+     "name": "Lunch buffet, kids 4–10",
+     "price": 1650,
+     "unit": "per child + tax",
+     "max": 100
+    }
+   ]
+  },
+  {
+   "label": "Ramadan",
+   "items": [
+    {
+     "name": "Iftar buffet, adult",
+     "price": 3500,
+     "unit": "per person + tax",
+     "max": 200
+    },
+    {
+     "name": "Iftar buffet, kids 4–10",
+     "price": 1750,
+     "unit": "per child + tax",
+     "max": 100
+    },
+    {
+     "name": "Sehri buffet",
+     "price": 2200,
+     "unit": "per person + tax",
+     "max": 200
+    }
+   ]
+  },
+  {
+   "label": "Extras",
+   "items": [
+    {
+     "name": "Birthday cake, 2 lb",
+     "price": 3500,
+     "unit": "each",
+     "qty": 1,
+     "max": 5
+    },
+    {
+     "name": "Reserved section, 20+ guests",
+     "price": 15000,
+     "unit": "per booking",
+     "max": 1
+    },
+    {
+     "name": "Balloon & table decor",
+     "price": 6000,
+     "unit": "per table",
+     "max": 10
+    }
+   ]
+  }
+ ],
+ "note": "Buffet rates are the sample prices on this concept page, Ramadan and extras are samples too. Ziafat confirms your table and the final bill on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Ziafat! I would like to book a table for:",
+ "thanks": "Shukriya! Table lock karwayein"
+}
