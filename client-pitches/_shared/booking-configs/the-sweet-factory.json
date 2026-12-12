@@ -1,0 +1,10 @@
+{"_before":"<section class=\"order\" id=\"order\"","_style":"--qz-bg:#fff3e2;--qz-ink:#5a1226;--qz-muted:#8a4458;--qz-line:rgba(90,18,38,.16);--qz-card:#fffaf3;--qz-accent:#5a1226;--qz-accent-ink:#f6b9cd;--qz-paper:#fffaf3;--qz-display:'Shrikhand',Georgia,serif",
+"kicker":"(04½) Before the ticket","title":"Load up the tray","sub":"Pick scoops, sundaes and shakes for the car or the whole party, watch the total, then slide it to the counter on WhatsApp.",
+"merchant":"The Sweet Factory","merchantSub":"Lake City · Lahore","whatsapp":"923448567177","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Scoops","items":[{"name":"Single scoop","price":300,"unit":"each","qty":2,"max":30},{"name":"Double scoop","price":550,"unit":"each","max":30},{"name":"Waffle cone swap","price":100,"unit":"each","max":30},{"name":"Family tub","price":1400,"unit":"per tub","max":10}]},
+ {"label":"Sundaes","items":[{"name":"Hot fudge sundae","price":650,"unit":"each","qty":1,"max":20},{"name":"Brownie sundae","price":750,"unit":"each","max":20},{"name":"Banana split","price":800,"unit":"each","max":20},{"name":"Cookies & cream","price":700,"unit":"each","max":20}]},
+ {"label":"Shakes","items":[{"name":"Vanilla shake","price":500,"unit":"each","max":20},{"name":"Strawberry shake","price":550,"unit":"each","qty":1,"max":20},{"name":"Oreo shake","price":650,"unit":"each","max":20},{"name":"Mango shake","price":550,"unit":"each","max":20}]}
+],
+"note":"Sample prices for this concept. The shop confirms the real total on WhatsApp.",
+"slideLabel":"Slide to send to the counter","thanks":"Shukriya! Ready when you pull up"}

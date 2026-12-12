@@ -1,0 +1,9 @@
+{"_before":"<section class=\"sec enq\" id=\"enquire\"","_style":"--qz-bg:#eadcc8;--qz-ink:#2a1c16;--qz-muted:#5b463b;--qz-line:rgba(42,28,22,.16);--qz-card:#fbf6ee;--qz-accent:#a24a2a;--qz-accent-ink:#fbf6ee;--qz-paper:#fbf6ee;--qz-display:'Gloock',Georgia,'Times New Roman',serif",
+"kicker":"04½ / 05","title":"Rough out your decor budget","sub":"Pick the functions and the extras you want, see where the money goes, then send it to Isha on WhatsApp to start your board.",
+"merchant":"Decoria by Isha Sameen","merchantSub":"DHA · Lahore","whatsapp":"923260567987","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Functions","items":[{"name":"Mehndi decor","price":150000,"unit":"per event","qty":1,"max":2},{"name":"Nikkah setting","price":80000,"unit":"per event","max":2},{"name":"Barat stage","price":250000,"unit":"per event","qty":1,"max":2},{"name":"Walima decor","price":200000,"unit":"per event","max":2}]},
+ {"label":"Extras","items":[{"name":"Bridal entry & flowers","price":60000,"unit":"per event","max":3},{"name":"Dholki at home","price":50000,"unit":"per event","max":3},{"name":"Extra floral pillars","price":30000,"unit":"per pair","max":6},{"name":"Fairy-light canopy","price":45000,"unit":"per event","max":3}]}
+],
+"note":"Sample prices for this concept. Isha sends the final quote on WhatsApp after seeing the venue.",
+"slideLabel":"Slide to send to Isha","thanks":"Shukriya! Send this on WhatsApp"}

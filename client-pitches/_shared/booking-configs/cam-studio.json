@@ -1,0 +1,10 @@
+{"_before":"<section class=\"book\" id=\"book\"","_style":"--qz-bg:#0b0a09;--qz-ink:#efe6d2;--qz-muted:#9a917f;--qz-line:rgba(239,230,210,.18);--qz-card:#151310;--qz-accent:#efe6d2;--qz-accent-ink:#000;--qz-paper:#efe6d2;--qz-display:'Big Shoulders Display','Arial Narrow',sans-serif",
+"kicker":"Call sheet · Budget","title":"Cost out your wedding week","sub":"Pick the coverage for each event, see the budget build up, then send the whole call sheet to us on WhatsApp.",
+"merchant":"Cam Studio","merchantSub":"Gulberg · Lahore","whatsapp":"923237104959","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Mehndi","items":[{"name":"Mehndi photo","price":60000,"unit":"per event","qty":1,"max":2},{"name":"Mehndi film","price":90000,"unit":"per event","max":2},{"name":"Mehndi photo + film","price":140000,"unit":"per event","max":2},{"name":"Mehndi drone","price":25000,"unit":"add-on","max":1}]},
+ {"label":"Barat","items":[{"name":"Barat photo","price":60000,"unit":"per event","max":2},{"name":"Barat film","price":90000,"unit":"per event","max":2},{"name":"Barat photo + film","price":140000,"unit":"per event","qty":1,"max":2},{"name":"Barat drone","price":25000,"unit":"add-on","qty":1,"max":1}]},
+ {"label":"Walima","items":[{"name":"Walima photo","price":60000,"unit":"per event","max":2},{"name":"Walima film","price":90000,"unit":"per event","max":2},{"name":"Walima photo + film","price":140000,"unit":"per event","max":2},{"name":"Walima drone","price":25000,"unit":"add-on","max":1}]}
+],
+"note":"Sample prices for this concept. Your real quote depends on dates and city and comes on WhatsApp.",
+"slideLabel":"Slide to send the call sheet","thanks":"That's a wrap. Send this on WhatsApp"}

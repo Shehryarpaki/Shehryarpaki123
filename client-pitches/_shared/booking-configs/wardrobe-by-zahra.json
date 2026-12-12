@@ -1,0 +1,10 @@
+{"_before":"<section class=\"book wrap\" id=\"book\"","_style":"--qz-bg:#f3ede3;--qz-ink:#0d0b0a;--qz-muted:#5e564c;--qz-line:rgba(13,11,10,.16);--qz-card:#e9e1d3;--qz-accent:#8e1b2c;--qz-accent-ink:#f3ede3;--qz-paper:#fbf8f2;--qz-display:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif",
+"kicker":"The estimate","title":"Plan your wedding wardrobe","sub":"Choose a look for each function, see roughly where it lands, then send the list to the atelier on WhatsApp before your consultation.",
+"merchant":"Wardrobe by Zahra","merchantSub":"The atelier · Lahore","whatsapp":"923415918304","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Baraat bridal","price":350000,"unit":"per piece","qty":1,"max":2},{"name":"Nikkah look","price":250000,"unit":"per piece","max":2},{"name":"Walima look","price":280000,"unit":"per piece","max":2}]},
+ {"label":"Formal","items":[{"name":"Mehndi outfit","price":75000,"unit":"per piece","qty":1,"max":5},{"name":"Dholki outfit","price":60000,"unit":"per piece","max":5},{"name":"Event formal","price":85000,"unit":"per piece","max":5}]},
+ {"label":"Luxury Pret","items":[{"name":"Pret two-piece","price":28000,"unit":"per piece","qty":2,"max":10},{"name":"Pret three-piece","price":38000,"unit":"per piece","max":10},{"name":"Organza dupatta","price":15000,"unit":"per piece","max":10}]}
+],
+"note":"Sample prices for this concept, not the house's rates. The atelier quotes on WhatsApp after the consultation.",
+"slideLabel":"Slide to send to the atelier","thanks":"Shukriya! See you at the atelier"}

@@ -1,0 +1,9 @@
+{"_before":"<section class=\"order\" id=\"order\"","_style":"--qz-bg:#e4dac6;--qz-ink:#16130e;--qz-muted:#5a5142;--qz-line:rgba(22,19,14,.16);--qz-card:#efe8da;--qz-accent:#0c2e23;--qz-accent-ink:#e0c283;--qz-paper:#f6f1e7;--qz-display:'Young Serif',Georgia,serif",
+"kicker":"06½ · Price your pairs","title":"Pair up the whole family","sub":"Add a pair for the bride, the groom and the kids, see what it comes to, and send the list to us on WhatsApp.",
+"merchant":"Khussa Mahal","merchantSub":"Liberty Market · Lahore","whatsapp":"923215555678","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Women's","items":[{"name":"Full tilla bridal","price":6500,"unit":"per pair","qty":1,"max":10},{"name":"Mirror & pearl","price":4800,"unit":"per pair","max":10},{"name":"Everyday flat","price":1900,"unit":"per pair","max":10}]},
+ {"label":"Men's & kids","items":[{"name":"Groom's shaadi khussa","price":5200,"unit":"per pair","qty":1,"max":10},{"name":"Plain leather","price":2900,"unit":"per pair","max":10},{"name":"Kids' khussa","price":1500,"unit":"per pair","qty":2,"max":10}]}
+],
+"note":"Sample prices for this concept. We send the final price, photos and delivery date on WhatsApp.",
+"slideLabel":"Slide to send on WhatsApp","thanks":"Shukriya! Send this on WhatsApp"}

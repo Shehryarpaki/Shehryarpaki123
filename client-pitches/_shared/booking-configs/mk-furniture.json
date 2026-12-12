@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec order\" id=\"order\"","_style":"--qz-bg:#EDE5D8;--qz-ink:#1C1917;--qz-muted:#6B625A;--qz-line:rgba(28,25,23,.14);--qz-card:#FFFDF9;--qz-accent:#C2410C;--qz-accent-ink:#FFFDF9;--qz-paper:#FFFDF9;--qz-display:'Fraunces',Georgia,serif",
+"kicker":"Room by room","title":"Furnish the house at factory price","sub":"Add the pieces for each room, see what the house comes to, then send the list to the factory on WhatsApp for an exact quote.",
+"merchant":"MK Furniture Factory","merchantSub":"Shami Shaheed Road · Lahore","whatsapp":"923267950000","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Lounge","items":[{"name":"Sofa set, 5-seater","price":85000,"unit":"per piece","qty":1,"max":4},{"name":"L-shape corner sofa","price":110000,"unit":"per piece","max":4},{"name":"Accent chair","price":22000,"unit":"per piece","max":8},{"name":"TV unit","price":35000,"unit":"per piece","max":4}]},
+ {"label":"Bedroom","items":[{"name":"King bed set","price":120000,"unit":"per set","qty":1,"max":5},{"name":"2-door wardrobe","price":70000,"unit":"per piece","max":5},{"name":"Side table","price":12000,"unit":"per piece","max":8}]},
+ {"label":"Dining","items":[{"name":"6-seater dining table","price":65000,"unit":"per set","qty":1,"max":3},{"name":"4-seater dining table","price":45000,"unit":"per set","max":3},{"name":"8-seater dining table","price":95000,"unit":"per set","max":3}]}
+],
+"note":"Sample prices for this concept. MK sends the exact factory quote on WhatsApp.",
+"slideLabel":"Slide to send to the factory","thanks":"Shukriya! Send this on WhatsApp"}
