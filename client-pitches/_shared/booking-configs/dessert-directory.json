@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec paper\" id=\"order\"","_style":"--qz-bg:#c5d19c;--qz-ink:#2e1d14;--qz-muted:#56652a;--qz-line:rgba(46,29,20,.2);--qz-card:#f3ecdc;--qz-accent:#2e1d14;--qz-accent-ink:#f3ecdc;--qz-paper:#fbf7ee;--qz-display:'Libre Caslon Display',Georgia,serif",
+"kicker":"Part two and a half · The tray","title":"Build a dessert tray","sub":"Pick from the index. The tray totals itself, the receipt prints, and one slide sends it to the counter on WhatsApp.",
+"merchant":"Dessert Directory","merchantSub":"DHA Phase 3 · Lahore","whatsapp":"923217070707","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Cakes","items":[{"name":"Baked cheesecake, fresh berries","price":650,"unit":"per slice","qty":2},{"name":"Kunafa cheesecake","price":700,"unit":"per slice"},{"name":"Red velvet, cream cheese","price":550,"unit":"per slice"},{"name":"Milk cake, tres leches","price":600,"unit":"per slice"}]},
+ {"label":"Domes & gâteaux","items":[{"name":"Chocolate dome, praline","price":850,"unit":"each","qty":1},{"name":"Cherry & vanilla dome","price":850,"unit":"each"},{"name":"Hazelnut & berry petit gâteau","price":800,"unit":"each"},{"name":"Pistachio & rose entremet","price":950,"unit":"each"}]},
+ {"label":"Classics","items":[{"name":"Tiramisu","price":750,"unit":"per cup"},{"name":"Banoffee pie","price":550,"unit":"per slice"},{"name":"Trifle, custard & fruit","price":1400,"unit":"per bowl"}]},
+ {"label":"Boxes","items":[{"name":"Brownies, fudge","price":1200,"unit":"box of 6","qty":1},{"name":"Cupcakes, raspberry","price":350,"unit":"each","step":2}]}
+],
+"note":"Sample prices from the index. The counter confirms with the baker and replies on WhatsApp."}

@@ -1,0 +1,263 @@
+<!-- ==== BOOKING KIT v1 (Shehryar) ====
+  Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
+   - Watermelon UI  "Fluid Tabs" (spring pill + blur pulse) and "Pop Stepper" (number pops, tilts, flashes)
+   - Kokonut UI     "Receipt Printer" (line-by-line feed, drag down to tear) and "Slide to Confirm"
+   - Apache ECharts  donut of the estimate (custom pie-only build, loaded only when the section nears the screen)
+   - React Bits     "Count Up" (total) and "Click Spark" (taps)
+  Usage: put <section data-qz id="plan"></section> where it should go, then a
+  <script type="application/json" id="qz-config">{...}</script> (see README in _shared/booking-kit.md).
+  Theme with CSS vars on [data-qz]: --qz-bg --qz-ink --qz-muted --qz-line --qz-card --qz-accent --qz-accent-ink --qz-paper --qz-display
+-->
+<style>
+[data-qz]{--qz-bg:#f6f2ea;--qz-ink:#191714;--qz-muted:#6f6a62;--qz-line:rgba(25,23,20,.12);--qz-card:#fffdf8;--qz-accent:#191714;--qz-accent-ink:#fff;--qz-paper:#fbfaf6;--qz-display:inherit;
+  background:var(--qz-bg);color:var(--qz-ink);padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px);position:relative;overflow:hidden}
+[data-qz] *{box-sizing:border-box}
+.qz-wrap{max-width:1160px;margin:0 auto}
+.qz-head{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.qz-kicker{grid-column:1/-1;margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--qz-muted);display:flex;gap:10px;align-items:center}
+.qz-kicker:before{content:"";width:28px;height:1px;background:currentColor}
+.qz-title{margin:0;font-family:var(--qz-display);font-size:clamp(34px,6vw,72px);line-height:.95;letter-spacing:-.02em;font-weight:inherit;max-width:13ch}
+.qz-sub{margin:0;max-width:34ch;color:var(--qz-muted);font-size:15px;line-height:1.55}
+.qz-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.qz-grid>*,.qz-side>*,.qz-chartcard>*{min-width:0}
+.qz-panel,.qz-card{background:var(--qz-card);border:1px solid var(--qz-line);border-radius:22px}
+.qz-panel{padding:clamp(14px,2vw,22px)}
+/* Watermelon Fluid Tabs */
+.qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qz-tabs::-webkit-scrollbar{display:none}
+.qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
+.qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
+.qz-tab[aria-selected=true]{color:var(--qz-ink)}
+.qz-tab.qz-blur{animation:qzBlur .3s ease-out}
+@keyframes qzBlur{50%{filter:blur(3px)}}
+.qz-items{list-style:none;margin:14px 0 0;padding:0}
+.qz-item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:14px 6px;border-top:1px solid var(--qz-line)}
+.qz-item:first-child{border-top:0}
+.qz-item.qz-in{animation:qzIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qzIn{from{opacity:0;transform:translateY(10px)}}
+.qz-name{font-weight:600;font-size:15px;line-height:1.3}
+.qz-price{font-size:13px;color:var(--qz-muted);grid-column:1}
+/* Watermelon Pop Stepper */
+.qz-step{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:6px}
+.qz-btn{width:34px;height:34px;border-radius:50%;border:0;background:var(--qz-accent);color:var(--qz-accent-ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s;touch-action:manipulation}
+.qz-btn:active{transform:scale(1.15)}
+.qz-btn:disabled{opacity:.25;cursor:default}
+.qz-btn svg{width:16px;height:16px}
+.qz-val{min-width:58px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);display:grid;place-items:center;overflow:hidden;font-family:var(--qz-display);font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.qz-val span{display:block}
+.qz-val span.qz-pop-up{animation:qzPopUp .4s ease-in-out}
+.qz-val span.qz-pop-dn{animation:qzPopDn .4s ease-in-out}
+@keyframes qzPopUp{40%,60%{transform:scale(1.25) rotate(-20deg);color:var(--qz-accent)}}
+@keyframes qzPopDn{40%,60%{transform:scale(1.25) rotate(20deg);color:#d9534f}}
+/* side */
+.qz-side{display:grid;gap:clamp(14px,2vw,20px);position:sticky;top:90px}
+.qz-chartcard{padding:18px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.qz-chart{width:150px;height:150px;position:relative}
+.qz-chart:empty:before{content:"";position:absolute;inset:14px;border-radius:50%;border:18px solid color-mix(in srgb,var(--qz-ink) 8%,transparent)}
+.qz-totlabel{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--qz-muted);margin:0 0 4px}
+.qz-total{margin:0;font-family:var(--qz-display);font-size:clamp(28px,3.4vw,40px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.qz-legend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px;font-size:12.5px;color:var(--qz-muted)}
+.qz-legend li{display:flex;gap:8px;align-items:center;min-width:0}
+.qz-legend i{flex:none;width:9px;height:9px;border-radius:3px}
+.qz-legend b{font-weight:600;color:var(--qz-ink);margin-left:auto;font-variant-numeric:tabular-nums}
+.qz-legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Kokonut Receipt Printer */
+.qz-printer{padding:16px 16px 0;overflow:visible}
+.qz-ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.qz-ptop p{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--qz-muted)}
+.qz-print{border:1px solid var(--qz-line);background:none;color:var(--qz-ink);font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
+.qz-print.qz-nudge{animation:qzNudge 1.4s ease-in-out infinite}
+@keyframes qzNudge{50%{background:var(--qz-accent);color:var(--qz-accent-ink)}}
+.qz-slot{height:12px;border-radius:8px;background:linear-gradient(#000a,#0004);box-shadow:inset 0 2px 3px #000c;margin:0 -2px;position:relative;z-index:2}
+.qz-mouth{position:relative;overflow:hidden;margin:-6px 10px 0;padding-bottom:18px;min-height:40px;touch-action:pan-x}
+.qz-receipt{background:var(--qz-paper);color:#1f1d1a;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;line-height:15px;padding:16px 16px 22px;transform:translateY(-101%);will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.35);
+  -webkit-mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/8px 4px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 4px) no-repeat;
+  mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/8px 4px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 4px) no-repeat}
+.qz-receipt:active{cursor:grabbing}
+.qz-receipt p{margin:0;display:flex;justify-content:space-between;gap:10px;white-space:pre}
+.qz-receipt p span:first-child{overflow:hidden;text-overflow:ellipsis}
+.qz-receipt .qz-c{justify-content:center;font-weight:700;letter-spacing:.08em}
+.qz-receipt .qz-dash{display:block;color:#0006;overflow:hidden;white-space:nowrap}
+.qz-receipt .qz-tot{font-weight:800;font-size:14px;line-height:20px}
+.qz-bars{display:flex;justify-content:center;gap:2px;height:30px;margin-top:10px}
+.qz-bars i{background:#1f1d1a;display:block}
+.qz-tearhint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11px;color:var(--qz-muted);opacity:0;transition:opacity .4s}
+.qz-mouth.qz-done .qz-tearhint{opacity:1}
+/* Kokonut Slide to Confirm */
+.qz-slide{position:relative;height:62px;border-radius:999px;background:var(--qz-accent);color:var(--qz-accent-ink);overflow:hidden;user-select:none;-webkit-user-select:none}
+.qz-slide-fill{position:absolute;inset:0;width:62px;border-radius:999px;background:rgba(255,255,255,.16)}
+.qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
+  background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
+@keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+.qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
+.qz-thumb svg{width:24px;height:24px}
+.qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
+.qz-note{margin:10px 2px 0;font-size:12px;color:var(--qz-muted);line-height:1.45}
+#qz-spark{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
+@media (max-width:860px){
+  .qz-head{grid-template-columns:1fr}
+  .qz-grid{grid-template-columns:1fr}
+  .qz-side{position:static}
+}
+@media (max-width:420px){
+  .qz-chartcard{grid-template-columns:118px 1fr;gap:12px;padding:14px}
+  .qz-chart{width:118px;height:118px}
+  .qz-val{min-width:48px}
+  .qz-tab{padding:10px 13px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-qz] *{animation:none!important;transition:none!important}
+}
+</style>
+<script>
+/* ECharts 6 (Apache-2.0, https://echarts.apache.org), custom build: pie chart + canvas renderer only. Loaded on demand. */
+</script>
+<script type="text/plain" id="qz-echarts">/*ECHARTS*/</script>
+<script>
+(function(){
+  var root=document.querySelector('[data-qz]'), cfgEl=document.getElementById('qz-config');
+  if(!root||!cfgEl) return;
+  var C; try{C=JSON.parse(cfgEl.textContent)}catch(e){return}
+  var cur=C.currency||'Rs', reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt=function(n){return cur+' '+Math.round(n).toLocaleString('en-PK')};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var ico={m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+           p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+           a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+           ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+  /* state */
+  C.tabs.forEach(function(t){t.items.forEach(function(it){it.qty=it.qty||0;it.step=it.step||1;it.min=it.min||0;it.max=it.max||9999})});
+  var active=0;
+  root.innerHTML=
+   '<div class="qz-wrap"><header class="qz-head"><p class="qz-kicker">'+esc(C.kicker||'Plan it')+'</p>'+
+   '<h2 class="qz-title">'+esc(C.title||'Price it in a minute')+'</h2><p class="qz-sub">'+esc(C.sub||'Pick what you need. The estimate, chart and receipt update as you go, then slide to send it on WhatsApp.')+'</p></header>'+
+   '<div class="qz-grid"><div class="qz-panel"><div class="qz-tabs" role="tablist" aria-label="Categories"><span class="qz-pill" aria-hidden="true"></span>'+
+   C.tabs.map(function(t,i){return '<button class="qz-tab" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+esc(t.label)+'</button>'}).join('')+
+   '</div><ul class="qz-items"></ul></div>'+
+   '<div class="qz-side"><div class="qz-card qz-chartcard"><div class="qz-chart" aria-hidden="true"></div><div><p class="qz-totlabel">'+esc(C.totalLabel||'Your estimate')+'</p><p class="qz-total" aria-live="polite">'+fmt(0)+'</p><ul class="qz-legend"></ul></div></div>'+
+   '<div class="qz-card qz-printer"><div class="qz-ptop"><p>Receipt</p><button class="qz-print" type="button">Print estimate</button></div><div class="qz-slot"></div>'+
+   '<div class="qz-mouth"><div class="qz-receipt" role="img" aria-label="Estimate receipt"></div><span class="qz-tearhint">drag the receipt down to tear it off</span></div></div>'+
+   '<div><div class="qz-slide" role="button" tabindex="0" aria-label="'+esc(C.slideLabel||'Slide to send on WhatsApp')+'"><div class="qz-slide-fill"></div><div class="qz-slide-label">'+esc(C.slideLabel||'Slide to send on WhatsApp')+'</div><div class="qz-thumb">'+ico.a+'</div></div>'+
+   '<p class="qz-note">'+esc(C.note||'Sample prices for this concept. The final quote comes on WhatsApp.')+'</p></div></div></div></div>';
+  var $=function(s){return root.querySelector(s)};
+  var tabsEl=$('.qz-tabs'),pill=$('.qz-pill'),list=$('.qz-items'),totalEl=$('.qz-total'),legend=$('.qz-legend'),chartEl=$('.qz-chart');
+  var receipt=$('.qz-receipt'),mouth=$('.qz-mouth'),printBtn=$('.qz-print'),slide=$('.qz-slide'),thumb=$('.qz-thumb'),fill=$('.qz-slide-fill');
+
+  /* ---- Fluid tabs ---- */
+  function movePill(){var b=tabsEl.querySelectorAll('.qz-tab')[active];pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'}
+  tabsEl.addEventListener('click',function(e){var b=e.target.closest('.qz-tab');if(!b)return;var i=+b.dataset.i;if(i===active)return;active=i;
+    tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
+    b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
+    var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
+  addEventListener('resize',movePill);
+
+  /* ---- Items + pop stepper ---- */
+  function renderItems(anim){
+    list.innerHTML=C.tabs[active].items.map(function(it,k){return '<li class="qz-item'+(anim?' qz-in':'')+'" style="animation-delay:'+(k*40)+'ms"><span class="qz-name">'+esc(it.name)+'</span>'+
+      '<span class="qz-price">'+fmt(it.price)+(it.unit?' '+esc(it.unit):'')+'</span><span class="qz-step">'+
+      '<button class="qz-btn" type="button" data-k="'+k+'" data-d="-1" aria-label="Less '+esc(it.name)+'"'+(it.qty<=it.min?' disabled':'')+'>'+ico.m+'</button>'+
+      '<span class="qz-val" aria-live="polite"><span>'+it.qty+'</span></span>'+
+      '<button class="qz-btn" type="button" data-k="'+k+'" data-d="1" aria-label="More '+esc(it.name)+'"'+(it.qty>=it.max?' disabled':'')+'>'+ico.p+'</button></span></li>'}).join('');
+  }
+  list.addEventListener('click',function(e){var b=e.target.closest('.qz-btn');if(!b||b.disabled)return;
+    var it=C.tabs[active].items[+b.dataset.k],d=+b.dataset.d,n=Math.min(it.max,Math.max(it.min,it.qty+d*it.step));if(n===it.qty)return;it.qty=n;
+    var row=b.closest('.qz-item'),v=row.querySelector('.qz-val span'),nv=document.createElement('span');nv.textContent=n;nv.className=d>0?'qz-pop-up':'qz-pop-dn';v.replaceWith(nv);
+    row.querySelectorAll('.qz-btn')[0].disabled=n<=it.min;row.querySelectorAll('.qz-btn')[1].disabled=n>=it.max;
+    if(navigator.vibrate)try{navigator.vibrate(6)}catch(_){}
+    update()});
+
+  /* ---- Totals, React Bits CountUp ---- */
+  var shown=0,target=0,raf=0,t0=0,from=0;
+  function countTo(v){target=v;from=shown;t0=performance.now();cancelAnimationFrame(raf);
+    (function tick(t){var p=Math.min(1,(t-t0)/(reduce?1:700)),e=1-Math.pow(1-p,3);shown=from+(target-from)*e;totalEl.textContent=fmt(shown);if(p<1)raf=requestAnimationFrame(tick)})(t0)}
+  function lines(){var out=[];C.tabs.forEach(function(t){t.items.forEach(function(it){if(it.qty>0)out.push({tab:t.label,name:it.name,qty:it.qty,unit:it.unit||'',price:it.price,sum:it.qty*it.price})})});return out}
+  function groups(){var by=C.chartBy||'tab',m={},order=[];lines().forEach(function(l){var k=by==='item'?l.name:l.tab;if(!(k in m)){m[k]=0;order.push(k)}m[k]+=l.sum});
+    var g=order.map(function(k){return{name:k,value:m[k]}}).sort(function(a,b){return b.value-a.value});
+    if(g.length>6){var rest=g.slice(5).reduce(function(s,x){return s+x.value},0);g=g.slice(0,5).concat([{name:'Other',value:rest}])}return g}
+  /* palette from theme accent */
+  function rgb(c){var m=String(c).match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[0,0,0]}
+  function palette(){if(C.colors)return C.colors;var cs=getComputedStyle(root),a=rgb(cs.getPropertyValue('--qz-accent')?getComputedStyle(thumb).color:'#000'),b=rgb(cs.backgroundColor);
+    return [0,.28,.5,.66,.8,.9].map(function(t){return 'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*t)}).join(',')+')'})}
+  var chart=null,pal=null,dirty=true,rp=0;
+  function update(){var ls=lines(),tot=ls.reduce(function(s,l){return s+l.sum},0);countTo(tot);dirty=true;
+    var g=groups();pal=pal||palette();
+    legend.innerHTML=g.map(function(x,i){return '<li><i style="background:'+pal[i%pal.length]+'"></i><span>'+esc(x.name)+'</span><b>'+Math.round(x.value/(tot||1)*100)+'%</b></li>'}).join('')||'<li><span>Nothing picked yet</span></li>';
+    if(chart)drawChart(g);
+    if(printed){printBtn.textContent='Reprint estimate';printBtn.classList.add('qz-nudge');clearTimeout(rp);rp=setTimeout(function(){if(!printing&&printed)print()},1100)}}
+  function drawChart(g){chart.setOption({animationDurationUpdate:500,animationEasingUpdate:'cubicOut',series:[{type:'pie',radius:['58%','92%'],padAngle:g.length>1?3:0,
+    itemStyle:{borderRadius:6},label:{show:false},silent:true,data:g.length?g.map(function(x,i){return{name:x.name,value:x.value,itemStyle:{color:pal[i%pal.length]}}}):[{name:'-',value:1,itemStyle:{color:'rgba(127,127,127,.15)'}}]}]})}
+  function loadChart(){if(chart)return;var src=document.getElementById('qz-echarts');if(!window.echarts&&src){var s=document.createElement('script');s.textContent=src.textContent;document.head.appendChild(s)}
+    if(!window.echarts)return;chart=echarts.init(chartEl,null,{renderer:'canvas',devicePixelRatio:Math.min(2,devicePixelRatio||1)});drawChart(groups());
+    addEventListener('resize',function(){chart.resize()})}
+
+  /* ---- Kokonut receipt printer ---- */
+  var printed=false,printing=false,printAnim=null;
+  function pad(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+'…':s}
+  function buildReceipt(){var ls=lines(),tot=ls.reduce(function(s,l){return s+l.sum},0),d=new Date();
+    var bars=[2,1,1,3,1,2,2,1,3,1,1,2,1,1,2,3,1,2,1,1,3,2,1,1,2,1,3,1,1,2,2,1,1,3,1,2];
+    receipt.innerHTML='<p class="qz-c">'+esc((C.merchant||document.title.split(/[|\-–]/)[0]).trim().toUpperCase())+'</p><p class="qz-c" style="font-weight:400">'+esc(C.merchantSub||'Estimate')+'</p>'+
+      '<p><span>'+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+'</span><span>#'+String(1000+Math.floor(Math.random()*9000))+'</span></p><p class="qz-dash">'+'- '.repeat(40)+'</p>'+
+      (ls.length?ls.map(function(l){return '<p><span>'+l.qty+' × '+esc(pad(l.name,24))+'</span><span>'+Math.round(l.sum).toLocaleString('en-PK')+'</span></p>'}).join(''):'<p><span>Nothing picked yet</span></p>')+
+      '<p class="qz-dash">'+'- '.repeat(40)+'</p><p class="qz-tot"><span>TOTAL</span><span>'+fmt(tot)+'</span></p><p class="qz-c" style="font-weight:400;margin-top:6px">'+esc(C.thanks||'Shukriya! Send this on WhatsApp')+'</p>'+
+      '<div class="qz-bars">'+bars.map(function(w){return '<i style="width:'+w+'px"></i>'}).join('')+'</div>'}
+  function print(){if(printing)return;printing=true;printed=true;printBtn.classList.remove('qz-nudge');printBtn.textContent='Printing…';mouth.classList.remove('qz-done');
+    buildReceipt();receipt.style.transition='none';receipt.style.opacity=1;var h=receipt.offsetHeight;mouth.style.height=(h+18)+'px';
+    var rows=receipt.querySelectorAll('p,.qz-bars').length,ts=[],y=-h;
+    // line-by-line feed: steps of one line with a short pause each (FEED + LINE_PAUSE + jitter)
+    var kf=[{transform:'translateY('+(-h)+'px)'}],per=h/rows;for(var i=1;i<=rows;i++){kf.push({transform:'translateY('+(-h+per*i-per*.7)+'px)',offset:(i-.55)/rows});kf.push({transform:'translateY('+(-h+per*i)+'px)',offset:i/rows})}
+    if(printAnim)printAnim.cancel();
+    printAnim=receipt.animate(kf,{duration:reduce?1:Math.min(2600,rows*140),easing:'linear',fill:'forwards'});
+    printAnim.onfinish=function(){printAnim.commitStyles&&printAnim.commitStyles();printAnim.cancel();receipt.style.transform='translateY(0)';printing=false;printBtn.textContent='Reprint estimate';mouth.classList.add('qz-done')}}
+  printBtn.addEventListener('click',print);
+  /* drag down to tear */
+  (function(){var y0=0,dy=0,drag=false;
+    receipt.addEventListener('pointerdown',function(e){if(printing||!printed)return;drag=true;y0=e.clientY;dy=0;receipt.setPointerCapture(e.pointerId);receipt.style.transition='none'});
+    receipt.addEventListener('pointermove',function(e){if(!drag)return;dy=Math.max(0,e.clientY-y0);var d=18*(1-Math.exp(-dy/18));receipt.style.transform='translateY('+d+'px) rotate('+(d*.08)+'deg)'});
+    function up(){if(!drag)return;drag=false;
+      if(dy>72){mouth.style.overflow='visible';receipt.style.transition='transform .9s cubic-bezier(.5,0,.8,.4),opacity .9s';receipt.style.transform='translateY(140%) rotate(9deg)';receipt.style.opacity=0;
+        if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+        setTimeout(function(){mouth.style.overflow='';receipt.style.transition='none';receipt.style.transform='translateY(-101%)';receipt.style.opacity=1;mouth.classList.remove('qz-done');printBtn.textContent='Print again';printed=false},950)}
+      else{receipt.style.transition='transform .5s cubic-bezier(.3,1.6,.5,1)';receipt.style.transform='translateY(0)'}}
+    receipt.addEventListener('pointerup',up);receipt.addEventListener('pointercancel',up)})();
+
+  /* ---- Kokonut slide to confirm -> WhatsApp ---- */
+  function waText(){var ls=lines(),tot=ls.reduce(function(s,l){return s+l.sum},0);
+    return (C.waIntro||'Assalam o Alaikum! I would like a quote for:')+'\n'+(ls.length?ls.map(function(l){return '• '+l.qty+' × '+l.name+(l.unit?' ('+l.unit+')':'')+' = '+fmt(l.sum)}).join('\n'):'• (not sure yet, please guide me)')+
+      '\n\nWebsite estimate: '+fmt(tot)+'\n'+(C.waOutro||'Please confirm availability and the final price.')}
+  function send(){var url='https://wa.me/'+String(C.whatsapp||'').replace(/\D/g,'')+'?text='+encodeURIComponent(waText());window.open(url,'_blank','noopener')}
+  (function(){var x0=0,x=0,max=0,drag=false,done=false;
+    function set(v,t){thumb.style.transition=fill.style.transition=t?'transform .45s cubic-bezier(.3,1.5,.5,1),width .45s cubic-bezier(.3,1.5,.5,1)':'none';thumb.style.transform='translateX('+v+'px)';fill.style.width=(62+v)+'px'}
+    function finish(){done=true;slide.classList.add('qz-ok');slide.querySelector('.qz-slide-label').textContent=C.sentLabel||'Opening WhatsApp…';thumb.innerHTML=ico.ok;
+      if(navigator.vibrate)try{navigator.vibrate([10,40,18])}catch(_){}send();
+      setTimeout(function(){done=false;slide.classList.remove('qz-ok');slide.querySelector('.qz-slide-label').textContent=C.slideLabel||'Slide to send on WhatsApp';thumb.innerHTML=ico.a;set(0,true)},2200)}
+    thumb.addEventListener('pointerdown',function(e){if(done)return;drag=true;max=slide.clientWidth-62;x0=e.clientX-x;thumb.setPointerCapture(e.pointerId)});
+    thumb.addEventListener('pointermove',function(e){if(!drag)return;x=Math.max(0,Math.min(max,e.clientX-x0));set(x)});
+    function up(){if(!drag)return;drag=false;if(x>max*.86){set(max,true);x=0;finish()}else{x=0;set(0,true)}}
+    thumb.addEventListener('pointerup',up);thumb.addEventListener('pointercancel',up);
+    slide.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(slide.clientWidth-62,true);finish()}})})();
+
+  /* ---- React Bits Click Spark ---- */
+  (function(){var cv=null,ctx,sp=[],run=false,col='#000';
+    function tick(t){ctx.clearRect(0,0,cv.width,cv.height);sp=sp.filter(function(s){var p=(t-s.t)/420;if(p>=1)return false;var e=p*(2-p),d=e*22*s.k,l=12*(1-e)*s.k;
+      ctx.strokeStyle=col;ctx.lineWidth=2*s.k;ctx.beginPath();ctx.moveTo((s.x+d*Math.cos(s.a))*s.k,(s.y+d*Math.sin(s.a))*s.k);ctx.lineTo((s.x+(d+l)*Math.cos(s.a))*s.k,(s.y+(d+l)*Math.sin(s.a))*s.k);ctx.stroke();return true});
+      if(sp.length)requestAnimationFrame(tick);else{run=false;cv.remove();cv=null}}
+    root.addEventListener('pointerdown',function(e){if(reduce||!e.target.closest('.qz-btn,.qz-tab,.qz-print,.qz-thumb'))return;
+      if(!cv){cv=document.createElement('canvas');cv.id='qz-spark';var k=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*k;cv.height=innerHeight*k;ctx=cv.getContext('2d');document.body.appendChild(cv);col=getComputedStyle(thumb).backgroundColor==='rgba(0, 0, 0, 0)'?'#000':getComputedStyle(slide).backgroundColor}
+      var k2=cv.width/innerWidth,t=performance.now();for(var i=0;i<8;i++)sp.push({x:e.clientX,y:e.clientY,a:i/8*Math.PI*2,t:t,k:k2});if(!run){run=true;requestAnimationFrame(tick)}},{passive:true})})();
+
+  /* ---- boot ---- */
+  renderItems(false);requestAnimationFrame(movePill);update();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(movePill);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+      io.unobserve(e.target);waitIdle()})},{rootMargin:'0px'});
+  /* ECharts is a big parse: only inject it once scrolling has paused, in an idle slot, so it never lands mid-scroll */
+  var lastScroll=0;addEventListener('scroll',function(){lastScroll=performance.now()},{passive:true});
+  function waitIdle(){if(chart)return;if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);
+    (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
+  root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
+  io.observe(root);
+  var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
+})();
+</script>
+<!-- ==== /BOOKING KIT ==== -->
