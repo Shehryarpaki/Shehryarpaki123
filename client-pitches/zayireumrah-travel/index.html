@@ -28,7 +28,11 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+.ribbon :focus-visible,.hdr :focus-visible,.hero :focus-visible,.journey :focus-visible,.docs :focus-visible,.foot :focus-visible,.card:nth-child(3) :focus-visible{outline-color:var(--gold)}
+.btn:focus-visible{border-radius:999px}
+.statement,.route-head h2,.pk-head h2,.docs h2,.book h2,.jp-intro h2,.zoom .mk-zoom-in p{text-wrap:balance}
+.services p,.jp p,.card .lede,.faq details p{text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
 .eyebrow{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase}
@@ -38,7 +42,7 @@ a{color:inherit}
 
 /* ribbon + header */
 .ribbon{position:relative;z-index:60;height:var(--rib);display:flex;align-items:center;justify-content:center;background:var(--gold);color:#2a1f0b;font:500 12px/1 var(--sans);letter-spacing:.06em;text-align:center;padding:0 12px}
-.hdr{position:sticky;top:0;z-index:50;height:var(--hdr);background:var(--teal);color:var(--sand);border-bottom:1px solid var(--line-d)}
+.hdr{position:sticky;top:0;z-index:50;height:var(--hdr);background:rgba(13,53,54,.996);/* a hair under opaque: stops the compositor culling the hero photo tiles beneath */color:var(--sand);border-bottom:1px solid var(--line-d)}
 .hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wm{display:flex;flex-direction:column;text-decoration:none;line-height:1}
 .wm b{font:500 25px/1 var(--serif);letter-spacing:.01em}
@@ -54,6 +58,8 @@ a{color:inherit}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn-ink{background:var(--teal);color:var(--sand)}
 .btn-ink:hover{background:var(--ink)}
+.btn-line{color:var(--ink);border-color:rgba(22,33,31,.4)}
+.btn-line:hover{background:var(--teal);color:var(--sand);border-color:var(--teal)}
 @media (max-width:860px){.nav a.l{display:none}.btn{padding:0 18px}}
 
 /* HERO */
@@ -159,7 +165,7 @@ a{color:inherit}
 .passport{flex:1 1 auto;min-height:0;margin-top:18px;display:grid;place-items:center;border:1px solid var(--line-d);background:var(--teal2)}
 .passport svg{width:62%;max-height:88%}
 .jp-end{width:min(30vw,400px);justify-content:center;margin-right:max(24px,calc((100vw - 1240px)/2))}
-.jp-end p{font:400 30px/1.15 var(--serif);color:var(--sand)}
+.jp-end p{font:400 30px/1.15 var(--serif);color:var(--sand);margin-bottom:26px;text-wrap:balance}
 @media (max-width:760px){
   .journey .mk-track{padding:calc(var(--hdr) + 20px) 0 28px}
   .jp{width:84vw;margin-left:16px;padding-left:16px}
@@ -167,6 +173,7 @@ a{color:inherit}
   .jp-end{width:70vw;margin-right:16px}
   .jp h3{font-size:28px;margin-top:14px}
   .jp p{font-size:14.5px}
+  .jp-end p{font-size:27px;margin-bottom:22px}
 }
 
 /* packages stack */
@@ -241,7 +248,7 @@ a{color:inherit}
 .contact-list{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .contact-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .contact-list li span:first-child{font:500 11px/1.8 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.contact-list a{text-decoration:none;border-bottom:1px solid var(--gold)}
+.contact-list a{text-decoration:none;border-bottom:1px solid var(--gold);transition:color .25s,border-color .25s}.contact-list a:hover{color:var(--teal2);border-color:var(--teal)}
 form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
 .fld{display:flex;flex-direction:column;gap:7px}
 .fld.full{grid-column:1/-1}
@@ -266,12 +273,13 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 .visit .eyebrow{color:var(--gold-ink)}
 .visit p{color:var(--muted);max-width:42ch}
 .mapcard{position:relative;border:1px solid var(--line);background:var(--sand);aspect-ratio:4/3;overflow:hidden}
-.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.mapcard:hover svg{transform:scale(1.04)}.mapcard{border-radius:4px}
 .faq h2{margin:0 0 16px;font:500 40px/1 var(--serif)}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:500 21px/1.25 var(--serif)}
 .faq summary::-webkit-details-marker{display:none}
+.faq summary{transition:color .25s}.faq summary:hover{color:var(--teal2)}.faq summary:hover::after{color:var(--teal)}
 .faq summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--gold-ink);transition:transform .3s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 18px;color:var(--muted);font-size:15.5px}
@@ -286,7 +294,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 .foot .wm b{font-size:clamp(40px,6vw,86px)}
 .foot .wm small{font-size:11px;margin-top:12px}
 .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
-.foot-links a{text-decoration:none;border-bottom:1px solid rgba(210,174,106,.6)}
+.foot-links{align-items:baseline}.foot-links a{text-decoration:none;border-bottom:1px solid rgba(210,174,106,.6);transition:color .3s,border-color .3s}.foot-links a:hover{color:var(--gold);border-color:var(--gold)}.foot-links .soon{color:rgba(241,231,211,.62);cursor:default}
 .foot-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:13px;color:rgba(241,231,211,.7)}
 </style>
 </head>
@@ -297,7 +305,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
     <!-- swap in the real logo here -->
     <a class="wm" href="#top" aria-label="Zayireumrah Travel and Tours, home"><b>Zayireumrah</b><small>Travel &amp; Tours</small></a>
     <nav class="nav" aria-label="Main">
-      <a class="l" href="#journey">The journey</a>
+      <a class="l" href="#journey">Step by step</a>
       <a class="l" href="#packages">Packages</a>
       <a class="l" href="#documents">Documents</a>
       <a class="l" href="#visit">Visit</a>
@@ -332,7 +340,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 <section class="intro" aria-labelledby="intro-h">
   <div class="wrap">
     <div class="intro-grid">
-      <div><p class="eyebrow" id="intro-h">01 &mdash; What we do</p><p class="ar-note">Umrah and travel tours, handled from Lahore. One number for every question: 0315 0858482.</p></div>
+      <div><p class="eyebrow" id="intro-h">01 &middot; What we do</p><p class="ar-note">Umrah and travel tours, handled from Lahore. One number for every question: 0315 0858482.</p></div>
       <p class="statement" data-fill>We take care of the passport copies, the seats, the rooms and the bus between the two cities, so that when you are finally standing in the Haram, the only thing on your mind is the prayer.</p>
     </div>
     <ol class="services" data-stagger>
@@ -360,14 +368,14 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 </section>
 
 <section class="zoom" data-zoom aria-label="Masjid al-Haram">
-  <div class="mk-zoom-frame"><img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1800&q=80" srcset="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1800&q=80 1800w" sizes="100vw" width="1800" height="2700" loading="lazy" alt="Masjid al-Haram from above, the Kaaba at the centre of the mataf and the Makkah clock tower behind"></div>
+  <div class="mk-zoom-frame"><img src="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1800&q=80" srcset="https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=1800&q=80 1800w" sizes="100vw" width="1800" height="2700" loading="lazy" decoding="async" alt="Masjid al-Haram from above, the Kaaba at the centre of the mataf and the Makkah clock tower behind"></div>
   <div class="mk-zoom-in"><p>The first sight of the Kaaba is yours. Everything before it is ours.</p><small>Masjid al-Haram &middot; Makkah</small></div>
 </section>
 
 <section class="journey" id="journey" data-hscroll aria-labelledby="j-h">
   <div class="mk-track">
     <div class="jp jp-intro">
-      <div><p class="eyebrow" style="color:var(--gold)">02 &mdash; Step by step</p><h2 id="j-h">From Model Town to the Haram</h2><p>Five steps, one office. You always know which one you are on, and who to call.</p></div>
+      <div><p class="eyebrow" style="color:var(--gold)">02 &middot; Step by step</p><h2 id="j-h">From Model Town to the Haram</h2><p>Five steps, one office. You always know which one you are on, and who to call.</p></div>
       <span class="hint">Scroll &rarr;</span>
     </div>
     <article class="jp jp-doc">
@@ -379,22 +387,22 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
     </article>
     <article class="jp">
       <div class="k"><span>Step</span><i class="num">02</i></div>
-      <figure><img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" alt="View of an aircraft wing and a sunset through a plane window"><figcaption>Lahore &rarr; Jeddah</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" decoding="async" alt="View of an aircraft wing and a sunset through a plane window"><figcaption>Lahore &rarr; Jeddah</figcaption></figure>
       <h3>Flights</h3><p>Return tickets from Lahore, booked to the dates you want, with the baggage allowance written down for you.</p>
     </article>
     <article class="jp">
       <div class="k"><span>Step</span><i class="num">03</i></div>
-      <figure><img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" alt="The Makkah clock tower and hotels beside Masjid al-Haram under a blue sky"><figcaption>Makkah</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" decoding="async" alt="The Makkah clock tower and hotels beside Masjid al-Haram under a blue sky"><figcaption>Makkah</figcaption></figure>
       <h3>Makkah hotel</h3><p>Rooms chosen for how far you can walk to the Haram, from budget blocks to towers next to the gates.</p>
     </article>
     <article class="jp">
       <div class="k"><span>Step</span><i class="num">04</i></div>
-      <figure><img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" alt="Masjid an-Nabawi in Madinah with the green dome and minarets at golden hour"><figcaption>Madinah</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" decoding="async" alt="Masjid an-Nabawi in Madinah with the green dome and minarets at golden hour"><figcaption>Madinah</figcaption></figure>
       <h3>Madinah stay</h3><p>Transport between the two cities and a room near Masjid an-Nabawi for the days in Madinah.</p>
     </article>
     <article class="jp">
       <div class="k"><span>Step</span><i class="num">05</i></div>
-      <figure><img src="https://images.unsplash.com/photo-1551041777-ed277b8dd348?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" alt="A minaret of Masjid an-Nabawi framed by the courtyard umbrellas"><figcaption>Ziyarat</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1551041777-ed277b8dd348?auto=format&fit=crop&w=1100&q=80" width="1100" height="1300" loading="lazy" decoding="async" alt="A minaret of Masjid an-Nabawi framed by the courtyard umbrellas"><figcaption>Ziyarat</figcaption></figure>
       <h3>Ziyarat</h3><p>Ziyarat days in Makkah and Madinah, arranged as part of the package or added on.</p>
     </article>
     <div class="jp jp-end"><p>Then the flight home, and the duas you bring back with you.</p><a class="btn btn-gold" href="#book" style="align-self:flex-start">Start with step 01</a></div>
@@ -404,7 +412,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 <section class="pk" id="packages" aria-labelledby="pk-h">
   <div class="wrap">
     <div class="pk-head">
-      <div><p class="eyebrow" style="color:var(--gold-ink)">03 &mdash; Packages</p><h2 id="pk-h">Three ways to go</h2><span class="tag-sample">Sample prices &amp; nights</span></div>
+      <div><p class="eyebrow" style="color:var(--gold-ink)">03 &middot; Packages</p><h2 id="pk-h">Three ways to go</h2><span class="tag-sample">Sample prices &amp; nights</span></div>
       <p>These are samples to show how the packages are laid out. The real price depends on the month, the hotels and the airline, and we confirm it on WhatsApp.</p>
     </div>
     <div class="cards" data-stack>
@@ -422,7 +430,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
           </ul>
           <div class="from"><div><small>Sample &middot; from</small><b class="num">Rs 285,000 <em>/ person</em></b></div><a class="btn btn-ink" href="#book" data-pkg="Economy">Ask for this</a></div>
         </div>
-        <div class="card-img"><img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1000&q=80" width="1000" height="1100" loading="lazy" alt="A blue Quran with a gold-embossed cover resting on a dark cloth beside flowers"><span class="cap">Economy</span></div>
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1000&q=80" width="1000" height="1100" loading="lazy" decoding="async" alt="A blue Quran with a gold-embossed cover resting on a dark cloth beside flowers"><span class="cap">Economy</span></div>
       </article>
       <article class="card">
         <div class="card-body">
@@ -438,7 +446,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
           </ul>
           <div class="from"><div><small>Sample &middot; from</small><b class="num">Rs 365,000 <em>/ person</em></b></div><a class="btn btn-ink" href="#book" data-pkg="Standard">Ask for this</a></div>
         </div>
-        <div class="card-img"><img src="https://images.unsplash.com/photo-1576764402988-7143f9cca90a?auto=format&fit=crop&w=1000&q=80" width="1000" height="1000" loading="lazy" alt="An open Quran surrounded by white flowers and a pale rose"><span class="cap">Standard</span></div>
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1576764402988-7143f9cca90a?auto=format&fit=crop&w=1000&q=80" width="1000" height="1000" loading="lazy" decoding="async" alt="An open Quran surrounded by white flowers and a pale rose"><span class="cap">Standard</span></div>
       </article>
       <article class="card">
         <div class="card-body">
@@ -454,7 +462,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
           </ul>
           <div class="from"><div><small>Sample &middot; from</small><b class="num">Rs 595,000 <em>/ person</em></b></div><a class="btn btn-gold" href="#book" data-pkg="Premium">Ask for this</a></div>
         </div>
-        <div class="card-img"><img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=80" width="1000" height="1500" loading="lazy" alt="The gold-embroidered door of the Kaaba and its black kiswa" style="object-position:70% 20%"><span class="cap">Premium</span></div>
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=80" width="1000" height="1500" loading="lazy" decoding="async" alt="The gold-embroidered door of the Kaaba and its black kiswa" style="object-position:70% 20%"><span class="cap">Premium</span></div>
       </article>
     </div>
   </div>
@@ -463,10 +471,10 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 <section class="docs" id="documents" aria-labelledby="docs-h">
   <div class="wrap docs-grid">
     <div class="side">
-      <p class="eyebrow">04 &mdash; Documents checklist</p>
+      <p class="eyebrow">04 &middot; Documents checklist</p>
       <h2 id="docs-h">What to bring to the office</h2>
       <p>Bring these on your first visit and we can start the file the same day. Rules change from season to season, so we confirm the final list when you book.</p>
-      <div class="docs-photo"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80" width="800" height="600" loading="lazy" alt="Pages of an open Quran fanned into a curve"></div>
+      <div class="docs-photo"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80" width="800" height="600" loading="lazy" decoding="async" alt="Pages of an open Quran fanned into a curve"></div>
     </div>
     <!-- 21st.dev / Magic UI: animated-list -->
     <div>
@@ -486,7 +494,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 <section class="book" id="book" aria-labelledby="book-h">
   <div class="wrap book-grid">
     <div class="side">
-      <p class="eyebrow">06 &mdash; Plan my Umrah</p>
+      <p class="eyebrow">06 &middot; Plan my Umrah</p>
       <h2 id="book-h">Tell us when, and how many</h2>
       <p>Fill this in and it opens WhatsApp with your message typed out. We reply with dates, hotels and a price for your group.</p>
       <ul class="contact-list">
@@ -513,10 +521,10 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="wrap visit-grid">
     <div>
-      <p class="eyebrow" id="visit-h">07 &mdash; Visit the office</p>
+      <p class="eyebrow" id="visit-h">07 &middot; Visit the office</p>
       <p class="addr">Zainab Tower,<br>Link Road, Model Town,<br>Lahore</p>
       <p>Office hours are not listed here yet, so please call or WhatsApp before you come in.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Zainab%20Tower%2C%20Link%20Road%2C%20Model%20Town%2C%20Lahore" target="_blank" rel="noopener">Get directions</a><a class="btn btn-ink" href="tel:+923150858482" style="background:transparent;color:var(--ink);border-color:var(--line)">Call 0315 0858482</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=Zainab%20Tower%2C%20Link%20Road%2C%20Model%20Town%2C%20Lahore" target="_blank" rel="noopener">Get directions</a><a class="btn btn-line" href="tel:+923150858482">Call 0315 0858482</a></div>
     </div>
     <a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Zainab%20Tower%2C%20Link%20Road%2C%20Model%20Town%2C%20Lahore" target="_blank" rel="noopener" aria-label="Open Zainab Tower, Model Town on Google Maps" data-reveal>
       <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#efe4cd"/><g stroke="#d9c7a3" stroke-width="10" fill="none"><path d="M-10 210 C120 190 260 120 410 90"/><path d="M60 -10 L130 310"/><path d="M250 -10 L300 310"/></g><circle cx="200" cy="150" r="84" fill="none" stroke="#c9b48a" stroke-width="2" stroke-dasharray="4 6"/><circle cx="200" cy="150" r="52" fill="none" stroke="#c9b48a" stroke-width="1.5"/><text x="20" y="196" font-family="Jost,sans-serif" font-size="11" letter-spacing="2" fill="#4f5a55">LINK ROAD</text><text x="200" y="40" font-family="Jost,sans-serif" font-size="11" letter-spacing="2" fill="#4f5a55" text-anchor="middle">MODEL TOWN</text><path d="M200 112c-14 0-24 10-24 23 0 18 24 41 24 41s24-23 24-41c0-13-10-23-24-23z" fill="#0d3536"/><circle cx="200" cy="135" r="8" fill="#d2ae6a"/><text x="200" y="200" font-family="Cormorant Garamond,serif" font-size="20" fill="#16211f" text-anchor="middle">Zainab Tower</text><text x="380" y="285" font-family="Jost,sans-serif" font-size="10" fill="#4f5a55" text-anchor="end">Not to scale &middot; open in Maps</text></svg>
@@ -526,7 +534,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 
 <section class="faq-wrap" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
-    <div><p class="ar-big" lang="ar" dir="rtl" aria-hidden="true">لَبَّيْكَ</p><p class="eyebrow" style="color:var(--gold-ink)">08 &mdash; Questions</p></div>
+    <div><p class="ar-big" lang="ar" dir="rtl" aria-hidden="true">لَبَّيْكَ</p><p class="eyebrow" style="color:var(--gold-ink)">08 &middot; Questions</p></div>
     <div class="faq">
       <h2 id="faq-h">Asked at the office</h2>
       <details><summary>Are the prices on this page final?</summary><p>No. They are samples to show the layout. The price depends on the month, the airline and the hotels, and we send the real figure on WhatsApp before anything is booked.</p></details>
@@ -544,7 +552,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
     <div class="foot-top">
       <!-- swap in the real logo here -->
       <a class="wm" href="#top"><b>Zayireumrah</b><small>Travel &amp; Tours &middot; Model Town, Lahore</small></a>
-      <div class="foot-links"><a href="https://wa.me/923150858482">WhatsApp</a><a href="tel:+923150858482">0315 0858482</a><a href="mailto:ahmad.zayireumrah@gmail.com">Email</a><a href="#" aria-label="Instagram (link to be added)">Instagram</a></div>
+      <div class="foot-links"><a href="https://wa.me/923150858482">WhatsApp</a><a href="tel:+923150858482">0315 0858482</a><a href="mailto:ahmad.zayireumrah@gmail.com">Email</a><span class="soon">Instagram &middot; to be added</span></div>
     </div>
     <div class="foot-bot"><span>Concept designed by Shehryar - 0321 0077442</span><span>Photos are placeholders &middot; prices are samples</span></div>
   </div>
@@ -618,7 +626,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
   /* 21st.dev / Magic UI: animated-list (items arrive one by one at the top; others slide down, FLIP) */
   var list=document.getElementById('alist');
   if(list&&!reduce&&'IntersectionObserver' in window){
-    var items=[].slice.call(list.children);
+    var items=[].slice.call(list.children).reverse();
     list.classList.add('al-js');
     var idx=0,started=false;
     function add(){
@@ -1078,7 +1086,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 
 <script>/* pins are created out of page order (zoom after hscroll): sort them so each starts after the one above */
 (function(){function fix(){if(window.ScrollTrigger){ScrollTrigger.sort();ScrollTrigger.refresh();}}if(window.ScrollTrigger){fix();addEventListener('load',fix);}})();</script>
-<script type="application/json" id="qz-config">{"kicker": "05 — Price your group", "title": "Add up the whole family", "sub": "Pick a package for each traveller, add the extras you want, watch the total, then slide to send the list to the office on WhatsApp.", "merchant": "Zayireumrah Travel & Tours", "merchantSub": "Model Town · Lahore", "whatsapp": "923150858482", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Packages", "items": [{"name": "Economy, 15 nights", "price": 285000, "unit": "per person", "qty": 2, "max": 30}, {"name": "Standard, 18 nights", "price": 365000, "unit": "per person", "max": 30}, {"name": "Premium, 12 nights", "price": 595000, "unit": "per person", "max": 30}, {"name": "Child under 12", "price": 195000, "unit": "per child", "max": 10}]}, {"label": "Extras", "items": [{"name": "Extra night in Makkah", "price": 18000, "unit": "per room", "max": 10}, {"name": "Extra night in Madinah", "price": 15000, "unit": "per room", "max": 10}, {"name": "Taif day trip", "price": 12000, "unit": "per person", "max": 30}, {"name": "Wheelchair arranged", "price": 8000, "unit": "per trip", "max": 6}]}, {"label": "Travel only", "items": [{"name": "Umrah visa only", "price": 65000, "unit": "per person", "max": 30}, {"name": "Return ticket LHE-JED", "price": 165000, "unit": "per person", "max": 30}, {"name": "Airport transfer", "price": 9000, "unit": "per car", "max": 6}]}], "note": "Sample prices for this concept. The office confirms the real price for your dates on WhatsApp.", "waIntro": "Assalam o alaikum Zayireumrah Travel & Tours, here is what our group wants:", "thanks": "JazakAllah! Send this on WhatsApp"}</script>
+<script type="application/json" id="qz-config">{"kicker": "05 · Price your group", "title": "Add up the whole family", "sub": "Pick a package for each traveller, add the extras you want, watch the total, then slide to send the list to the office on WhatsApp.", "merchant": "Zayireumrah Travel & Tours", "merchantSub": "Model Town · Lahore", "whatsapp": "923150858482", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Packages", "items": [{"name": "Economy, 15 nights", "price": 285000, "unit": "per person", "qty": 2, "max": 30}, {"name": "Standard, 18 nights", "price": 365000, "unit": "per person", "max": 30}, {"name": "Premium, 12 nights", "price": 595000, "unit": "per person", "max": 30}, {"name": "Child under 12", "price": 195000, "unit": "per child", "max": 10}]}, {"label": "Extras", "items": [{"name": "Extra night in Makkah", "price": 18000, "unit": "per room", "max": 10}, {"name": "Extra night in Madinah", "price": 15000, "unit": "per room", "max": 10}, {"name": "Taif day trip", "price": 12000, "unit": "per person", "max": 30}, {"name": "Wheelchair arranged", "price": 8000, "unit": "per trip", "max": 6}]}, {"label": "Travel only", "items": [{"name": "Umrah visa only", "price": 65000, "unit": "per person", "max": 30}, {"name": "Return ticket LHE-JED", "price": 165000, "unit": "per person", "max": 30}, {"name": "Airport transfer", "price": 9000, "unit": "per car", "max": 6}]}], "note": "Sample prices for this concept. The office confirms the real price for your dates on WhatsApp.", "waIntro": "Assalam o alaikum Zayireumrah Travel & Tours, here is what our group wants:", "thanks": "JazakAllah! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
    - Watermelon UI  "Fluid Tabs" (spring pill + blur pulse) and "Pop Stepper" (number pops, tilts, flashes)
