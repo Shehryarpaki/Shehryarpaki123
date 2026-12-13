@@ -75,7 +75,8 @@ nav.links a:hover::after,.uline:hover::after{transform:scaleX(1);transform-origi
 .hero-foot .cta{display:flex;gap:12px;flex-wrap:wrap}
 /* 21st.dev / Magic UI: spinning-text (styles) */
 .spin-wrap{position:absolute;z-index:5;width:150px;height:150px;right:-44px;top:36%;border-radius:50%;background:var(--cocoa);color:var(--cream);display:grid;place-items:center}
-.spin{position:relative;width:100%;height:100%;font:700 11.5px/1 var(--mono);letter-spacing:.02em;animation:spin-t 14s linear infinite}
+.spin{position:relative;width:100%;height:100%;font:700 11.5px/1 var(--mono);letter-spacing:.02em;animation:spin-t 14s linear infinite;animation-play-state:paused;will-change:transform}
+.spin.run{animation-play-state:running}
 .spin span{position:absolute;top:50%;left:50%;display:inline-block;transform-origin:center;transform:translate(-50%,-50%) rotate(calc(360deg / var(--total) * var(--index))) translateY(calc(var(--radius) * -1ch))}
 .spin-wrap .c{position:absolute;font:400 34px/1 var(--hand);color:var(--pink);text-align:center}
 @keyframes spin-t{to{transform:rotate(360deg)}}
@@ -137,7 +138,8 @@ nav.links a:hover::after,.uline:hover::after{transform:scaleX(1);transform-origi
 .steps-head h2{font:400 clamp(48px,6.6vw,110px)/.9 var(--serif);letter-spacing:-.035em;margin:0}
 .steps-head p{margin:0;max-width:30em;color:var(--cocoa2)}
 .stack{display:flex;flex-direction:column;gap:28px;padding-bottom:20px}
-.step{position:sticky;top:96px;background:var(--paper);border:1.5px solid var(--cocoa);min-height:min(68vh,560px);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;box-shadow:0 -10px 30px -20px rgba(59,35,24,.4)}
+.step{position:sticky;top:96px;background:var(--paper);border:1.5px solid var(--cocoa);min-height:min(68vh,560px);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform-origin:50% 0}
+.step .shade{position:absolute;inset:0;background:#2a1810;opacity:0;pointer-events:none;z-index:3}
 .step:nth-child(2){top:112px}.step:nth-child(3){top:128px}.step:nth-child(4){top:144px}
 .step .txt{padding:clamp(24px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 34px;background-position:0 20px}
 .step .num{font:400 clamp(90px,11vw,180px)/.8 var(--serif);color:var(--red);letter-spacing:-.05em}
@@ -291,7 +293,6 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <a class="btn" href="#order" data-magnet>Order a cake</a>
   </div>
 </header>
-<div class="grain" aria-hidden="true"></div>
 
 <main id="top">
 <!-- HERO -->
@@ -388,7 +389,7 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <div><div class="label"><b>ORDER / 03</b><span></span></div><h2 id="steps-h" data-split>Four lines in the order book</h2></div>
     <p>Every order in the notebook gets the same four lines. Fill them in below, or just send them on WhatsApp in your own words.</p>
   </div>
-  <div class="stack" data-stack>
+  <div class="stack" data-stack-lite>
     <article class="step">
       <div class="txt"><div><div class="num">01</div><h3>Flavour</h3><p>Chocolate, vanilla, strawberry, red velvet, or tell us what you have in mind. Not sure? Ask what we&rsquo;d suggest.</p></div><span class="hand">chocolate? always.</span></div>
       <div class="ph"><img src="https://images.pexels.com/photos/8477978/pexels-photo-8477978.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1500" loading="lazy" alt="Hands holding a glass bowl of pale pink buttercream"><span class="tag mono">Line 1</span></div>
@@ -547,6 +548,7 @@ document.querySelectorAll('[data-spin-text]').forEach(function(el){
   el.style.setProperty('--total',L.length);el.style.setProperty('--radius',el.dataset.radius||5);
   el.setAttribute('aria-hidden','true');
   el.innerHTML=L.map(function(c,i){return '<span style="--index:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>';}).join('');
+  new IntersectionObserver(function(e){el.classList.toggle('run',e[0].isIntersecting);}).observe(el);
 });
 /* 21st.dev / Motion Primitives: text-loop, ported: y 20 -> 0 -> -20 with opacity, every 2.4s */
 document.querySelectorAll('[data-loop]').forEach(function(el){
@@ -1013,6 +1015,15 @@ document.querySelectorAll('[data-loop]').forEach(function(el){
 })();
 </script>
 
+<script>
+/* lighter sticky stack: same look as the kit's data-stack, but scale + a shade layer's opacity (no CSS filter), so budget phones stay smooth */
+(function(){if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('[data-stack-lite]').forEach(function(w){var c=[].slice.call(w.children);
+    c.forEach(function(card,i){var sh=document.createElement('span');sh.className='shade';sh.setAttribute('aria-hidden','true');card.appendChild(sh);
+      if(i===c.length-1)return;var top=parseFloat(getComputedStyle(card).top)||90;
+      var tl=gsap.timeline({scrollTrigger:{trigger:c[i+1],start:'top bottom',end:'top '+top+'px',scrub:true}});
+      tl.to(card,{scale:.93,ease:'none'},0).to(sh,{opacity:.45,ease:'none'},0);});});})();
+</script>
 <script type="application/json" id="qz-config">{"kicker": "TOTAL / 04½", "title": "Add it up first", "sub": "Planning a party table? Pick cakes, cupcakes and brownies, see the rough total, then slide it over to us on WhatsApp.", "merchant": "Maniha Home Bakers", "merchantSub": "Home kitchen · Lahore", "whatsapp": "923214321490", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Cakes", "items": [{"name": "Chocolate fudge, 2 lb", "price": 3200, "unit": "per cake", "qty": 1, "max": 10}, {"name": "Vanilla strawberry, 2 lb", "price": 3000, "unit": "per cake", "max": 10}, {"name": "Red velvet, 2 lb", "price": 3400, "unit": "per cake", "max": 10}]}, {"label": "Celebration", "items": [{"name": "Theme cake, 3 lb", "price": 6500, "unit": "per cake", "max": 5}, {"name": "Two-tier cake", "price": 12000, "unit": "per cake", "max": 3}, {"name": "Theme cake, 4 lb", "price": 8500, "unit": "per cake", "max": 5}]}, {"label": "Cupcakes", "items": [{"name": "Cupcakes, box of 6", "price": 1500, "unit": "per box", "qty": 1, "max": 20}, {"name": "Cupcakes, box of 12", "price": 2800, "unit": "per box", "max": 20}, {"name": "Mini cupcakes, 24", "price": 3000, "unit": "per box", "max": 10}]}, {"label": "Brownies", "items": [{"name": "Fudge brownies, 6", "price": 1400, "unit": "per box", "max": 20}, {"name": "Fudge brownies, 12", "price": 2600, "unit": "per box", "max": 20}, {"name": "Brownie tray, 24", "price": 4800, "unit": "per tray", "max": 10}]}], "note": "Sample prices for this concept. Maniha confirms the real price and date on WhatsApp.", "slideLabel": "Slide to send to Maniha", "thanks": "Shukriya! Baked with Love"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):

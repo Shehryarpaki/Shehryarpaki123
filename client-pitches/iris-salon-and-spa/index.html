@@ -61,7 +61,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:350;font-variation-settings:'SOFT'
 
 /* HERO */
 .hero{position:relative;background:var(--char);color:var(--champ);overflow:hidden;isolation:isolate}
-.hero::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+.hero::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .stage{position:relative;height:calc(100svh - 92px);min-height:600px;max-height:980px}
 .word{position:absolute;left:50%;bottom:-.075em;transform:translateX(-50%);margin:0;white-space:nowrap;
@@ -100,10 +100,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:350;font-variation-settings:'SOFT'
   .stage{height:auto;min-height:0;max-height:none;padding:18px 0 0}
   .arch{position:relative;left:auto;top:auto;transform:none;margin:0 auto;width:74vw;height:min(64svh,118vw)}
   .word{bottom:auto;top:calc(18px + min(64svh,118vw) - .56em);font-size:37vw}
-  .stage{padding-bottom:calc(37vw * .5)}
   .hero-l,.hero-r{position:static;width:auto;text-align:left;padding:0 var(--pad)}
   .hero-r{padding-top:24px;padding-bottom:34px}
-  .hero-l{padding-top:22px}
+  .hero-l{padding-top:calc(37vw * .2 + 34px)}
   .fig.a{display:none}
   .mk-js:not(.mk-static) .arch{animation:archIn 1.5s cubic-bezier(.7,0,.2,1) both}
 }
@@ -195,7 +194,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:350;font-variation-settings:'SOFT'
 @media (max-width:860px){.card{grid-template-columns:1fr;grid-template-rows:auto 38vh;top:78px;min-height:0}.card .cimg,.card .draw{order:2}.card .cn{font-size:64px}}
 
 /* BRIDAL */
-.bridal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.bridal{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto 1fr;gap:clamp(16px,2vw,28px);align-items:start}
 .bridal .b-h{grid-column:1/8;grid-row:1}
 .bridal .b-h .h2{font-size:clamp(64px,12vw,200px);line-height:.85;color:var(--iris)}
 .bridal .b1{grid-column:7/13;grid-row:1/4;margin-top:clamp(0px,4vw,60px)}
@@ -471,7 +470,7 @@ form.bk{display:grid;grid-template-columns:1fr 1fr;gap:22px 22px}
     <div class="b-h"><h2 class="h2" id="bridal-h" data-split="chars">Bridal</h2></div>
     <figure class="b1" data-reveal><img src="https://images.pexels.com/photos/40347701/pexels-photo-40347701.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="1650" loading="lazy" alt="A bride's hands with fine mehndi resting on a dark green embroidered outfit"><figcaption>Fig. 07 · Mehndi night</figcaption></figure>
     <div class="b2 tline" data-reveal=".15">
-      <span class="kick">A bridal timeline we suggest</span>
+      <span class="kick">A sample bridal timeline</span>
       <ol>
         <li><span>8 weeks before</span><span class="dots"></span><span>skin plan starts</span></li>
         <li><span>4 weeks before</span><span class="dots"></span><span>makeup &amp; hair trial</span></li>
