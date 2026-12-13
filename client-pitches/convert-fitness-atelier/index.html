@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ribbon + header */
 .ribbon{background:var(--ink);color:var(--muted);text-align:center;padding:7px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
 .ribbon b{color:var(--lime);font-weight:500}
-.hdr{position:sticky;top:0;z-index:100;background:rgba(44,45,42,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:none}
+.hdr{position:sticky;top:0;z-index:100;background:#2c2d2a;border-bottom:1px solid var(--line);-webkit-backdrop-filter:none}
 .hdr-in{display:flex;align-items:center;gap:24px;height:64px;padding:0 var(--pad)}
 .wm{display:flex;align-items:baseline;gap:10px;text-decoration:none;line-height:1}
 .wm-a{font:900 30px/.9 var(--display);letter-spacing:.01em;text-transform:uppercase}
@@ -279,12 +279,13 @@ fieldset.fld{border:0;padding:0;margin:0}
 .dl{margin:0;border-top:1px solid var(--line-ink)}
 .dl div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-ink)}
 .dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-ink);padding-top:3px}
-.dl dd{margin:0;font-size:17px}
+.dl dd{margin:0;font-size:17px;overflow-wrap:anywhere;min-width:0}
 .dl dd a{text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .35s}
 .dl dd a:hover{background-size:100% 1.5px}
 .find .btn{margin-top:24px}
 .find .btn-ink{background:var(--ink);color:var(--lime)}
 .find .btn-ink:hover{background:#000}
+@media (max-width:560px){.dl div{grid-template-columns:96px 1fr}}
 @media (max-width:900px){.find{grid-template-columns:1fr}.find-img{min-height:300px}}
 
 /* faq */

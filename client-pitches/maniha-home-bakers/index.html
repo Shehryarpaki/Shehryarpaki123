@@ -588,7 +588,7 @@ document.querySelectorAll('[data-loop]').forEach(function(el){
 /* order form -> WhatsApp */
 (function(){
   var f=document.getElementById('cakeForm'),d=document.getElementById('f-date');
-  var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
+  var t=new Date();t.setDate(t.getDate()+1);d.min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   function set(id,ok){var fl=document.getElementById(id).closest('.field');fl.classList.toggle('bad',!ok);document.getElementById(id).setAttribute('aria-invalid',ok?'false':'true');return ok;}
   f.addEventListener('submit',function(e){e.preventDefault();
     var v=function(id){return document.getElementById(id).value.trim();};
