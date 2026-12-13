@@ -643,7 +643,10 @@ fieldset.fld{border:0;padding:0;margin:0}
   var els=[].slice.call(document.querySelectorAll('[data-hl]')),shown=new Set();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!shown.has(e.target)){shown.add(e.target);io.unobserve(e.target);draw(e.target,true);}});},{rootMargin:'-10% 0px -10% 0px'});
   els.forEach(function(el){io.observe(el);});
-  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){shown.forEach(function(el){draw(el,false);});},150);});
+  var sizes=new WeakMap();
+  var ro=('ResizeObserver' in window)?new ResizeObserver(function(es){es.forEach(function(e){var el=e.target,k=el.offsetWidth+'x'+el.offsetHeight;if(sizes.get(el)!==k){var first=!sizes.has(el);sizes.set(el,k);if(!first)draw(el,false);}});}):null;
+  els.forEach(function(el){if(ro)ro.observe(el);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){shown.forEach(function(el){draw(el,false);});});
 })();
 
 /* 21st.dev / Motion Primitives: animated-background (one shared highlight glides to the active tab) */
