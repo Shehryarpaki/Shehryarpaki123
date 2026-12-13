@@ -1089,6 +1089,7 @@ details p{padding:0 0 22px;color:#4a3d30;max-width:56ch}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Daawat ka hisaab", "title": "Plan the menu for your guests", "sub": "Set the headcount for each function, add the BBQ counter and the extras. The degs add themselves up, and one slide sends it to us on WhatsApp.", "merchant": "Wah G Wah Caterers", "merchantSub": "Canal Road · Lahore", "whatsapp": "923218333386", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Functions", "items": [{"name": "Mehndi menu", "price": 1800, "unit": "per head", "step": 25, "max": 1500}, {"name": "Barat menu", "price": 2400, "unit": "per head", "qty": 150, "step": 25, "max": 1500}, {"name": "Walima menu", "price": 2600, "unit": "per head", "step": 25, "max": 1500}, {"name": "Corporate lunch", "price": 1200, "unit": "per head", "step": 25, "max": 1500}]}, {"label": "Live BBQ", "items": [{"name": "Live BBQ counter", "price": 650, "unit": "per head", "qty": 150, "step": 25, "max": 1500}, {"name": "Fish tikka (winter)", "price": 400, "unit": "per head", "step": 25, "max": 1500}, {"name": "Live chaat & kabab counter", "price": 350, "unit": "per head", "step": 25, "max": 1500}]}, {"label": "Extras", "items": [{"name": "Chai on rotation", "price": 120, "unit": "per head", "step": 25, "max": 1500}, {"name": "Roghni naan upgrade", "price": 80, "unit": "per head", "step": 25, "max": 1500}, {"name": "Dessert table", "price": 300, "unit": "per head", "step": 25, "max": 1500}, {"name": "Event management, full night", "price": 75000, "unit": "per event", "max": 3}]}], "note": "Function and BBQ rates are the sample prices on this concept page, extras are samples too. The final quote comes on WhatsApp.", "waIntro": "Assalam o Alaikum Wah G Wah! Please send a quote for this menu:", "thanks": "Shukriya! WhatsApp pe bhejein"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1117,6 +1118,7 @@ details p{padding:0 0 22px;color:#4a3d30;max-width:56ch}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1253,7 +1255,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

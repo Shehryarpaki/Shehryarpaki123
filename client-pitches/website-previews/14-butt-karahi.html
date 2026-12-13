@@ -1035,6 +1035,7 @@ footer.site a:hover{color:var(--gold)}
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Karahi calculator", "title": "Load up the karahi order", "sub": "Pick your karahi by the kilo, add naan and sides, and slide to send it to the branch on WhatsApp.", "merchant": "Butt Karahi", "merchantSub": "Lakshmi Chowk · Lahore", "whatsapp": "923354005826", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Karahi", "items": [{"name": "Desi Ghee Mutton Karahi", "price": 5200, "unit": "per kg", "qty": 1, "max": 10}, {"name": "Makhan Karahi", "price": 3400, "unit": "per kg", "max": 10}, {"name": "Chicken Karahi", "price": 2600, "unit": "per kg", "qty": 1, "max": 10}, {"name": "Mutton Karahi (half kg)", "price": 2700, "unit": "per half kg", "max": 10}, {"name": "Chicken Karahi (half kg)", "price": 1400, "unit": "per half kg", "max": 10}]}, {"label": "Coals & deals", "items": [{"name": "Chicken Tikka", "price": 550, "unit": "per piece", "max": 30}, {"name": "Seekh Kabab (4 pcs)", "price": 900, "unit": "per plate", "max": 20}, {"name": "Family Dawat Deal", "price": 7900, "unit": "per deal", "max": 5}]}, {"label": "Naan & sides", "items": [{"name": "Roghni / Kalonji Naan", "price": 90, "unit": "each", "qty": 4, "max": 40}, {"name": "Plain Naan", "price": 50, "unit": "each", "max": 40}, {"name": "Raita / Salad", "price": 150, "unit": "each", "max": 10}, {"name": "Cold drink (1.5 L)", "price": 300, "unit": "per bottle", "max": 10}]}], "note": "Sample prices for this concept. The branch confirms the final bill on WhatsApp.", "thanks": "Shukriya! Karahi on the way"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1063,6 +1064,7 @@ footer.site a:hover{color:var(--gold)}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1199,7 +1201,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

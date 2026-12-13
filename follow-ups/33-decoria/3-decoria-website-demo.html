@@ -1045,6 +1045,7 @@ footer{background:#e3d2bd;padding:80px 0 34px;overflow:hidden}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "04½ / 05", "title": "Rough out your decor budget", "sub": "Pick the functions and the extras you want, see where the money goes, then send it to Isha on WhatsApp to start your board.", "merchant": "Decoria by Isha Sameen", "merchantSub": "DHA · Lahore", "whatsapp": "923260567987", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Functions", "items": [{"name": "Mehndi decor", "price": 150000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Nikkah setting", "price": 80000, "unit": "per event", "max": 2}, {"name": "Barat stage", "price": 250000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Walima decor", "price": 200000, "unit": "per event", "max": 2}]}, {"label": "Extras", "items": [{"name": "Bridal entry & flowers", "price": 60000, "unit": "per event", "max": 3}, {"name": "Dholki at home", "price": 50000, "unit": "per event", "max": 3}, {"name": "Extra floral pillars", "price": 30000, "unit": "per pair", "max": 6}, {"name": "Fairy-light canopy", "price": 45000, "unit": "per event", "max": 3}]}], "note": "Sample prices for this concept. Isha sends the final quote on WhatsApp after seeing the venue.", "slideLabel": "Slide to send to Isha", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1073,6 +1074,7 @@ footer{background:#e3d2bd;padding:80px 0 34px;overflow:hidden}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1209,7 +1211,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

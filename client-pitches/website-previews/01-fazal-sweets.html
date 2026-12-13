@@ -724,6 +724,7 @@ footer a:hover{color:var(--gold-2)}
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Mithai counter", "title": "Pack your mithai box", "sub": "Pick sweets by the kilo, add cakes and nimko, and send the order to Fazal on WhatsApp in one slide.", "merchant": "Fazal Sweets & Bakers", "merchantSub": "Johar Town · Lahore", "whatsapp": "923228444717", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Mithai", "items": [{"name": "Gulab Jamun", "price": 1600, "unit": "per kg", "qty": 2, "max": 20}, {"name": "Barfi", "price": 1800, "unit": "per kg", "qty": 1, "max": 20}, {"name": "Ras Malai", "price": 1500, "unit": "per dozen", "max": 20}, {"name": "Laddu", "price": 1400, "unit": "per kg", "max": 20}, {"name": "Fresh Jalebi", "price": 900, "unit": "per kg", "max": 20}]}, {"label": "Cakes & bakes", "items": [{"name": "Celebration Cake", "price": 2200, "unit": "per 2 lb", "max": 10}, {"name": "Cookies & Biscuits", "price": 1200, "unit": "per kg", "max": 20}, {"name": "Savoury Bakes", "price": 120, "unit": "per piece", "step": 6, "max": 120}]}, {"label": "Nimko", "items": [{"name": "Special Mix Nimko", "price": 1100, "unit": "per kg", "max": 20}, {"name": "Daal Moth", "price": 1000, "unit": "per kg", "max": 20}, {"name": "Masala Peanuts", "price": 950, "unit": "per kg", "max": 20}, {"name": "Nimko Gift Tin", "price": 1800, "unit": "per tin", "max": 50}]}], "note": "Sample prices for this concept. Fazal confirms the final quote on WhatsApp.", "thanks": "Shukriya! Mithai ready hai"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -752,6 +753,7 @@ footer a:hover{color:var(--gold-2)}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -888,7 +890,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

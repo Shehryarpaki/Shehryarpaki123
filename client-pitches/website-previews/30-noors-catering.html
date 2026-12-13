@@ -1034,6 +1034,7 @@ details p{margin:0 0 22px;color:#3b4237;max-width:34em}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "The menu, the table, the room", "title": "Plan an evening at Noor’s", "sub": "Choose a menu for your guest list, add the table decor and a room. The estimate fills in as you go, then one slide sends it to us.", "merchant": "Noor’s Catering", "merchantSub": "Gulberg II · Lahore", "whatsapp": "923004917194", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Menus", "items": [{"name": "Hi-tea", "price": 1500, "unit": "per head", "step": 5, "max": 120}, {"name": "Iftar spread", "price": 1800, "unit": "per head", "step": 5, "max": 120}, {"name": "Family dinner", "price": 2600, "unit": "per head", "qty": 60, "step": 5, "max": 120}, {"name": "Nikkah menu", "price": 3200, "unit": "per head", "step": 5, "max": 120}]}, {"label": "The table", "items": [{"name": "Motia garlands", "price": 6000, "unit": "per set", "max": 5}, {"name": "Table & floral decor", "price": 35000, "unit": "per event", "qty": 1, "max": 1}, {"name": "Candles & linen upgrade", "price": 12000, "unit": "per event", "max": 1}]}, {"label": "The room", "items": [{"name": "The Hall (50–60 guests)", "price": 40000, "unit": "per evening", "max": 1}, {"name": "The Lawn (100–120 guests)", "price": 65000, "unit": "per evening", "max": 1}, {"name": "Dholki corner setup", "price": 15000, "unit": "per event", "max": 1}]}], "note": "Menu and decor rates are the sample prices on this concept page, room and extras are samples too. Noor’s confirms the final quote on WhatsApp.", "waIntro": "Assalam o Alaikum Noor’s! I am planning an evening and would like a quote for:", "thanks": "Shukriya! Send it to Noor’s"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1062,6 +1063,7 @@ details p{margin:0 0 22px;color:#3b4237;max-width:34em}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1198,7 +1200,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){
