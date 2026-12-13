@@ -990,6 +990,7 @@ dialog[open] .prog i{animation:prog 9s linear forwards}
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Call sheet · Budget", "title": "Cost out your wedding week", "sub": "Pick the coverage for each event, see the budget build up, then send the whole call sheet to us on WhatsApp.", "merchant": "Cam Studio", "merchantSub": "Gulberg · Lahore", "whatsapp": "923237104959", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Mehndi", "items": [{"name": "Mehndi photo", "price": 60000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Mehndi film", "price": 90000, "unit": "per event", "max": 2}, {"name": "Mehndi photo + film", "price": 140000, "unit": "per event", "max": 2}, {"name": "Mehndi drone", "price": 25000, "unit": "add-on", "max": 1}]}, {"label": "Barat", "items": [{"name": "Barat photo", "price": 60000, "unit": "per event", "max": 2}, {"name": "Barat film", "price": 90000, "unit": "per event", "max": 2}, {"name": "Barat photo + film", "price": 140000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Barat drone", "price": 25000, "unit": "add-on", "qty": 1, "max": 1}]}, {"label": "Walima", "items": [{"name": "Walima photo", "price": 60000, "unit": "per event", "max": 2}, {"name": "Walima film", "price": 90000, "unit": "per event", "max": 2}, {"name": "Walima photo + film", "price": 140000, "unit": "per event", "max": 2}, {"name": "Walima drone", "price": 25000, "unit": "add-on", "max": 1}]}], "note": "Sample prices for this concept. Your real quote depends on dates and city and comes on WhatsApp.", "slideLabel": "Slide to send the call sheet", "thanks": "That's a wrap. Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1018,6 +1019,7 @@ dialog[open] .prog i{animation:prog 9s linear forwards}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1154,7 +1156,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

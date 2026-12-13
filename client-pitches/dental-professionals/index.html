@@ -1118,6 +1118,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan your visit", "title": "See what your visit might cost", "sub": "Pick the treatments you have in mind, see a rough starting total, then slide to send the list to the front desk on WhatsApp.", "merchant": "Dental Professionals", "merchantSub": "Gulberg · Lahore", "whatsapp": "923084441414", "currency": "Rs", "chartBy": "item", "waIntro": "Assalam o Alaikum! I would like to book a visit for:", "tabs": [{"label": "Check-ups", "items": [{"name": "General check-up", "price": 2000, "unit": "per visit", "qty": 1}, {"name": "Cleaning, scale & polish", "price": 4000, "unit": "per visit", "qty": 1}, {"name": "Tooth-coloured filling", "price": 3500, "unit": "per tooth"}, {"name": "Digital X-ray", "price": 1500, "unit": "per film"}]}, {"label": "Treatment", "items": [{"name": "Root canal", "price": 12000, "unit": "per tooth"}, {"name": "Crown or veneer", "price": 15000, "unit": "per tooth"}, {"name": "Braces or aligners consult", "price": 3000, "unit": "per visit"}, {"name": "Implant assessment", "price": 5000, "unit": "per visit"}]}, {"label": "Packages", "items": [{"name": "Check-up & consult", "price": 2500, "unit": "per visit"}, {"name": "Clean, polish & whiten", "price": 22000, "unit": "per package", "qty": 1}, {"name": "Smile consultation", "price": 5000, "unit": "per visit"}]}], "note": "Sample prices for this concept. Your dentist confirms the exact fee after examination, and the front desk replies on WhatsApp.", "slideLabel": "Slide to send on WhatsApp", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1146,6 +1147,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1282,7 +1284,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

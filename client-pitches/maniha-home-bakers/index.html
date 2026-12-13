@@ -1070,6 +1070,7 @@ document.querySelectorAll('[data-loop]').forEach(function(el){
       var tl=gsap.timeline({scrollTrigger:{trigger:c[i+1],start:'top bottom',end:'top '+top+'px',scrub:true}});
       tl.to(card,{scale:.93,ease:'none'},0).to(sh,{opacity:.45,ease:'none'},0);});});})();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "TOTAL / 04½", "title": "Add it up first", "sub": "Planning a party table? Pick cakes, cupcakes and brownies, see the rough total, then slide it over to us on WhatsApp.", "merchant": "Maniha Home Bakers", "merchantSub": "Home kitchen · Lahore", "whatsapp": "923214321490", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Cakes", "items": [{"name": "Chocolate fudge, 2 lb", "price": 3200, "unit": "per cake", "qty": 1, "max": 10}, {"name": "Vanilla strawberry, 2 lb", "price": 3000, "unit": "per cake", "max": 10}, {"name": "Red velvet, 2 lb", "price": 3400, "unit": "per cake", "max": 10}]}, {"label": "Celebration", "items": [{"name": "Theme cake, 3 lb", "price": 6500, "unit": "per cake", "max": 5}, {"name": "Two-tier cake", "price": 12000, "unit": "per cake", "max": 3}, {"name": "Theme cake, 4 lb", "price": 8500, "unit": "per cake", "max": 5}]}, {"label": "Cupcakes", "items": [{"name": "Cupcakes, box of 6", "price": 1500, "unit": "per box", "qty": 1, "max": 20}, {"name": "Cupcakes, box of 12", "price": 2800, "unit": "per box", "max": 20}, {"name": "Mini cupcakes, 24", "price": 3000, "unit": "per box", "max": 10}]}, {"label": "Brownies", "items": [{"name": "Fudge brownies, 6", "price": 1400, "unit": "per box", "max": 20}, {"name": "Fudge brownies, 12", "price": 2600, "unit": "per box", "max": 20}, {"name": "Brownie tray, 24", "price": 4800, "unit": "per tray", "max": 10}]}], "note": "Sample prices for this concept. Maniha confirms the real price and date on WhatsApp.", "slideLabel": "Slide to send to Maniha", "thanks": "Shukriya! Baked with Love"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1098,6 +1099,7 @@ document.querySelectorAll('[data-loop]').forEach(function(el){
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1234,7 +1236,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

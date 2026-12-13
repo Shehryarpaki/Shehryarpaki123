@@ -145,7 +145,7 @@ a{color:inherit}
 .sn{display:inline-flex;align-items:baseline}
 .sn-d{position:relative;display:inline-block;height:1.1em;line-height:1.1em;overflow:hidden;width:1ch;transition:width .35s cubic-bezier(.34,1.3,.5,1);font-variant-numeric:tabular-nums}
 .sn-d.off{width:0}
-.sn-d span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform}
+.sn-d span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .sn-c{display:inline-block;overflow:hidden;width:.45ch;transition:width .35s}.sn-c.off{width:0}
 
 /* zoom */
@@ -430,7 +430,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--vel
   </div>
 </section>
 
-<section data-qz id="plan" class="" style="--qz-bg:#16110e;--qz-ink:#efe8dc;--qz-muted:#a69a87;--qz-line:rgba(212,178,106,.28);--qz-card:#1f1813;--qz-accent:#d4b26a;--qz-accent-ink:#0d0b0a;--qz-paper:#f4eee3;--qz-display:'Bodoni Moda',Didot,Georgia,serif" aria-label="Plan and price your order"></section>
+<section data-qz id="plan" class="" style="--qz-bg:#0d0b0a;--qz-ink:#efe8dc;--qz-muted:#a69a87;--qz-line:rgba(212,178,106,.28);--qz-card:#1f1813;--qz-accent:#d4b26a;--qz-accent-ink:#0d0b0a;--qz-paper:#f4eee3;--qz-display:'Bodoni Moda',Didot,Georgia,serif" aria-label="Plan and price your order"></section>
 <section class="visit" id="visit">
   <div class="wrap">
     <div class="visit-head">
@@ -1030,6 +1030,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;background:var(--vel
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1166,7 +1167,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

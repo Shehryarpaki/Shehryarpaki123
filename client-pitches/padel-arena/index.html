@@ -902,6 +902,7 @@ html,body{overflow-x:clip}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Fig. 03½ · Court night", "title": "Book a court night", "sub": "Pick your hours and your extras, the total adds itself up, and one slide sends it to the club on WhatsApp.", "merchant": "Padel Arena", "merchantSub": "K21 Club, Model Town · Lahore", "whatsapp": "923413911999", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Courts", "items": [{"name": "Court 1, 60 min", "price": 6000, "unit": "per hour", "qty": 1, "max": 6}, {"name": "Court 2, 60 min", "price": 6000, "unit": "per hour", "max": 6}, {"name": "Either court, 90 min", "price": 8500, "unit": "per 90 min", "max": 4}]}, {"label": "Gear", "items": [{"name": "Racket hire", "price": 500, "unit": "per racket", "qty": 2, "max": 8}, {"name": "New balls", "price": 1500, "unit": "per can", "qty": 1, "max": 6}, {"name": "Grip tape", "price": 400, "unit": "each", "max": 8}]}, {"label": "Coaching", "items": [{"name": "Beginner coaching", "price": 3500, "unit": "per session", "max": 6}, {"name": "Group clinic, up to 4", "price": 9000, "unit": "per session", "max": 4}, {"name": "Find a fourth player", "price": 1500, "unit": "per player", "max": 3}]}], "note": "Sample prices for this concept only. Padel Arena confirms the real rate and the slot on WhatsApp.", "waIntro": "Assalam o alaikum Padel Arena, I want to book this court night:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Shukriya! See you on court"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -930,6 +931,7 @@ html,body{overflow-x:clip}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1066,7 +1068,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

@@ -959,6 +959,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan & price it", "title": "Put the flowers on the counter", "sub": "Add bouquets, wedding bits or stage work, watch the total, then slide to send the list to Hamza on WhatsApp.", "merchant": "Hamza Flower Shop", "merchantSub": "Liberty Market · Lahore", "whatsapp": "923084657755", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bouquets", "items": [{"name": "Hand-tied rose bouquet", "price": 2500, "unit": "each", "qty": 1, "max": 20}, {"name": "Seasonal mixed bouquet", "price": 3500, "unit": "each", "max": 20}, {"name": "Basket arrangement", "price": 4500, "unit": "each", "max": 20}, {"name": "Imported tulips, 10", "price": 6500, "unit": "per bunch", "max": 10}]}, {"label": "Wedding bits", "items": [{"name": "Motia gajray", "price": 400, "unit": "per pair", "qty": 2, "step": 2, "max": 60}, {"name": "Rose pattiyan", "price": 1200, "unit": "per kg", "max": 30}, {"name": "Nikah table flowers", "price": 15000, "unit": "per setup", "max": 3}, {"name": "Table centrepiece", "price": 2500, "unit": "each", "max": 40}]}, {"label": "Stage & entry", "items": [{"name": "Stage backdrop", "price": 60000, "unit": "per stage", "max": 3}, {"name": "Entrance arch", "price": 35000, "unit": "each", "max": 3}, {"name": "Walkway pillars", "price": 8000, "unit": "per pair", "max": 10}]}], "note": "Sample prices for this concept. Hamza confirms the final quote on WhatsApp.", "thanks": "Shukriya! Phool taiyar milenge"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -987,6 +988,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1123,7 +1125,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

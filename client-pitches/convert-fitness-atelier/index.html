@@ -1121,6 +1121,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "06 / Plan the month", "title": "Build your training month", "sub": "Pick a membership, add coaching or extras, and one slide sends the whole plan to the studio on WhatsApp.", "merchant": "Convert Fitness Atelier", "merchantSub": "DHA · Lahore", "whatsapp": "923218422240", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Classes", "items": [{"name": "First session", "price": 2000, "unit": "one time", "qty": 1, "max": 1}, {"name": "Drop-in class", "price": 2500, "unit": "per class", "max": 10}, {"name": "Three a week, monthly", "price": 15000, "unit": "per month", "max": 3}, {"name": "Unlimited, monthly", "price": 22000, "unit": "per month", "max": 3}]}, {"label": "Coaching", "items": [{"name": "8 coached sessions", "price": 32000, "unit": "per pack", "max": 3}, {"name": "12 coached sessions", "price": 45000, "unit": "per pack", "max": 3}, {"name": "Single 1:1 session", "price": 4500, "unit": "per session", "max": 8}]}, {"label": "Extras", "items": [{"name": "Movement assessment", "price": 3000, "unit": "one time", "max": 1}, {"name": "Written home program", "price": 4000, "unit": "per plan", "max": 2}, {"name": "Locker, monthly", "price": 1500, "unit": "per month", "max": 3}]}], "note": "Sample prices for this concept only. Real fees and packages are confirmed by the studio on WhatsApp.", "waIntro": "Assalam o alaikum Convert Fitness Atelier, I'd like to plan this month:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Log it. Lift it. See you soon."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1149,6 +1150,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1285,7 +1287,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

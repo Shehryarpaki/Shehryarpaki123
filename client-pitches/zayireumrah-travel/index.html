@@ -1086,6 +1086,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 
 <script>/* pins are created out of page order (zoom after hscroll): sort them so each starts after the one above */
 (function(){function fix(){if(window.ScrollTrigger){ScrollTrigger.sort();ScrollTrigger.refresh();}}if(window.ScrollTrigger){fix();addEventListener('load',fix);}})();</script>
+
 <script type="application/json" id="qz-config">{"kicker": "05 · Price your group", "title": "Add up the whole family", "sub": "Pick a package for each traveller, add the extras you want, watch the total, then slide to send the list to the office on WhatsApp.", "merchant": "Zayireumrah Travel & Tours", "merchantSub": "Model Town · Lahore", "whatsapp": "923150858482", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Packages", "items": [{"name": "Economy, 15 nights", "price": 285000, "unit": "per person", "qty": 2, "max": 30}, {"name": "Standard, 18 nights", "price": 365000, "unit": "per person", "max": 30}, {"name": "Premium, 12 nights", "price": 595000, "unit": "per person", "max": 30}, {"name": "Child under 12", "price": 195000, "unit": "per child", "max": 10}]}, {"label": "Extras", "items": [{"name": "Extra night in Makkah", "price": 18000, "unit": "per room", "max": 10}, {"name": "Extra night in Madinah", "price": 15000, "unit": "per room", "max": 10}, {"name": "Taif day trip", "price": 12000, "unit": "per person", "max": 30}, {"name": "Wheelchair arranged", "price": 8000, "unit": "per trip", "max": 6}]}, {"label": "Travel only", "items": [{"name": "Umrah visa only", "price": 65000, "unit": "per person", "max": 30}, {"name": "Return ticket LHE-JED", "price": 165000, "unit": "per person", "max": 30}, {"name": "Airport transfer", "price": 9000, "unit": "per car", "max": 6}]}], "note": "Sample prices for this concept. The office confirms the real price for your dates on WhatsApp.", "waIntro": "Assalam o alaikum Zayireumrah Travel & Tours, here is what our group wants:", "thanks": "JazakAllah! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1114,6 +1115,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1250,7 +1252,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){

@@ -964,6 +964,7 @@ details p{padding:0 0 24px;color:var(--muted);max-width:60ch}
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan the wardrobe", "title": "Add up the whole wedding", "sub": "Pick a dress for each function, see roughly where the total lands, then send the list to the boutique on WhatsApp before your consult.", "merchant": "Fashion Boutique", "merchantSub": "Gulberg III · Lahore", "whatsapp": "923086787567", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Bridal", "items": [{"name": "Barat lehenga", "price": 250000, "unit": "per outfit", "qty": 1, "max": 2}, {"name": "Walima look", "price": 200000, "unit": "per outfit", "max": 2}, {"name": "Nikah look", "price": 160000, "unit": "per outfit", "max": 2}]}, {"label": "Formal", "items": [{"name": "Mehndi outfit", "price": 65000, "unit": "per outfit", "qty": 1, "max": 6}, {"name": "Dholki formal", "price": 32000, "unit": "per outfit", "max": 6}, {"name": "Mother of the bride", "price": 55000, "unit": "per outfit", "max": 4}, {"name": "Engagement formal", "price": 45000, "unit": "per outfit", "max": 4}]}, {"label": "Finishing", "items": [{"name": "Extra dupatta", "price": 12000, "unit": "per piece", "max": 6}, {"name": "Full lining & sleeves", "price": 6000, "unit": "per outfit", "max": 6}, {"name": "Alterations", "price": 3500, "unit": "per outfit", "max": 10}]}], "note": "Sample prices for this concept, not the boutique's rates. The final quote comes on WhatsApp after your consult.", "slideLabel": "Slide to send to the boutique", "thanks": "Shukriya! See you in Gulberg III"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -992,6 +993,7 @@ details p{padding:0 0 24px;color:var(--muted);max-width:60ch}
 /* Watermelon Fluid Tabs */
 .qz-tabs{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--qz-ink) 6%,transparent);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .qz-tabs::-webkit-scrollbar{display:none}
+.qz-tabs.qz-fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.qz-tabs.qz-fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}.qz-tabs.qz-fl.qz-fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .qz-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--qz-card);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1);will-change:transform}
 .qz-tab{position:relative;z-index:1;flex:1 0 auto;border:0;background:none;color:var(--qz-muted);font:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .2s}
 .qz-tab[aria-selected=true]{color:var(--qz-ink)}
@@ -1128,7 +1130,9 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     tabsEl.querySelectorAll('.qz-tab').forEach(function(x,j){x.setAttribute('aria-selected',j===i)});
     b.classList.remove('qz-blur');void b.offsetWidth;b.classList.add('qz-blur');movePill();
     var l=b.offsetLeft-tabsEl.clientWidth/2+b.offsetWidth/2;tabsEl.scrollTo({left:l,behavior:'smooth'});renderItems(true)});
-  addEventListener('resize',movePill);
+  function edges(){var m=tabsEl.scrollWidth-tabsEl.clientWidth,x=tabsEl.scrollLeft;tabsEl.classList.toggle('qz-fl',x>2);tabsEl.classList.toggle('qz-fr',m-x>2)}
+  tabsEl.addEventListener('scroll',edges,{passive:true});
+  addEventListener('resize',function(){movePill();edges()});requestAnimationFrame(edges);
 
   /* ---- Items + pop stepper ---- */
   function renderItems(anim){
