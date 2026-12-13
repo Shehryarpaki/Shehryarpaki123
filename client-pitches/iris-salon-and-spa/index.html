@@ -262,13 +262,43 @@ form.bk{display:grid;grid-template-columns:1fr 1fr;gap:22px 22px}
 
 /* FOOTER */
 .foot{background:var(--char);color:var(--champ);padding:clamp(60px,8vw,110px) var(--pad) 30px;overflow:hidden}
-.foot .big{font:300 clamp(90px,26vw,420px)/.8 var(--serif);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.2px rgba(234,223,201,.55);margin:0 0 40px;white-space:nowrap}
+.foot .big{font:300 clamp(90px,26vw,420px)/.8 var(--serif);font-variation-settings:'SOFT' 100,'opsz' 144;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.2px rgba(234,223,201,.55);margin:0;white-space:nowrap}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
+.foot-cta{text-align:right;padding-bottom:6px}
+.foot-cta .kick{color:var(--iris-soft);display:block;margin-bottom:14px}
+.foot-cta p{margin:0 0 22px;font:350 clamp(24px,2.6vw,40px)/1.1 var(--serif);font-variation-settings:'SOFT' 100;letter-spacing:-.015em;max-width:11ch;margin-left:auto;text-wrap:balance}
+@media (max-width:860px){.foot-top{flex-direction:column;align-items:flex-start;gap:26px}.foot .big{font-size:37vw}.foot-cta{text-align:left}.foot-cta p{margin-left:0;max-width:none}}
 .foot-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;border-top:1px solid rgba(234,223,201,.2);padding-top:30px;font-size:14px;color:var(--muted-d)}
 .foot-g b{display:block;color:var(--champ);font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
 .foot-g a{text-decoration:none}.foot-g a:hover{color:var(--champ)}
 .foot .wm b{font-size:30px}
 .credit{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;font-size:12.5px;color:var(--muted-d)}
 @media (max-width:860px){.foot-g{grid-template-columns:1fr 1fr}}
+
+/* touch-up */
+h1,h2,h3,.addr{text-wrap:balance}
+p{text-wrap:pretty}
+.panel .ph,.bridal figure img,.tline,.card,.ok{border-radius:4px}
+.bridal .b1 img{aspect-ratio:5/6;object-fit:cover;object-position:50% 62%}
+.tab:not([aria-selected="true"]):hover{color:#fff}
+.tab:focus-visible{outline-offset:-3px}
+.faq summary{transition:color .3s}
+.faq summary:hover{color:var(--iris-mid)}
+.faq summary:hover .pl::before,.faq summary:hover .pl::after{background:var(--iris-mid)}
+.fld input:hover,.fld select:hover,.fld textarea:hover{border-bottom-color:rgba(234,223,201,.65)}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{border-bottom-color:var(--champ);box-shadow:0 1px 0 0 var(--champ)}
+.fld ::placeholder{color:rgba(179,169,188,.75)}
+.vlist a{transition:border-color .3s,color .3s}.vlist a:hover{color:var(--iris-mid)}
+.foot-g a{transition:color .3s}
+.card .cimg img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.card:hover .cimg img{transform:scale(1.03)}}
+#plan .qz-card{border-radius:8px}
+#plan .qz-val{border-radius:6px}
+@media (max-width:760px){
+  .intro .sub{grid-template-columns:1fr;gap:0;border-top:1px solid rgba(34,30,38,.16);margin-top:30px}
+  .intro .sub div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid rgba(34,30,38,.16)}
+  .intro .sub b{margin:0}
+}
 </style>
 </head>
 <body>
@@ -348,7 +378,7 @@ form.bk{display:grid;grid-template-columns:1fr 1fr;gap:22px 22px}
   <div class="label"><span class="n">02</span><span class="rule"></span><span class="kick">The treatments menu</span></div>
   <div class="menu-top">
     <h2 class="h2" id="menu-h" data-split>Choose your hour.</h2>
-    <p>Five rooms of work, one price list. Tap a section; every price below is a starting point, and we confirm yours on WhatsApp.</p>
+    <p>Five sections, one price list. Tap one. Every price is a starting point, and we confirm yours on WhatsApp before you come in.</p>
   </div>
   <!-- 21st.dev / Motion Primitives: animated-background (sliding tab highlight) -->
   <div class="tabs" role="tablist" aria-label="Treatment sections" data-tabs>
@@ -536,7 +566,7 @@ form.bk{display:grid;grid-template-columns:1fr 1fr;gap:22px 22px}
       <details><summary>Is Iris for women only?<span class="pl" aria-hidden="true"></span></summary><p>Yes. Iris is a women's salon and spa.</p></details>
       <details><summary>Do I need an appointment?<span class="pl" aria-hidden="true"></span></summary><p>It's best to message first on 0301-8467799 so a chair or room is ready for you, especially on weekends and in wedding season.</p></details>
       <details><summary>Are the prices on this page final?<span class="pl" aria-hidden="true"></span></summary><p>No. They are sample starting prices for this concept. Your real price depends on hair length and the products used, and we confirm it before we begin.</p></details>
-      <details><summary>Can I book a bridal trial?<span class="pl" aria-hidden="true"></span></summary><p>Yes, ask on WhatsApp with your event dates and we'll suggest a day for the trial.</p></details>
+      <details><summary>Can I book a bridal trial?<span class="pl" aria-hidden="true"></span></summary><p>Yes. Send your event dates on WhatsApp and we'll suggest a day for the trial, ideally about four weeks before the barat.</p></details>
       <details><summary>Where exactly is it?<span class="pl" aria-hidden="true"></span></summary><p>2-S, Gulberg II, Lahore. Tap "Get directions" for Google Maps, or call 042-35778687 if you get lost.</p></details>
     </div>
   </div>
@@ -544,7 +574,14 @@ form.bk{display:grid;grid-template-columns:1fr 1fr;gap:22px 22px}
 </main>
 
 <footer class="foot">
-  <p class="big" aria-hidden="true">IRIS</p>
+  <div class="foot-top">
+    <p class="big" aria-hidden="true">IRIS</p>
+    <div class="foot-cta">
+      <span class="kick">The Beauty Lounge</span>
+      <p>Your chair is one message away.</p>
+      <a class="btn" href="https://wa.me/923018467799?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20to%20book%20at%20Iris%20Salon%20%26%20Spa." target="_blank" rel="noopener">WhatsApp 0301-8467799 <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
   <div class="foot-g">
     <div><!-- swap in the real logo here --><a class="wm" href="#top" aria-label="Iris Salon and Spa, back to top"><b>IRIS</b><span>Salon &amp; Spa</span></a><p style="margin:14px 0 0;max-width:30ch">The Beauty Lounge. A women's salon and spa in Gulberg II, Lahore.</p></div>
     <div><b>Visit</b>2-S, Gulberg II<br>Lahore</div>

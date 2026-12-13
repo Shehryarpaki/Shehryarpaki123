@@ -1,5 +1,5 @@
 {"_before":"<section class=\"visit\" id=\"visit\"","_style":"--qz-bg:#faf6ee;--qz-ink:#1c1a15;--qz-muted:#5b5547;--qz-line:rgba(28,26,21,.16);--qz-card:#efe6d5;--qz-accent:#0b2e23;--qz-accent-ink:#f4eee2;--qz-paper:#fffdf8;--qz-display:'Prata',Didot,Georgia,serif",
-"kicker":"Plan the wardrobe","title":"Price every function before you visit","sub":"Pick a dress for each function, see roughly where the total lands, then send the list to the boutique on WhatsApp before your consult.",
+"kicker":"Plan the wardrobe","title":"Add up the whole wedding","sub":"Pick a dress for each function, see roughly where the total lands, then send the list to the boutique on WhatsApp before your consult.",
 "merchant":"Fashion Boutique","merchantSub":"Gulberg III · Lahore","whatsapp":"923086787567","currency":"Rs","chartBy":"tab",
 "tabs":[
  {"label":"Bridal","items":[{"name":"Barat lehenga","price":250000,"unit":"per outfit","qty":1,"max":2},{"name":"Walima look","price":200000,"unit":"per outfit","max":2},{"name":"Nikah look","price":160000,"unit":"per outfit","max":2}]},

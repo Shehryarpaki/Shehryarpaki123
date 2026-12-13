@@ -1,6 +1,6 @@
 {"_before":"<section class=\"sec order\" id=\"order\"","_style":"--qz-bg:#FFC93C;--qz-ink:#14213D;--qz-muted:#3E4763;--qz-line:rgba(20,33,61,.22);--qz-card:#FFF6E0;--qz-accent:#14213D;--qz-accent-ink:#FFC93C;--qz-paper:#FFFDF6;--qz-display:'Fredoka','Arial Rounded MT Bold',sans-serif",
 "kicker":"Fill the basket","title":"Stock up the pet pantry","sub":"Add what your pet goes through in a month, see the total, then send the basket to us on WhatsApp for today's price and delivery time.",
-"merchant":"Pet Mania Lahore","merchantSub":"80/1 DHA K Block · Lahore","whatsapp":"923333337379","currency":"Rs","chartBy":"tab",
+"merchant":"Pet Mania Lahore","merchantSub":"80/1 DHA K Block · Lahore","whatsapp":"923333337379","currency":"Rs","chartBy":"tab","colors":["#14213D","#B07A43","#7A4A1E","#E8CFA0"],
 "tabs":[
  {"label":"Dog","items":[{"name":"Adult dry food, 3 kg","price":4500,"unit":"per bag","qty":1,"max":10},{"name":"Puppy food, 1 kg","price":1800,"unit":"per bag","max":10},{"name":"Treats and chews","price":650,"unit":"per pack","qty":1,"max":12},{"name":"Collar and lead set","price":1500,"unit":"per set","max":4}]},
  {"label":"Cat","items":[{"name":"Cat dry food, 1.2 kg","price":2400,"unit":"per bag","qty":1,"max":10},{"name":"Wet food pouch","price":350,"unit":"per pouch","qty":4,"max":40},{"name":"Cat litter, 5 L","price":1200,"unit":"per bag","qty":1,"max":10},{"name":"Cat scratcher","price":2200,"unit":"per piece","max":3}]},

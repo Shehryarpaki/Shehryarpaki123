@@ -268,11 +268,16 @@ footer .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   .step .num{font-size:70px}
   .step h3{margin-top:8px}
   .step .hand{font-size:26px}
-  .rates-grid,.order-grid,.find-grid{grid-template-columns:1fr}
+  .rates-grid,.order-grid,.find-grid{grid-template-columns:minmax(0,1fr)}
+  .find .box dl{grid-template-columns:auto minmax(0,1fr)}
+  .find .box dd,.order .contact-lines a{overflow-wrap:anywhere}
+  .menu li{font-size:15px;gap:8px}.menu li .pr{font-size:13px}.menu li em{font-size:12px;white-space:nowrap}
+  .label .hand{display:none}
   .rates-side{position:relative;top:0}
   .rates-side .ph{aspect-ratio:16/10}
   .row2{grid-template-columns:1fr;gap:0}
-  footer .cols{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:minmax(0,1fr)}
+  footer p,footer a{overflow-wrap:anywhere}
   .faq details p{margin-left:0}
   .faq summary{grid-template-columns:38px 1fr 26px}
   .ruled::before{left:10px}
