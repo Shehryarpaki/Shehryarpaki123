@@ -64,7 +64,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn .ar{font-family:var(--mono);font-size:12px}
 .hdr .btn{padding:11px 16px;font-size:13px}
 @media (max-width:560px){.ribbon{font:500 11px/1.3 var(--body);letter-spacing:.02em}}
-@media (min-width:901px){.hero-tags,.hero-rule{display:none}}
 @media (max-width:900px){.nav{display:none}.hdr .btn{margin-left:auto}.wm-b{display:none}}
 
 /* HERO */
@@ -222,7 +221,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rrow::after{content:"";position:absolute;left:-10px;right:-10px;top:0;bottom:0;background:var(--lime);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .card{isolation:isolate}
 .rrow:hover::after{transform:scaleX(1)}
-.rrow.feat .nm::after{content:"Start here";margin-left:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:3px 6px;vertical-align:2px}
 .card-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--muted-ink)}
 .rates-side img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .rates-side .cap{color:var(--muted)}
@@ -310,6 +308,21 @@ fieldset.fld{border:0;padding:0;margin:0}
 .foot-grid a{text-decoration:none}.foot-grid a:hover{color:var(--lime)}
 .foot-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 @media (max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* touch-up */
+@media (min-width:901px){.hero-tags,.hero-rule{display:none}
+  .slip{right:auto;left:71.5%;width:clamp(268px,19vw,330px)}}
+@media (max-width:900px){.stamp{top:calc(52vh * .27);top:calc(52svh * .27);right:10px}}
+.rates-side img:hover{filter:grayscale(0) contrast(1.04)}
+.rrow .tag{font:500 9.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--lime);padding:3px 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.tt td.e{font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+.h2{text-wrap:balance}.kick,.lede,.rules p,.steps p,.faq details p{text-wrap:pretty}
+/* booking section squared off to match the log-book look */
+[data-qz] .qz-panel,[data-qz] .qz-card,[data-qz] .qz-tabs,[data-qz] .qz-pill,[data-qz] .qz-tab,[data-qz] .qz-btn,[data-qz] .qz-val,[data-qz] .qz-print,[data-qz] .qz-slide,[data-qz] .qz-slide-fill,[data-qz] .qz-thumb,[data-qz] .qz-legend i{border-radius:0}
+[data-qz] .qz-title{text-transform:uppercase;font-weight:800;letter-spacing:.005em;line-height:.88}
+[data-qz] .qz-kicker,[data-qz] .qz-tab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+[data-qz] .qz-tab{font-weight:500}
+[data-qz] .qz-btn:focus-visible,[data-qz] .qz-tab:focus-visible,[data-qz] .qz-print:focus-visible,[data-qz] .qz-thumb:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -321,10 +334,10 @@ fieldset.fld{border:0;padding:0;margin:0}
     <!-- swap in the real logo here -->
     <a class="wm" href="#top" aria-label="Convert Fitness Atelier, back to top"><span class="wm-a">Convert<i></i></span><span class="wm-b">Fitness Atelier</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#timetable"><span>01</span>Timetable</a>
-      <a href="#rates"><span>02</span>Rates</a>
-      <a href="#first"><span>03</span>First session</a>
-      <a href="#find"><span>04</span>Find us</a>
+      <a href="#timetable"><span>04</span>Timetable</a>
+      <a href="#rates"><span>05</span>Rates</a>
+      <a href="#first"><span>07</span>First session</a>
+      <a href="#find"><span>08</span>Find us</a>
     </nav>
     <a class="btn btn-lime" href="#book" data-magnet>Book first session <span class="ar">&rarr;</span></a>
   </div>
@@ -462,10 +475,10 @@ fieldset.fld{border:0;padding:0;margin:0}
     <thead><tr><th scope="col">Time</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead>
     <tbody>
       <tr><th scope="row">06:30</th><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Conditioning</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Conditioning</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Open gym</b><small>Log your own</small></td></tr>
-      <tr><th scope="row">09:00</th><td><b>Ladies strength</b><small>Sample slot</small></td><td class="e">&mdash;</td><td><b>Ladies strength</b><small>Sample slot</small></td><td class="e">&mdash;</td><td><b>Ladies strength</b><small>Sample slot</small></td><td><b>Mobility</b><small>45 min</small></td></tr>
-      <tr><th scope="row">11:00</th><td><b>1:1 coaching</b><small>By appointment</small></td><td><b>1:1 coaching</b><small>By appointment</small></td><td><b>1:1 coaching</b><small>By appointment</small></td><td><b>1:1 coaching</b><small>By appointment</small></td><td class="e">&mdash;</td><td><b>First sessions</b><small>Book ahead</small></td></tr>
-      <tr><th scope="row">18:00</th><td><b>Conditioning</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Conditioning</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td class="e">&mdash;</td><td><b>Strength</b><small>All levels / 60 min</small></td></tr>
-      <tr><th scope="row">20:30</th><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Mobility</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Mobility</b><small>45 min</small></td><td class="e">&mdash;</td><td class="e">&mdash;</td></tr>
+      <tr><th scope="row">09:00</th><td><b>Ladies strength</b><small>Sample slot</small></td><td class="e">No class</td><td><b>Ladies strength</b><small>Sample slot</small></td><td class="e">No class</td><td><b>Ladies strength</b><small>Sample slot</small></td><td><b>Mobility</b><small>45 min</small></td></tr>
+      <tr><th scope="row">11:00</th><td><b>1:1 coaching</b><small>By appointment</small></td><td><b>1:1 coaching</b><small>By appointment</small></td><td><b>1:1 coaching</b><small>By appointment</small></td><td><b>1:1 coaching</b><small>By appointment</small></td><td class="e">No class</td><td><b>First sessions</b><small>Book ahead</small></td></tr>
+      <tr><th scope="row">18:00</th><td><b>Conditioning</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Conditioning</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td class="e">No class</td><td><b>Strength</b><small>All levels / 60 min</small></td></tr>
+      <tr><th scope="row">20:30</th><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Mobility</b><small>45 min</small></td><td><b>Strength</b><small>All levels / 60 min</small></td><td><b>Mobility</b><small>45 min</small></td><td class="e">No class</td><td class="e">No class</td></tr>
     </tbody>
   </table>
   </div>
@@ -482,7 +495,7 @@ fieldset.fld{border:0;padding:0;margin:0}
     <div class="card">
       <div class="card-head"><h3>Memberships</h3><span class="mono">Sample prices / PKR</span></div>
       <div class="rgrp"><h4>Start</h4>
-        <div class="rrow feat"><span class="nm">First session<small>Movement check, goals, first log entry</small></span><span class="dots"></span><span class="pr"><span>from</span>Rs 2,000</span></div>
+        <div class="rrow feat"><span class="nm">First session<em class="tag">Start here</em><small>Movement check, goals, first log entry</small></span><span class="dots"></span><span class="pr"><span>from</span>Rs 2,000</span></div>
         <div class="rrow"><span class="nm">Drop-in class<small>Any group class on the timetable</small></span><span class="dots"></span><span class="pr"><span>from</span>Rs 2,500</span></div>
       </div>
       <div class="rgrp"><h4>Monthly</h4>
@@ -508,7 +521,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 <section class="sec first" id="first" aria-labelledby="first-h">
   <div class="first-band" data-dotgrid data-dot-color="#d4ff3a">
   <div class="sec-head">
-    <div class="sec-n">Section<b>06</b></div>
+    <div class="sec-n">Section<b>07</b></div>
     <div><h2 class="h2" id="first-h" style="color:var(--chalk)">First <span class="out">session</span></h2>
     <p class="kick">No contract talk at the door. Come once, train once, then decide.</p></div>
   </div>
@@ -552,7 +565,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 
 <section class="sec paper" id="find" aria-labelledby="find-h">
   <div class="sec-head">
-    <div class="sec-n">Section<b>07</b></div>
+    <div class="sec-n">Section<b>08</b></div>
     <div><h2 class="h2" id="find-h">Find <span class="out">the floor</span></h2></div>
   </div>
   <div class="find">
@@ -573,7 +586,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="sec-head">
-    <div class="sec-n">Section<b>08</b></div>
+    <div class="sec-n">Section<b>09</b></div>
     <div><h2 class="h2" id="faq-h">Before <span class="out">you come</span></h2></div>
   </div>
   <div class="faq">
@@ -1107,7 +1120,8 @@ fieldset.fld{border:0;padding:0;margin:0}
 })();
 </script>
 
-<script type="application/json" id="qz-config">{"kicker": "05½ / Plan the month", "title": "Build your training month", "sub": "Pick a membership, add coaching or extras, and one slide sends the whole plan to the studio on WhatsApp.", "merchant": "Convert Fitness Atelier", "merchantSub": "DHA · Lahore", "whatsapp": "923218422240", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Classes", "items": [{"name": "First session", "price": 2000, "unit": "one time", "qty": 1, "max": 1}, {"name": "Drop-in class", "price": 2500, "unit": "per class", "max": 10}, {"name": "Three a week, monthly", "price": 15000, "unit": "per month", "max": 3}, {"name": "Unlimited, monthly", "price": 22000, "unit": "per month", "max": 3}]}, {"label": "Coaching", "items": [{"name": "8 coached sessions", "price": 32000, "unit": "per pack", "max": 3}, {"name": "12 coached sessions", "price": 45000, "unit": "per pack", "max": 3}, {"name": "Single 1:1 session", "price": 4500, "unit": "per session", "max": 8}]}, {"label": "Extras", "items": [{"name": "Movement assessment", "price": 3000, "unit": "one time", "max": 1}, {"name": "Written home program", "price": 4000, "unit": "per plan", "max": 2}, {"name": "Locker, monthly", "price": 1500, "unit": "per month", "max": 3}]}], "note": "Sample prices for this concept only. Real fees and packages are confirmed by the studio on WhatsApp.", "waIntro": "Assalam o alaikum Convert Fitness Atelier, I'd like to plan this month:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Log it. Lift it. See you soon."}</script>
+
+<script type="application/json" id="qz-config">{"kicker": "06 / Plan the month", "title": "Build your training month", "sub": "Pick a membership, add coaching or extras, and one slide sends the whole plan to the studio on WhatsApp.", "merchant": "Convert Fitness Atelier", "merchantSub": "DHA · Lahore", "whatsapp": "923218422240", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Classes", "items": [{"name": "First session", "price": 2000, "unit": "one time", "qty": 1, "max": 1}, {"name": "Drop-in class", "price": 2500, "unit": "per class", "max": 10}, {"name": "Three a week, monthly", "price": 15000, "unit": "per month", "max": 3}, {"name": "Unlimited, monthly", "price": 22000, "unit": "per month", "max": 3}]}, {"label": "Coaching", "items": [{"name": "8 coached sessions", "price": 32000, "unit": "per pack", "max": 3}, {"name": "12 coached sessions", "price": 45000, "unit": "per pack", "max": 3}, {"name": "Single 1:1 session", "price": 4500, "unit": "per session", "max": 8}]}, {"label": "Extras", "items": [{"name": "Movement assessment", "price": 3000, "unit": "one time", "max": 1}, {"name": "Written home program", "price": 4000, "unit": "per plan", "max": 2}, {"name": "Locker, monthly", "price": 1500, "unit": "per month", "max": 3}]}], "note": "Sample prices for this concept only. Real fees and packages are confirmed by the studio on WhatsApp.", "waIntro": "Assalam o alaikum Convert Fitness Atelier, I'd like to plan this month:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Log it. Lift it. See you soon."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
    - Watermelon UI  "Fluid Tabs" (spring pill + blur pulse) and "Pop Stepper" (number pops, tilts, flashes)

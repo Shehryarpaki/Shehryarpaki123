@@ -127,7 +127,7 @@ body:after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opac
 .rc .r:has(small){padding-bottom:26px}
 .rc .dots{flex:1;border-bottom:2px dotted rgba(20,33,61,.45);transform:translateY(-4px);min-width:16px}
 .rc dd{margin:0;font:500 15px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.rc dd .num{display:inline-block;width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+.rc dd .num{display:inline-block;width:5ch;height:1em;line-height:1;vertical-align:-.159em;contain:strict;text-align:right;font-variant-numeric:tabular-nums}
 .rc-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
 .rc-pics .ph{aspect-ratio:3/4;border-radius:18px}
 .rc-pics .ph:nth-child(even){transform:translateY(22px)}
@@ -523,16 +523,17 @@ footer{background:var(--navy);color:var(--cream);padding:70px 0 30px;overflow:hi
   var fmt=new Intl.NumberFormat('en-US');
   var tickers=[].slice.call(document.querySelectorAll('[data-ticker]'));
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // one shared loop for every ticker, text written at ~30 Hz so a budget phone keeps scrolling smoothly
+  var live=[],ticking=false,lastT=0,flip=false;
+  function loop(now){var dt=Math.min((now-lastT)/1000,1/30);lastT=now;flip=!flip;
+    for(var n=live.length-1;n>=0;n--){var t=live[n];
+      for(var i=0;i<4;i++){var a=-100*(t.x-t.target)-60*t.v;t.v+=a*dt/4;t.x+=t.v*dt/4;}
+      if(Math.abs(t.x-t.target)<=Math.max(.5,t.target*.02)){t.el.textContent=fmt.format(t.target);live.splice(n,1);}
+      else if(flip)t.el.textContent=fmt.format(Math.round(t.x));}
+    if(live.length)requestAnimationFrame(loop);else ticking=false;}
   function run(el,delay){
     var target=+el.dataset.ticker; if(reduce){el.textContent=fmt.format(target);return;}
-    setTimeout(function(){
-      var x=0,v=0,k=100,c=60,m=1,last=performance.now();
-      (function step(now){var dt=Math.min((now-last)/1000,1/30);last=now;
-        for(var i=0;i<4;i++){var a=(-k*(x-target)-c*v)/m;v+=a*dt/4;x+=v*dt/4;}
-        el.textContent=fmt.format(Math.round(x));
-        if(Math.abs(x-target)>Math.max(.5,target*.02))requestAnimationFrame(step);else el.textContent=fmt.format(target);
-      })(last);
-    },delay);
+    setTimeout(function(){live.push({el:el,target:target,x:0,v:0});if(!ticking){ticking=true;lastT=performance.now();requestAnimationFrame(loop);}},delay);
   }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target,(tickers.indexOf(e.target)%6)*90);}});},{threshold:.6});
