@@ -38,7 +38,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .paper :focus-visible{outline-color:var(--ink)}
 /* concrete grain */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.09;mix-blend-mode:overlay;
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.12;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .photo{filter:grayscale(1) contrast(1.06);transition:filter .6s ease}
 
@@ -231,6 +231,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 /* first session + form */
 .first{background:var(--concrete);color:var(--lime)}
 .first>*{position:relative;z-index:1}
+.first-band{margin:calc(-1 * clamp(72px,10vw,150px)) calc(-1 * var(--pad)) clamp(34px,5vw,64px);padding:clamp(72px,10vw,150px) var(--pad) 40px;color:var(--lime);border-bottom:1px solid var(--line)}
+.first-band>*{position:relative;z-index:1}
+.first-band .sec-head{margin-bottom:0}
 .first-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,80px);align-items:start;color:var(--chalk)}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
@@ -500,11 +503,13 @@ fieldset.fld{border:0;padding:0;margin:0}
 </section>
 
 <section data-qz id="plan" class="" style="--qz-bg:#363733;--qz-ink:#ecebe3;--qz-muted:#b5b5ab;--qz-line:rgba(236,235,227,.18);--qz-card:#2c2d2a;--qz-accent:#d4ff3a;--qz-accent-ink:#161714;--qz-paper:#ecebe3;--qz-display:'Big Shoulders Display','Arial Narrow',sans-serif" aria-label="Plan and price your order"></section>
-<section class="sec first" id="first" data-dotgrid data-dot-color="#d4ff3a" aria-labelledby="first-h">
+<section class="sec first" id="first" aria-labelledby="first-h">
+  <div class="first-band" data-dotgrid data-dot-color="#d4ff3a">
   <div class="sec-head">
     <div class="sec-n">Section<b>06</b></div>
     <div><h2 class="h2" id="first-h" style="color:var(--chalk)">First <span class="out">session</span></h2>
     <p class="kick">No contract talk at the door. Come once, train once, then decide.</p></div>
+  </div>
   </div>
   <div class="first-grid">
     <div>
