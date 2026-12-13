@@ -236,7 +236,7 @@ details p{padding:0 0 20px 0;max-width:60ch;color:var(--char-2)}
 
 /* footer */
 .ftr{background:var(--char);color:var(--stone);padding:72px var(--pad) 28px;overflow:hidden}
-.ftr-word{font:850 15.6vw/.8 var(--disp);font-variation-settings:'wdth' 64;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:var(--stone)}
+.ftr-word{font:850 14.4vw/.8 var(--disp);font-variation-settings:'wdth' 64;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:var(--stone)}
 .ftr-word i{font-style:normal;color:var(--blue-l);font-weight:300;font-variation-settings:'wdth' 100}
 .ftr-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;border-top:1px solid rgba(230,226,218,.22);margin-top:40px;padding-top:18px;color:#b9bcc0}
 .ftr-row a{text-decoration:none}.ftr-row a:hover{color:var(--blue-l)}
@@ -267,6 +267,41 @@ details p{padding:0 0 20px 0;max-width:60ch;color:var(--char-2)}
   .step .node{margin:0}
   .two{grid-template-columns:1fr}
   .cmp{aspect-ratio:4/5}
+}
+/* touch-up pass */
+.gnotes{list-style:none;margin-top:36px;max-width:300px;border-top:1px solid var(--char)}
+.gnotes li{display:grid;grid-template-columns:34px 1fr;font:400 12px/1.5 var(--mono);letter-spacing:.02em;color:var(--char-2);padding:10px 0;border-bottom:1px solid var(--line)}
+.gnotes span{color:var(--blue);font-weight:500}
+.mapcard .lbl{left:0;right:0;bottom:0;padding:12px 12px 12px 16px;background:var(--paper);border-top:1px solid var(--char);align-items:center}
+.scope li{transition:padding-left .3s,color .3s}
+.scope li:hover{padding-left:8px;color:var(--blue)}
+.row{transition:background .25s}
+.row:hover .lead{border-bottom-color:var(--blue)}
+.row:hover .p{color:var(--blue)}
+summary{transition:color .25s}
+summary:hover{color:var(--blue)}
+.cmp-knob{transition:transform .25s}
+.cmp:hover .cmp-knob{transform:scale(1.08)}
+/* booking section, squared off to match the drawing set */
+#plan .qz-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--blue)}
+#plan .qz-title{font-weight:850;font-variation-settings:'wdth' 66;text-transform:uppercase;line-height:.88;letter-spacing:-.025em;font-size:clamp(40px,6.2vw,104px);max-width:17ch;text-wrap:balance}
+#plan .qz-sub{font-size:16px;color:var(--char-2)}
+#plan .qz-card,#plan .qz-panel{border-radius:0;border-color:var(--char)}
+#plan .qz-tabs,#plan .qz-pill,#plan .qz-tab,#plan .qz-btn,#plan .qz-val,#plan .qz-print,#plan .qz-slide,#plan .qz-slide-fill,#plan .qz-thumb,#plan .qz-legend i{border-radius:0}
+#plan .qz-slot{border-radius:2px}
+#plan .qz-tab,#plan .qz-print,#plan .qz-totlabel,#plan .qz-ptop p{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+#plan .qz-pill{box-shadow:inset 0 0 0 1px var(--char)}
+#plan .qz-total{font-weight:800;font-variation-settings:'wdth' 75}
+#plan .qz-price,#plan .qz-note{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+#plan .qz-print:hover{background:var(--char);color:var(--paper)}
+@media (max-width:900px){
+  .gnotes{display:none}
+  .where{gap:64px}
+  .two{gap:0}
+  .mapcard{aspect-ratio:1/1}
+  .row .w{font-size:16px;flex:0 0 auto}
+  .row .lead{min-width:8px}
+  .mapcard .lbl .btn{width:100%;justify-content:center}
 }
 </style>
 </head>
@@ -320,16 +355,23 @@ details p{padding:0 0 20px 0;max-width:60ch;color:var(--char-2)}
   <div class="sec-in">
     <div class="sheetno mono"><b>A-002</b><span>Notes to client</span></div>
     <div class="intro-grid">
-      <h2 id="intro-h" class="h2">Drawn<br>first.</h2>
+      <div>
+        <h2 id="intro-h" class="h2">Drawn<br>first.</h2>
+        <ol class="gnotes" aria-label="General notes">
+          <li><span>N1</span>Sizes are measured on site, never guessed.</li>
+          <li><span>N2</span>You sign off the 3D before site work starts.</li>
+          <li><span>N3</span>Moving a line on paper is cheaper than moving a wall.</li>
+        </ol>
+      </div>
       <div>
         <p class="intro-txt" data-fill>A room goes wrong when the decisions are made on site. We make them on paper: where the light switches sit, how the wardrobe meets the ceiling, which way the grain runs on the walnut. You see it in 3D, you sign it off, then we build exactly that.</p>
         <div class="scope">
           <div>
-            <h3>R &mdash; Residential</h3>
+            <h3>R &middot; Residential</h3>
             <ul><li>Lounges &amp; drawing rooms<span>R-1</span></li><li>Bedrooms &amp; dressing<span>R-2</span></li><li>Kitchens<span>R-3</span></li><li>Bathrooms<span>R-4</span></li></ul>
           </div>
           <div>
-            <h3>C &mdash; Commercial</h3>
+            <h3>C &middot; Commercial</h3>
             <ul><li>Offices &amp; studios<span>C-1</span></li><li>Caf&eacute;s &amp; dining<span>C-2</span></li><li>Lobbies &amp; receptions<span>C-3</span></li><li>Retail &amp; showrooms<span>C-4</span></li></ul>
           </div>
         </div>
@@ -417,7 +459,7 @@ details p{padding:0 0 20px 0;max-width:60ch;color:var(--char-2)}
         <div class="drawing" aria-hidden="true"><canvas></canvas></div>
         <span class="cmp-tag l mono">Drawing</span><span class="cmp-tag r mono">Built</span>
         <input type="range" min="0" max="100" value="50" aria-label="Compare drawing and built room">
-        <div class="cmp-bar"><div class="cmp-knob">&harr;</div></div>
+        <div class="cmp-bar"><div class="cmp-knob"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
       </div>
     </div>
   </div>
@@ -523,7 +565,7 @@ details p{padding:0 0 20px 0;max-width:60ch;color:var(--char-2)}
     </div>
     <div>
       <div class="sheetno mono"><b>A-800</b><span>Questions</span></div>
-      <details><summary><span>Can I see the room before anything is built?</span></summary><p>Yes. 3D is step three, before any work starts on site. You see the room, ask for changes, and only then sign off.</p></details>
+      <details open><summary><span>Can I see the room before anything is built?</span></summary><p>Yes. 3D is step three, before any work starts on site. You see the room, ask for changes, and only then sign off.</p></details>
       <details><summary><span>Do you take commercial work?</span></summary><p>Yes, residential and commercial: homes, offices, caf&eacute;s and other workplaces. Tell us the size and what the space needs to do.</p></details>
       <details><summary><span>How do I start?</span></summary><p>Send the brief form above or message 0300 1999967 on WhatsApp with a few photos of the space and a rough size. We will set up the site visit.</p></details>
       <details><summary><span>What decides the final price?</span></summary><p>The covered area, how much is being changed, and the materials you pick. The fees on this page are samples; the real quote comes after the site visit.</p></details>

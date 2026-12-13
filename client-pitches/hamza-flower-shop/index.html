@@ -54,7 +54,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opac
 .badge{position:absolute;z-index:5;left:calc(50% + min(15.5vw,230px) - 62px);top:calc(13vh + 52px);width:124px;height:124px;border-radius:50%;background:var(--rose-l);color:var(--leaf);display:grid;place-items:center}
 .badge .dot{width:12px;height:12px;border-radius:50%;background:var(--leaf)}
 /* 21st.dev / Magic UI: spinning-text styles */
-.spin-text{position:absolute;inset:0;animation:spinT 22s linear infinite;font:600 10.5px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase}
+.spin-text{position:absolute;inset:0;will-change:transform;animation:spinT 22s linear infinite;font:600 10.5px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase}
 .spin-text span{position:absolute;top:50%;left:50%;display:inline-block;transform-origin:center;transform:translate(-50%,-50%) rotate(calc(360deg / var(--total) * var(--index))) translateY(calc(var(--radius) * -1ch))}
 @keyframes spinT{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin-text{animation:none}}
@@ -500,6 +500,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
     var txt=el.getAttribute('data-spintext'),letters=txt.split('');letters.push(' ');
     el.style.setProperty('--total',letters.length);el.style.setProperty('--radius',el.dataset.radius||5);
     letters.forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch;s.style.setProperty('--index',i);el.appendChild(s);});
+    new IntersectionObserver(function(es){el.style.animationPlayState=es[0].isIntersecting?'running':'paused';}).observe(el.parentNode);
   });
   /* botanical line drawings draw in on view */
   var draws=document.querySelectorAll('.draw');

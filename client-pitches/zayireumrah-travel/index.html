@@ -47,7 +47,7 @@ a{color:inherit}
 .nav a.l{font:400 14px/1 var(--sans);letter-spacing:.04em;text-decoration:none;position:relative;padding:6px 0}
 .nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 14px/1 var(--sans);letter-spacing:.06em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:500 14px/1 var(--sans);letter-spacing:.06em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .btn-gold{background:var(--gold);color:#221905}
 .btn-gold:hover{background:var(--sand)}
 .btn-ghost{border-color:var(--line-d);color:var(--sand)}
@@ -207,7 +207,7 @@ a{color:inherit}
   .card h3{font-size:46px;margin-top:10px}
   .card .lede{margin:4px 0 10px;font-size:14px}
   .rate{font-size:14px}.rate li{padding:5px 0}
-  .from b{font-size:32px}
+  .from b{font-size:32px}.from b em{display:block;margin-top:4px;font-size:13px}
   .from{padding-top:12px}
   .from .btn{min-height:42px;padding:0 16px;font-size:13px}
 }
