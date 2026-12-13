@@ -647,7 +647,7 @@ document.querySelectorAll('[data-spin-text]').forEach(function(el){
     if(!ok){var b=f.querySelector('.bad input,.bad select')||f.querySelector('#fnset');if(b&&b.focus)b.focus();return;}
     var msg='Assalam o alaikum naQsh Production! I would like to check dates.\n\nName: '+name+'\nPhone: '+phone+'\nFunctions: '+fns.join(', ')+'\nFirst function: '+d.value+'\nCoverage: '+E['cov'].value+(E['venue'].value.trim()?'\nVenue: '+E['venue'].value.trim():'')+(E['msg'].value.trim()?'\nNotes: '+E['msg'].value.trim():'');
     var url='https://wa.me/923214480066?text='+encodeURIComponent(msg);
-    document.getElementById('waLink').href=url; f.classList.add('done'); window.__waURL=url;
+    document.getElementById('waLink').href=url; f.classList.add('done'); window.__waURL=url; f.scrollIntoView({block:'center'});
     window.open(url,'_blank','noopener');
   });
 })();

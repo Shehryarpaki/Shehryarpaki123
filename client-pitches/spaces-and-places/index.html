@@ -135,6 +135,8 @@ a{color:inherit}
 /* zoom */
 .zoomsec{background:var(--char)}
 .mk-zoom-frame img{object-position:50% 60%}
+.zoomsec .mk-zoom-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,21,23,.78) 100%);pointer-events:none}
+@media (max-width:900px){.mk-zoom-frame img{object-position:22% 60%}}
 .mk-zoom-in{left:var(--pad);bottom:8vh;max-width:min(720px,88vw);color:#fff}
 .mk-zoom-in .h2{font-size:clamp(44px,6.4vw,110px);text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .mk-zoom-in .mono{display:inline-block;background:var(--blue);color:#fff;padding:6px 9px;margin-bottom:16px}
