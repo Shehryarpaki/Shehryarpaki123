@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec first\" id=\"first\"","_style":"--qz-bg:#363733;--qz-ink:#ecebe3;--qz-muted:#b5b5ab;--qz-line:rgba(236,235,227,.18);--qz-card:#2c2d2a;--qz-accent:#d4ff3a;--qz-accent-ink:#161714;--qz-paper:#ecebe3;--qz-display:'Big Shoulders Display','Arial Narrow',sans-serif",
+"kicker":"05½ / Plan the month","title":"Build your training month","sub":"Pick a membership, add coaching or extras, and one slide sends the whole plan to the studio on WhatsApp.",
+"merchant":"Convert Fitness Atelier","merchantSub":"DHA · Lahore","whatsapp":"923218422240","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Classes","items":[{"name":"First session","price":2000,"unit":"one time","qty":1,"max":1},{"name":"Drop-in class","price":2500,"unit":"per class","max":10},{"name":"Three a week, monthly","price":15000,"unit":"per month","max":3},{"name":"Unlimited, monthly","price":22000,"unit":"per month","max":3}]},
+ {"label":"Coaching","items":[{"name":"8 coached sessions","price":32000,"unit":"per pack","max":3},{"name":"12 coached sessions","price":45000,"unit":"per pack","max":3},{"name":"Single 1:1 session","price":4500,"unit":"per session","max":8}]},
+ {"label":"Extras","items":[{"name":"Movement assessment","price":3000,"unit":"one time","max":1},{"name":"Written home program","price":4000,"unit":"per plan","max":2},{"name":"Locker, monthly","price":1500,"unit":"per month","max":3}]}
+],
+"note":"Sample prices for this concept only. Real fees and packages are confirmed by the studio on WhatsApp.",
+"waIntro":"Assalam o alaikum Convert Fitness Atelier, I'd like to plan this month:","slideLabel":"Slide to send on WhatsApp","thanks":"Log it. Lift it. See you soon."}

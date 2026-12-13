@@ -1,0 +1,10 @@
+{"_before":"<section class=\"contact\" id=\"contact\"","_style":"--qz-bg:#E7DBC1;--qz-ink:#12162A;--qz-muted:#5D5446;--qz-line:rgba(122,87,24,.35);--qz-card:#F6EFDF;--qz-accent:#8C3B22;--qz-accent-ink:#FBF4E6;--qz-paper:#FBF6EA;--qz-display:'Gloock',Georgia,serif",
+"kicker":"Plan the coverage","title":"Price your wedding, function by function","sub":"Pick the functions and what you want shot, see what it comes to, then send the plan to naQsh on WhatsApp.",
+"merchant":"naQsh Production","merchantSub":"Weddings · Lahore","whatsapp":"923214480066","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Photo","items":[{"name":"Mehndi photos","price":85000,"unit":"per function","qty":1,"min":0,"max":4},{"name":"Barat photos","price":95000,"unit":"per function","qty":1,"min":0,"max":4},{"name":"Nikkah photos","price":55000,"unit":"per function","min":0,"max":4},{"name":"Walima photos","price":85000,"unit":"per function","min":0,"max":4}]},
+ {"label":"Film","items":[{"name":"Highlight film","price":95000,"unit":"per function","min":0,"max":4},{"name":"Full ceremony edit","price":60000,"unit":"per function","min":0,"max":4},{"name":"Instagram teaser reel","price":20000,"unit":"per reel","min":0,"max":4}]},
+ {"label":"Album & extras","items":[{"name":"Printed album, 40 pages","price":35000,"unit":"per album","qty":1,"min":0,"max":3},{"name":"Parents' mini album","price":15000,"unit":"per album","min":0,"max":4},{"name":"Pre-wedding shoot","price":45000,"unit":"per shoot","min":0,"max":2},{"name":"Extra hour of coverage","price":12000,"unit":"per hour","min":0,"max":6}]}
+],
+"note":"Sample prices for this concept. naQsh confirms your real quote on WhatsApp.",
+"thanks":"Shukriya! See you on the day"}

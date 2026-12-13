@@ -1,0 +1,10 @@
+{"_before":"<section class=\"visit\" id=\"visit\"","_style":"--qz-bg:#faf6ee;--qz-ink:#1c1a15;--qz-muted:#5b5547;--qz-line:rgba(28,26,21,.16);--qz-card:#efe6d5;--qz-accent:#0b2e23;--qz-accent-ink:#f4eee2;--qz-paper:#fffdf8;--qz-display:'Prata',Didot,Georgia,serif",
+"kicker":"Plan the wardrobe","title":"Price every function before you visit","sub":"Pick a dress for each function, see roughly where the total lands, then send the list to the boutique on WhatsApp before your consult.",
+"merchant":"Fashion Boutique","merchantSub":"Gulberg III · Lahore","whatsapp":"923086787567","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Bridal","items":[{"name":"Barat lehenga","price":250000,"unit":"per outfit","qty":1,"max":2},{"name":"Walima look","price":200000,"unit":"per outfit","max":2},{"name":"Nikah look","price":160000,"unit":"per outfit","max":2}]},
+ {"label":"Formal","items":[{"name":"Mehndi outfit","price":65000,"unit":"per outfit","qty":1,"max":6},{"name":"Dholki formal","price":32000,"unit":"per outfit","max":6},{"name":"Mother of the bride","price":55000,"unit":"per outfit","max":4},{"name":"Engagement formal","price":45000,"unit":"per outfit","max":4}]},
+ {"label":"Finishing","items":[{"name":"Extra dupatta","price":12000,"unit":"per piece","max":6},{"name":"Full lining & sleeves","price":6000,"unit":"per outfit","max":6},{"name":"Alterations","price":3500,"unit":"per outfit","max":10}]}
+],
+"note":"Sample prices for this concept, not the boutique's rates. The final quote comes on WhatsApp after your consult.",
+"slideLabel":"Slide to send to the boutique","thanks":"Shukriya! See you in Gulberg III"}

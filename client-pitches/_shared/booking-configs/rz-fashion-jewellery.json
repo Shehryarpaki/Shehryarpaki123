@@ -1,0 +1,10 @@
+{"_before":"<section class=\"visit\" id=\"visit\"","_style":"--qz-bg:#16110e;--qz-ink:#efe8dc;--qz-muted:#a69a87;--qz-line:rgba(212,178,106,.28);--qz-card:#1f1813;--qz-accent:#d4b26a;--qz-accent-ink:#0d0b0a;--qz-paper:#f4eee3;--qz-display:'Bodoni Moda',Didot,Georgia,serif",
+"kicker":"04 · Build a shop order","title":"Fill a tray, see the total","sub":"Pick dozens for your shop or pieces for yourself, watch the total add up, then send the whole list to us on WhatsApp.",
+"merchant":"Rz Fashion Jewellery","merchantSub":"Shah Alam Market · Lahore","whatsapp":"923706578390","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Earrings","items":[{"name":"Jhumkas, gold-tone","price":2800,"unit":"per dozen","qty":2,"step":1,"min":0,"max":50},{"name":"Hoops & studs","price":2000,"unit":"per dozen","qty":1,"step":1,"min":0,"max":50},{"name":"Pearl-finish drops","price":3000,"unit":"per dozen","step":1,"min":0,"max":50}]},
+ {"label":"Rings & bangles","items":[{"name":"Fashion rings","price":2400,"unit":"per dozen","qty":1,"step":1,"min":0,"max":50},{"name":"Bangles, sets of six","price":4800,"unit":"per dozen sets","step":1,"min":0,"max":30},{"name":"Statement ring stacks","price":9600,"unit":"per dozen sets","step":1,"min":0,"max":20}]},
+ {"label":"Sets & chains","items":[{"name":"Layered chains","price":6800,"unit":"per dozen","step":1,"min":0,"max":30},{"name":"Tikka & earring sets","price":7200,"unit":"per dozen","step":1,"min":0,"max":30},{"name":"Bridal set","price":3500,"unit":"per set","step":1,"min":0,"max":20}]}
+],
+"note":"Sample prices for this concept. Minimum order: ask us. Real rates and photos come on WhatsApp.",
+"waIntro":"Assalam-o-alaikum Rz Fashion Jewellery, I'd like a quote for this order:","slideLabel":"Slide to send on WhatsApp","thanks":"Shukriya! Send this on WhatsApp"}
