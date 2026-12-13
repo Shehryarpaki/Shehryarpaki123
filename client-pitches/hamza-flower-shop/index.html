@@ -20,7 +20,8 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--petal);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}a{color:inherit}
-:focus-visible{outline:2px solid var(--rose-l);outline-offset:3px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.hdr :focus-visible,.hero :focus-visible,.events :focus-visible,footer :focus-visible,.scard:nth-child(3) :focus-visible,.ribbon :focus-visible{outline-color:var(--rose-l)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .wrap{width:min(1280px,92vw);margin:0 auto}
@@ -29,7 +30,8 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opac
 
 /* ribbon + header */
 .ribbon{background:var(--rose);color:#fff;text-align:center;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:8px 12px}
-.hdr{position:sticky;top:0;z-index:40;background:var(--leaf);color:var(--cream);border-bottom:1px solid var(--line-d)}
+/* alpha .996 on purpose: a fully opaque sticky bar over the WebGL hero canvas makes Chromium's software compositor drop canvas tiles while scrolling */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(20,41,28,.996);color:var(--cream);border-bottom:1px solid var(--line-d)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
 .wm{display:flex;align-items:baseline;gap:10px;text-decoration:none}
 .wm b{font:600 28px/1 var(--display);letter-spacing:-.01em}
@@ -45,22 +47,22 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opac
 
 /* HERO */
 .hero{position:relative;background:var(--leaf);color:var(--cream);min-height:calc(100svh - 92px);overflow:hidden;padding:26px 0 0}
-.hero-meta{display:flex;justify-content:space-between;gap:20px;width:min(1380px,95vw);margin:0 auto;color:rgba(244,236,223,.78);position:relative;z-index:4}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;width:min(1280px,92vw);margin:0 auto;color:rgba(244,236,223,.78);position:relative;z-index:4}
 .hero-word{position:absolute;left:0;right:0;top:6.4vh;text-align:center;font:400 21.5vw/.8 var(--display);font-variation-settings:"opsz" 96;letter-spacing:-.045em;margin:0;white-space:nowrap;pointer-events:none}
 .hero-word.back{z-index:1;color:var(--cream)}
 .hero-word.front{z-index:3;color:transparent;-webkit-text-stroke:1.4px rgba(251,246,238,.95)}
 .arch{position:relative;z-index:2;width:min(31vw,460px);height:min(73vh,720px);margin:13vh auto 0;border-radius:999px 999px 0 0;overflow:hidden;background:#3a2a2c}
 .arch img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;z-index:5;left:calc(50% + min(15.5vw,230px) - 62px);top:calc(13vh + 52px);width:124px;height:124px;border-radius:50%;background:var(--rose-l);color:var(--leaf);display:grid;place-items:center}
+.badge{position:absolute;z-index:5;left:calc(50% + min(15.5vw,230px) - 62px);top:calc(13vh + min(73vh,720px) * .46);width:124px;height:124px;border-radius:50%;background:var(--rose-l);color:var(--leaf);display:grid;place-items:center}
 .badge .dot{width:12px;height:12px;border-radius:50%;background:var(--leaf)}
 /* 21st.dev / Magic UI: spinning-text styles */
 .spin-text{position:absolute;inset:0;will-change:transform;animation:spinT 22s linear infinite;font:600 10.5px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase}
 .spin-text span{position:absolute;top:50%;left:50%;display:inline-block;transform-origin:center;transform:translate(-50%,-50%) rotate(calc(360deg / var(--total) * var(--index))) translateY(calc(var(--radius) * -1ch))}
 @keyframes spinT{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin-text{animation:none}}
-.hero-low{position:absolute;z-index:4;left:0;right:0;bottom:34px;width:min(1380px,95vw);margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;pointer-events:none}
+.hero-low{position:absolute;z-index:4;left:0;right:0;bottom:34px;width:min(1280px,92vw);margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;pointer-events:none}
 .hero-low>*{pointer-events:auto}
-.hero-intro{max-width:330px}
+.hero-intro{max-width:300px}
 .hero-intro p{margin:0 0 20px;font-size:17px;line-height:1.55;color:rgba(244,236,223,.92)}
 .hero-intro .ctas{display:flex;gap:10px;flex-wrap:wrap}
 .hero-idx{list-style:none;margin:0;padding:0;min-width:250px}
@@ -87,7 +89,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opac
 /* BUILD (stack) */
 .build{background:var(--cream)}
 .stack{display:flex;flex-direction:column;gap:30px}
-.scard{position:sticky;top:88px;display:grid;grid-template-columns:1fr 1.1fr;min-height:min(78vh,640px);background:var(--petal);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.scard{position:sticky;top:88px;display:grid;grid-template-columns:1fr 1.1fr;min-height:min(78vh,640px);background:var(--petal);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .scard:nth-child(2){top:104px;background:#FBF1EF}
 .scard:nth-child(3){top:120px;background:var(--leaf);color:var(--cream);border-color:var(--line-d)}
 .scard figure{margin:0;position:relative;overflow:hidden}
@@ -97,10 +99,10 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opac
 .scard .num{font:400 clamp(70px,9vw,130px)/.8 var(--display);color:var(--rose);letter-spacing:-.04em}
 .scard:nth-child(3) .num{color:var(--rose-l)}
 .scard h3{font:500 clamp(30px,3.4vw,46px)/1.05 var(--display);margin:22px 0 12px;letter-spacing:-.01em}
-.scard p{margin:0 0 18px;max-width:440px;color:var(--muted)}
+.scard p{margin:0 0 18px;max-width:460px;font-size:clamp(17px,1.35vw,19px);color:var(--muted)}
 .scard:nth-child(3) p{color:rgba(244,236,223,.82)}
 .opts{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.opts li{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
+.opts li{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;line-height:1.3}
 /* card writer */
 .cardw{margin-top:auto;display:grid;gap:14px}
 .cardw label{color:var(--rose-l)}
@@ -222,7 +224,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
   .wm b{font-size:24px}.wm span{display:none}
   .btn{padding:12px 16px}
   .hero{min-height:auto;padding:16px 0 30px}
-  .ribbon{font-size:10.5px}
+  .ribbon{font-size:10px;letter-spacing:.01em;padding:8px 6px}
   .hero-meta{font-size:10px}.hero-meta .hide-m,.hero-meta span:last-child{display:none}
   .hero-word{font-size:31vw;top:52px;letter-spacing:-.05em}
   .arch{width:76vw;height:min(112vw,60svh);margin-top:calc(31vw * .62)}
@@ -297,7 +299,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
 </section>
 
 <div class="strip" data-marquee="38" aria-hidden="true">
-  <div><div class="it">Desi gulab <i>/</i> Motia gajray <i>/</i> Tulips <i>/</i> Peonies <i>/</i> Rajnigandha <i>/</i> Lilies <i>/</i> Gul-e-daudi <i>/</i> Orchids <i>/</i> Pattiyan for the baraat <i>/</i></div><div class="it">Desi gulab <i>/</i> Motia gajray <i>/</i> Tulips <i>/</i> Peonies <i>/</i> Rajnigandha <i>/</i> Lilies <i>/</i> Gul-e-daudi <i>/</i> Orchids <i>/</i> Pattiyan for the baraat <i>/</i></div></div>
+  <div><div class="it">Desi gulab <i>/</i> Motia gajray <i>/</i> Tulips <i>/</i> Peonies <i>/</i> Genda larriyan <i>/</i> Lilies <i>/</i> Gul-e-daudi <i>/</i> Orchids <i>/</i> Pattiyan for the baraat <i>/</i></div><div class="it">Desi gulab <i>/</i> Motia gajray <i>/</i> Tulips <i>/</i> Peonies <i>/</i> Genda larriyan <i>/</i> Lilies <i>/</i> Gul-e-daudi <i>/</i> Orchids <i>/</i> Pattiyan for the baraat <i>/</i></div></div>
 </div>
 
 <section class="sec build" id="build">
@@ -357,7 +359,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
           <li data-img="https://images.pexels.com/photos/2879813/pexels-photo-2879813.jpeg?auto=compress&cs=tinysrgb&w=700"><span class="n">A1</span><span><b>Desi gulab</b><small>Red and pink roses, by the stem or the bunch</small></span><span class="tag">Fresh</span></li>
           <li data-img="https://images.pexels.com/photos/2879823/pexels-photo-2879823.jpeg?auto=compress&cs=tinysrgb&w=700"><span class="n">A2</span><span><b>Motia &amp; gajray</b><small>Jasmine strings for mehndi, nikah and wrists</small></span><span class="tag">Fresh</span></li>
           <li data-img="https://images.pexels.com/photos/2879827/pexels-photo-2879827.jpeg?auto=compress&cs=tinysrgb&w=700"><span class="n">A3</span><span><b>Pattiyan</b><small>Loose rose petals, by the kilo, for the baraat</small></span><span class="tag">Fresh</span></li>
-          <li><span class="n">A4</span><span><b>Rajnigandha</b><small>Tuberose stems for tall vases and stages</small></span><span class="tag">Fresh</span></li>
+          <li><span class="n">A4</span><span><b>Genda</b><small>Marigold larriyan for mehndi stages and doorways</small></span><span class="tag">Fresh</span></li>
         </ul>
       </div>
       <div class="col">
@@ -371,7 +373,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
         </ul>
       </div>
     </div>
-    <p class="hint mono">Hover a flower to see it &middot; tap on phone</p>
+    <p class="hint mono">Hover a flower to see it &middot; tap on phone &middot; ask us for the rest</p>
 
     <div class="rate">
       <div class="pix" data-pixel><img src="https://images.pexels.com/photos/2879817/pexels-photo-2879817.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1333" loading="lazy" crossorigin="anonymous" alt="Peach roses and white lisianthus lying in early morning light and leaf shadows"></div>
@@ -413,7 +415,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
     </div>
     <div class="ev-grid">
       <div class="ev-a">
-        <figure><img data-clip src="https://images.pexels.com/photos/2879825/pexels-photo-2879825.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1333" loading="lazy" alt="A white bridal bouquet of stock, peonies and roses resting on a patterned chair"><figcaption class="mono">Fig. 1 &mdash; bridal bouquet, white on white</figcaption></figure>
+        <figure><img data-clip src="https://images.pexels.com/photos/2879825/pexels-photo-2879825.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1333" loading="lazy" alt="A white bridal bouquet of stock, peonies and roses resting on a patterned chair"><figcaption class="mono">Fig. 1 / bridal bouquet, white on white</figcaption></figure>
         <ul class="ev-list">
           <li><span class="mono">01</span><div><b>Stage &amp; backdrop</b><span>Flower walls and stage fronts for baraat and walima.</span></div></li>
           <li><span class="mono">02</span><div><b>Entry &amp; walkway</b><span>Arches, pillars and a petal path for the walk in.</span></div></li>
@@ -422,7 +424,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
         </ul>
       </div>
       <div class="ev-b">
-        <figure><img data-clip src="https://images.pexels.com/photos/6913155/pexels-photo-6913155.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1500" loading="lazy" alt="Hands arranging white roses and pink carnations in a woven basket"><figcaption class="mono">Fig. 2 &mdash; basket for a dawat table</figcaption></figure>
+        <figure><img data-clip src="https://images.pexels.com/photos/6913155/pexels-photo-6913155.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1500" loading="lazy" alt="Hands arranging white roses and pink carnations in a woven basket"><figcaption class="mono">Fig. 2 / basket for a dawat table</figcaption></figure>
       </div>
     </div>
   </div>
@@ -451,7 +453,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
           <div class="r"><dt>Phone</dt><dd><a href="tel:+923084657755">0308 4657755</a></dd></div>
           <div class="r"><dt>WhatsApp</dt><dd><a href="https://wa.me/923084657755" target="_blank" rel="noopener">+92 308 4657755</a></dd></div>
           <div class="r"><dt>Email</dt><dd><a href="mailto:hamzaashraf700@gmail.com">hamzaashraf700@gmail.com</a></dd></div>
-          <div class="r"><dt>Timings</dt><dd>Message before you come for big orders</dd></div>
+          <div class="r"><dt>Big orders</dt><dd>Message a day ahead so the stems are waiting when you arrive</dd></div>
         </dl>
         <div class="map">
           <a class="btn btn-leaf" href="https://www.google.com/maps/search/?api=1&query=Hamza+Flower+Shop+Liberty+Market+Jamia+Masjid+Gulberg+Lahore" target="_blank" rel="noopener">Get directions</a>
@@ -467,7 +469,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
     <div><div class="kick mono">Questions</div><h2 class="h2" data-split>Before you order.</h2></div>
     <div>
       <details><summary>Can I order on WhatsApp and pick up from Liberty?</summary><p>Yes. Send what you want on 0308 4657755 and we'll tell you when it's ready at the stall near Jamia Masjid.</p></details>
-      <details><summary>What's the difference between fresh and imported?</summary><p>Fresh local flowers (roses, motia, rajnigandha) are what Lahore grows; they smell beautiful and cost less. Imported stems like tulips and peonies travel to reach us, so there are fewer of them. Ask what's in.</p></details>
+      <details><summary>What's the difference between fresh and imported?</summary><p>Fresh local flowers (roses, motia, genda) are what Lahore grows; they smell beautiful and cost less. Imported stems like tulips and peonies travel to reach us, so there are fewer of them. Ask what's in.</p></details>
       <details><summary>Do you do flowers for weddings and events?</summary><p>Yes, catering and event flowers: stages, entries, tables and nikah setups. Send the date, venue and colours on WhatsApp and we'll plan it with you.</p></details>
       <details><summary>How early should I book event flowers?</summary><p>As early as you can, especially in wedding season and if you want imported flowers. We'll confirm on WhatsApp.</p></details>
       <details><summary>Are the prices on this page real?</summary><p>No, they're sample prices for this concept. The final quote always comes from the shop.</p></details>
