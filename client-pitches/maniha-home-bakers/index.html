@@ -138,7 +138,7 @@ nav.links a:hover::after,.uline:hover::after{transform:scaleX(1);transform-origi
 .steps-head h2{font:400 clamp(48px,6.6vw,110px)/.9 var(--serif);letter-spacing:-.035em;margin:0}
 .steps-head p{margin:0;max-width:30em;color:var(--cocoa2)}
 .stack{display:flex;flex-direction:column;gap:28px;padding-bottom:20px}
-.step{position:sticky;top:96px;background:var(--paper);border:1.5px solid var(--cocoa);min-height:min(68vh,560px);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform-origin:50% 0}
+.step{position:sticky;top:96px;background:var(--paper);border:1.5px solid var(--cocoa);min-height:min(68vh,560px);display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;transform-origin:50% 0;will-change:transform}
 .step .shade{position:absolute;inset:0;background:#2a1810;opacity:0;pointer-events:none;z-index:3}
 .step:nth-child(2){top:112px}.step:nth-child(3){top:128px}.step:nth-child(4){top:144px}
 .step .txt{padding:clamp(24px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 34px;background-position:0 20px}
