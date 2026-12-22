@@ -275,6 +275,13 @@ details p{margin:0 0 20px;color:var(--ink2);max-width:640px}
 /* booking slider shimmer repaints text every frame: run it only while the section is on screen */
 [data-qz]:not(.qz-live) .qz-slide-label{animation-play-state:paused}
 
+/* perf pass 2 (touch): no idle layers */
+.mk-touch .mk-w,.mk-touch .mk-c{will-change:auto}
+.mk-touch [data-tilt]{transform-style:flat}
+.mk-light .mk-trail-img{display:none}
+.mk-touch .mk-trail-img{will-change:auto}
+.mk-touch .off .bulb,.mk-touch .off .str,.mk-touch .off .arch-sway{animation-name:none}
+
 /* touch-up pass */
 @media (min-width:901px){.h1{top:clamp(150px,21vh,230px)}.hero-sub{bottom:clamp(56px,8vh,96px)}}
 .hero .mk-trail-img{z-index:2!important}
@@ -797,7 +804,7 @@ summary:hover{color:var(--mag)}
   w.MK={light:light,lowEnd:lowEnd,reduce:reduce,coarse:coarse};
   if(!w.gsap||reduce){H.classList.add('mk-static');return;}
   gsap.registerPlugin(ScrollTrigger); if(w.SplitText) gsap.registerPlugin(SplitText);
-  gsap.config({force3D:true}); gsap.ticker.lagSmoothing(500,33);
+  gsap.config({force3D:coarse?'auto':true}); gsap.ticker.lagSmoothing(500,33);
   if(coarse) ScrollTrigger.config({ignoreMobileResize:true});
   var dur=light?.6:.9, ease='power3.out', heavy=[];
 
@@ -825,7 +832,7 @@ summary:hover{color:var(--mag)}
   }
 
   d.querySelectorAll('[data-split]').forEach(function(el){
-    if(!w.SplitText){gsap.from(el,{y:30,opacity:0,duration:dur,ease:ease});return;}
+    if(!w.SplitText||coarse){gsap.from(el,{y:30,opacity:0,duration:dur,ease:ease});return;}
     var chars=el.dataset.split==='chars';
     var s=new SplitText(el,{type:chars?'words,chars':'words',wordsClass:'mk-w',charsClass:'mk-c',mask:chars?'chars':'words'});
     var inHero=el.getBoundingClientRect().top<w.innerHeight;
@@ -932,7 +939,7 @@ summary:hover{color:var(--mag)}
     var on=false,t=0,auto=coarse;
     ScrollTrigger.create({trigger:area,start:'top 80%',end:'bottom 20%',onToggle:function(s){on=s.isActive;}});
     if(!coarse) area.addEventListener('pointerenter',function(){auto=false;});
-    setInterval(function(){if(!on||!auto||light)return;t+=.55;var r=area.getBoundingClientRect();drop(r.width*(.5+.32*Math.cos(t)),r.height*(.5+.28*Math.sin(t*1.3)));},440);
+    setInterval(function(){if(!on||!auto||light)return;t+=.55;var r=area.getBoundingClientRect();drop(r.width*(.5+.32*Math.cos(t)),r.height*(.5+.28*Math.sin(t*1.3)));},coarse?1200:440);
     if(!coarse) auto=true;
   });
 

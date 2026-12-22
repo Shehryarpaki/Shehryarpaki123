@@ -284,6 +284,9 @@ html .mk-w,html .mk-c{will-change:auto}
 .band>.cr-marq{animation:crMarq var(--marq,34s) linear infinite}
 @keyframes crMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.band>.cr-marq{animation:none}}
+.cr-fill .cr-ln{animation:crFill linear both;animation-timeline:view();animation-range:cover 24% cover 42%}
+@keyframes crFill{from{opacity:.18}to{opacity:1}}
+.why{overflow:clip}/* clip, not hidden: a hidden section would become the lines' scroll timeline and freeze the fill */
 @media (prefers-reduced-motion:reduce){#plan .qz-slide-label::after{display:none}}
 /* legibility: an oat cut-out edge lets dark headline type read where it crosses the loaf photo */
 .hero h1{paint-order:stroke fill;-webkit-text-stroke:.075em var(--oat)}
@@ -649,6 +652,14 @@ summary:hover{color:var(--amber-d)}
         s.kill();a.kill();gsap.set(w,{opacity:1});
         gsap.fromTo(w,{yPercent:110},{yPercent:0,duration:.99,ease:'power4.out',stagger:d.documentElement.classList.contains('mk-light')?.03:.06,force3D:false,
           scrollTrigger:{trigger:el,start:'top 85%',once:true}});});}}
+  /* Phones: the scrubbed word fill re-rendered ~90 word opacities from JS on every scroll frame (each faded word its own
+     compositing effect to re-layerize and repaint). On touch, where scroll-driven CSS animations exist, the paragraph is split
+     into lines instead and each line deepens from faint to full ink as it rises through the view, run by the compositor. */
+  function lineFill(){if(!window.ScrollTrigger||!window.SplitText||!d.documentElement.classList.contains('mk-touch')||!(window.CSS&&CSS.supports('animation-timeline','view()')))return;
+    ScrollTrigger.getAll().forEach(function(s){var a=s.animation,el=s.trigger;if(!s.vars.scrub||!a||!el||!el.hasAttribute('data-fill'))return;
+      s.kill();a.kill();var sp=new SplitText(el,{type:'lines',linesClass:'cr-ln'}),wd=innerWidth;el.classList.add('cr-fill');
+      addEventListener('resize',function(){if(innerWidth===wd)return;wd=innerWidth;sp.revert();sp=new SplitText(el,{type:'lines',linesClass:'cr-ln'});});});}
+  addEventListener('load',function(){setTimeout(lineFill,30);});
   if(d.readyState==='complete')setTimeout(pauseOffscreen,50);else addEventListener('load',function(){setTimeout(pauseOffscreen,50);});
   /* Pre-order form */
   var f=d.getElementById('orderForm'), area=d.getElementById('areaFld');
@@ -1086,7 +1097,6 @@ summary:hover{color:var(--amber-d)}
   });
 })();
 </script>
-
 
 <script type="application/json" id="qz-config">{"kicker": "04½ · The bread board", "title": "Plan the week's bread", "sub": "Add loaves for the bake day, see where the money goes, and slide to send the whole list on WhatsApp.", "merchant": "Crumbs The Bakers", "merchantSub": "Johar Town · Lahore", "whatsapp": "923314466695", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Loaves", "items": [{"name": "Classic country loaf", "price": 1100, "unit": "per loaf", "qty": 1}, {"name": "Whole wheat", "price": 1200, "unit": "per loaf"}, {"name": "Seeded", "price": 1350, "unit": "per loaf"}, {"name": "Sandwich loaf", "price": 950, "unit": "per loaf"}]}, {"label": "Baguette & focaccia", "items": [{"name": "Sourdough baguette", "price": 600, "unit": "each", "qty": 1}, {"name": "Focaccia, half tray", "price": 1000, "unit": "per tray"}, {"name": "Focaccia, full tray", "price": 1800, "unit": "per tray"}]}, {"label": "Extras", "items": [{"name": "Slicing", "price": 100, "unit": "per loaf"}, {"name": "Cotton bread bag", "price": 450, "unit": "each"}, {"name": "Delivery in Lahore", "price": 350, "unit": "approx.", "max": 1}]}], "note": "Sample prices for this concept. Bake days and the final total are confirmed on WhatsApp.", "thanks": "Thank you. Fresh on bake day."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====

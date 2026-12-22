@@ -52,6 +52,16 @@ labelled as such on the page.
 | Iris Salon & Spa | Email irissalonspa1@gmail.com + WhatsApp 0301 8467799 | Emailed Dec 22 |
 | Spaces & Places | Email spacesandplaces321@gmail.com + WhatsApp 0300 1999967 | Emailed Dec 22 |
 | naQsh Production | Email naqsh.productions.inc@gmail.com + WhatsApp 0321 4480066 | Emailed Dec 22 |
+| Noor Boutique | WhatsApp 0316 4382905 | Not contacted yet (call/WhatsApp) |
+| Stitch n Fit | WhatsApp 0309 3333763 | Not contacted yet (call/WhatsApp) |
+| Carpenter Service in Lahore | WhatsApp 0326 2972771 + email lahorecarpenterhomeservice@gmail.com | Not contacted yet (call/WhatsApp) |
+| Dr. Manav Iqbal Physiotherapist | WhatsApp 0321 8827638 | Not contacted yet (call/WhatsApp) |
+| Elite UV Printing, Laser Cutting & Engraving | WhatsApp 0333 4934643 | Not contacted yet (call/WhatsApp) |
+| King Event's & Gift's | WhatsApp 0326 4719770 | Not contacted yet (call/WhatsApp) |
+| Z Body Tech Ladies Gym & Salon | WhatsApp 0304 3517196 | Not contacted yet (call/WhatsApp) |
+| H. Rana Digital Lab & Studio | WhatsApp 0300 8468562 | Not contacted yet (call/WhatsApp) |
+| Kitchen by Iqra | WhatsApp 0336 4780599 | Not contacted yet (call/WhatsApp) |
+| Crumbs The Bakers | WhatsApp 0331 4466695 | Not contacted yet (call/WhatsApp) |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 
