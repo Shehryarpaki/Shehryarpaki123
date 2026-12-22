@@ -1087,6 +1087,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 <script>/* pins are created out of page order (zoom after hscroll): sort them so each starts after the one above */
 (function(){function fix(){if(window.ScrollTrigger){ScrollTrigger.sort();ScrollTrigger.refresh();}}if(window.ScrollTrigger){fix();addEventListener('load',fix);}})();</script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "05 · Price your group", "title": "Add up the whole family", "sub": "Pick a package for each traveller, add the extras you want, watch the total, then slide to send the list to the office on WhatsApp.", "merchant": "Zayireumrah Travel & Tours", "merchantSub": "Model Town · Lahore", "whatsapp": "923150858482", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Packages", "items": [{"name": "Economy, 15 nights", "price": 285000, "unit": "per person", "qty": 2, "max": 30}, {"name": "Standard, 18 nights", "price": 365000, "unit": "per person", "max": 30}, {"name": "Premium, 12 nights", "price": 595000, "unit": "per person", "max": 30}, {"name": "Child under 12", "price": 195000, "unit": "per child", "max": 10}]}, {"label": "Extras", "items": [{"name": "Extra night in Makkah", "price": 18000, "unit": "per room", "max": 10}, {"name": "Extra night in Madinah", "price": 15000, "unit": "per room", "max": 10}, {"name": "Taif day trip", "price": 12000, "unit": "per person", "max": 30}, {"name": "Wheelchair arranged", "price": 8000, "unit": "per trip", "max": 6}]}, {"label": "Travel only", "items": [{"name": "Umrah visa only", "price": 65000, "unit": "per person", "max": 30}, {"name": "Return ticket LHE-JED", "price": 165000, "unit": "per person", "max": 30}, {"name": "Airport transfer", "price": 9000, "unit": "per car", "max": 6}]}], "note": "Sample prices for this concept. The office confirms the real price for your dates on WhatsApp.", "waIntro": "Assalam o alaikum Zayireumrah Travel & Tours, here is what our group wants:", "thanks": "JazakAllah! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1181,6 +1182,7 @@ form.f{background:var(--paper);border:1px solid var(--line);border-radius:4px;pa
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1361,6 +1363,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

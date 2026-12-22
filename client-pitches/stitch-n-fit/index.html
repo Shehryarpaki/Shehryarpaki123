@@ -100,7 +100,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pc-trouser{left:45vw;top:31vw;width:clamp(120px,10vw,170px);rotate:6deg}
 .tag{position:absolute;z-index:4;font:600 12.5px/1.25 var(--mono);letter-spacing:.04em;background:var(--cream);color:var(--ink);padding:7px 10px 6px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
 .tag b{color:var(--red);font-weight:600;margin-right:6px}
-.t1{right:calc(7vw + clamp(250px,27vw,440px) - 30px);top:7vw}
+.t1{left:calc(3.06*min(17vw,300px) - 1.2vw + 18px);top:7vw;white-space:normal;max-width:15.5em}
 .t2{right:29vw;top:31.5vw}
 .t3{left:58.5vw;top:51vw}
 .t4{left:40vw;top:48vw}
@@ -128,6 +128,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* tape marquee */
 .tapeband{background:#E7C64A;color:var(--ink);border-bottom:1.5px solid var(--ink);overflow:hidden}
 .tapeband .row{display:flex;align-items:stretch;width:max-content}
+/* perf: tape marquee runs on the compositor (CSS transform) and only while on screen; was a GSAP tween relayerizing every frame */
+.tapeband .row{animation:tapeslide 40s linear infinite;animation-play-state:paused;will-change:transform}
+.tapeband.on .row{animation-play-state:running}
+@keyframes tapeslide{to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.tapeband .row{animation:none}}
+/* perf: booking-kit slide shimmer (background-clip:text) repaints every frame; run it only while the slider is on screen */
+section[data-qz] .qz-slide-label{animation-play-state:paused}
+section[data-qz] .qz-slide-label.on{animation-play-state:running}
 .tapeband .seg{display:flex;align-items:flex-end;gap:0;height:58px;padding:0 0 0 0;position:relative}
 .tick-cm{width:120px;height:58px;position:relative;border-left:1.5px solid var(--ink);flex:none;
   background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px) 0 0/100% 12px no-repeat}
@@ -185,6 +193,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* COPY A FIT (cutting mat) */
 .mat{background:var(--mat);color:var(--kraft-l)}
+/* perf: split-text words only need their own layer while animating (GSAP promotes them itself) */
+html .mk-w,html .mk-c{will-change:auto}
+/* perf: on phones the canvas dot grid (redrawn + recommitted every frame) is swapped for the same dots painted once in CSS */
+.mat.dots-static{background-image:radial-gradient(circle at 13px 13px,rgba(140,132,116,.36) 1.4px,transparent 1.9px);background-size:26px 26px}
 .mat .lede{color:#CFC5B4}
 .mat .eyebrow{color:var(--red-l)}
 .fit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,90px);align-items:center;position:relative;z-index:1}
@@ -387,7 +399,6 @@ section[data-qz] .qz-val{border-radius:0}
 @media (max-width:760px){
   .t1{top:43.5vw;max-width:43vw}
   section[data-qz] .qz-panel,section[data-qz] .qz-card{box-shadow:4px 4px 0 var(--ink)}
-}
 </style>
 </head>
 <body>
@@ -489,8 +500,8 @@ section[data-qz] .qz-val{border-radius:0}
   </div>
 </section>
 
-<div class="tapeband" data-marquee="40" aria-hidden="true">
-  <div class="row"><span class="tick-cm"><b>1</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>2</b><em></em></span><span class="tick-cm"><b>3</b><em>Alterations</em></span><span class="tick-cm"><b>4</b><em></em></span><span class="tick-cm"><b>5</b><em>Home delivery</em></span><span class="tick-cm"><b>6</b><em></em></span><span class="tick-cm"><b>7</b><em>J3 Block</em></span><span class="tick-cm"><b>8</b><em></em></span><span class="tick-cm"><b>9</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>10</b><em></em></span><span class="tick-cm"><b>11</b><em>Alterations</em></span><span class="tick-cm"><b>12</b><em></em></span><span class="tick-cm"><b>13</b><em>Home delivery</em></span><span class="tick-cm"><b>14</b><em></em></span><span class="tick-cm"><b>15</b><em>J3 Block</em></span><span class="tick-cm"><b>16</b><em></em></span><span class="tick-cm"><b>17</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>18</b><em></em></span><span class="tick-cm"><b>19</b><em>Alterations</em></span><span class="tick-cm"><b>20</b><em></em></span><span class="tick-cm"><b>21</b><em>Home delivery</em></span><span class="tick-cm"><b>22</b><em></em></span><span class="tick-cm"><b>23</b><em>J3 Block</em></span><span class="tick-cm"><b>24</b><em></em></span><span class="tick-cm"><b>25</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>26</b><em></em></span><span class="tick-cm"><b>27</b><em>Alterations</em></span><span class="tick-cm"><b>28</b><em></em></span><span class="tick-cm"><b>29</b><em>Home delivery</em></span><span class="tick-cm"><b>30</b><em></em></span><span class="tick-cm"><b>31</b><em>J3 Block</em></span><span class="tick-cm"><b>32</b><em></em></span></div>
+<div class="tapeband" aria-hidden="true">
+  <div class="row"><span class="tick-cm"><b>1</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>2</b><em></em></span><span class="tick-cm"><b>3</b><em>Alterations</em></span><span class="tick-cm"><b>4</b><em></em></span><span class="tick-cm"><b>5</b><em>Home delivery</em></span><span class="tick-cm"><b>6</b><em></em></span><span class="tick-cm"><b>7</b><em>J3 Block</em></span><span class="tick-cm"><b>8</b><em></em></span><span class="tick-cm"><b>9</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>10</b><em></em></span><span class="tick-cm"><b>11</b><em>Alterations</em></span><span class="tick-cm"><b>12</b><em></em></span><span class="tick-cm"><b>13</b><em>Home delivery</em></span><span class="tick-cm"><b>14</b><em></em></span><span class="tick-cm"><b>15</b><em>J3 Block</em></span><span class="tick-cm"><b>16</b><em></em></span><span class="tick-cm"><b>17</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>18</b><em></em></span><span class="tick-cm"><b>19</b><em>Alterations</em></span><span class="tick-cm"><b>20</b><em></em></span><span class="tick-cm"><b>21</b><em>Home delivery</em></span><span class="tick-cm"><b>22</b><em></em></span><span class="tick-cm"><b>23</b><em>J3 Block</em></span><span class="tick-cm"><b>24</b><em></em></span><span class="tick-cm"><b>25</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>26</b><em></em></span><span class="tick-cm"><b>27</b><em>Alterations</em></span><span class="tick-cm"><b>28</b><em></em></span><span class="tick-cm"><b>29</b><em>Home delivery</em></span><span class="tick-cm"><b>30</b><em></em></span><span class="tick-cm"><b>31</b><em>J3 Block</em></span><span class="tick-cm"><b>32</b><em></em></span><span class="tick-cm"><b>1</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>2</b><em></em></span><span class="tick-cm"><b>3</b><em>Alterations</em></span><span class="tick-cm"><b>4</b><em></em></span><span class="tick-cm"><b>5</b><em>Home delivery</em></span><span class="tick-cm"><b>6</b><em></em></span><span class="tick-cm"><b>7</b><em>J3 Block</em></span><span class="tick-cm"><b>8</b><em></em></span><span class="tick-cm"><b>9</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>10</b><em></em></span><span class="tick-cm"><b>11</b><em>Alterations</em></span><span class="tick-cm"><b>12</b><em></em></span><span class="tick-cm"><b>13</b><em>Home delivery</em></span><span class="tick-cm"><b>14</b><em></em></span><span class="tick-cm"><b>15</b><em>J3 Block</em></span><span class="tick-cm"><b>16</b><em></em></span><span class="tick-cm"><b>17</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>18</b><em></em></span><span class="tick-cm"><b>19</b><em>Alterations</em></span><span class="tick-cm"><b>20</b><em></em></span><span class="tick-cm"><b>21</b><em>Home delivery</em></span><span class="tick-cm"><b>22</b><em></em></span><span class="tick-cm"><b>23</b><em>J3 Block</em></span><span class="tick-cm"><b>24</b><em></em></span><span class="tick-cm"><b>25</b><em>Shalwar kameez</em></span><span class="tick-cm"><b>26</b><em></em></span><span class="tick-cm"><b>27</b><em>Alterations</em></span><span class="tick-cm"><b>28</b><em></em></span><span class="tick-cm"><b>29</b><em>Home delivery</em></span><span class="tick-cm"><b>30</b><em></em></span><span class="tick-cm"><b>31</b><em>J3 Block</em></span><span class="tick-cm"><b>32</b><em></em></span></div>
 </div>
 
 <section class="sec" id="stitch" aria-labelledby="stitch-h">
@@ -726,6 +737,10 @@ section[data-qz] .qz-val{border-radius:0}
   <a class="c" href="tel:+923093333763"><svg aria-hidden="true"><use href="#i-call"/></svg>Call</a>
   <a class="w" href="https://wa.me/923093333763?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20get%20a%20suit%20stitched." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </nav>
+<script>/* perf (runs before motion-kit): phones get a static CSS dot grid instead of the animated canvas, and block heading reveals */
+(function(){if(!matchMedia('(pointer: coarse)').matches)return;document.querySelectorAll('[data-dotgrid]').forEach(function(e){e.removeAttribute('data-dotgrid');e.classList.add('dots-static');});
+  /* phones: headings rise in as one block instead of word-by-word masked SplitText (cuts per-frame tween + mask work) */
+  document.querySelectorAll('[data-split]').forEach(function(e){e.removeAttribute('data-split');e.setAttribute('data-reveal','');});})();</script>
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}
@@ -1204,6 +1219,29 @@ var WA='923093333763';
   if(rp&&w.ScrollTrigger){gsap.from(rp,{opacity:0,duration:1.2,scrollTrigger:{trigger:rp,start:'top 80%',once:true}});}
 })();
 
+/* perf: run the tape marquee and the booking slider shimmer only while they are on screen */
+(function(){if(!w.IntersectionObserver)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting);});});
+  var t=d.querySelector('.tapeband');if(t)io.observe(t);
+  function q(){var l=d.querySelector('.qz-slide-label');if(l)io.observe(l);}
+  if(d.readyState==='complete')q();else addEventListener('load',q);})();
+
+/* perf: the stack cards' darkening is switched off in CSS (.card{filter:none!important}), but the kit's scrub tween still
+   interpolated a filter string and restyled every card subtree on each scroll frame. Rebuild those tweens as scale-only. */
+(function(){if(!w.gsap||!w.ScrollTrigger)return;
+  gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){var st=t.scrollTrigger;if(!st||!st.vars||!st.vars.scrub)return;
+    var c=t.targets()[0];if(!c||!c.classList||!c.classList.contains('mk-stack-card'))return;var v=st.vars;
+    st.kill();t.kill();c.style.filter='';
+    var nt=gsap.to(c,{scale:.92,ease:'none',scrollTrigger:{trigger:v.trigger,start:v.start,end:v.end,scrub:true}});
+    d.addEventListener('mk:light',function(){try{nt.scrollTrigger.kill(true);}catch(e){}});});})();
+
+/* perf: once a one-shot reveal finishes, drop the inline transform/opacity/clip GSAP leaves behind,
+   so revealed elements stop being separate paint chunks that every scroll frame has to re-layerize */
+(function(){if(!w.gsap)return;var CP='transform,translate,rotate,scale,opacity,clipPath';
+  gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){
+    var st=t.scrollTrigger||(t.parent&&t.parent.scrollTrigger);if(st&&st.vars&&st.vars.scrub)return;if(t.vars.repeat===-1||t.eventCallback('onComplete'))return;
+    t.eventCallback('onComplete',function(){gsap.set(t.targets(),{clearProps:CP});});});})();
+
 /* order slip -> WhatsApp */
 (function(){
   var f=d.getElementById('slip');if(!f)return;
@@ -1226,6 +1264,7 @@ var WA='923093333763';
 })();
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Price it first", "title": "Add up your stitching", "sub": "Pick what you want stitched, see roughly what it comes to, then slide to send the list to the shop on WhatsApp.", "merchant": "Stitch n Fit", "merchantSub": "J3 Block, Johar Town · Lahore", "whatsapp": "923093333763", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Suits", "items": [{"name": "Shalwar kameez", "price": 1800, "unit": "per suit", "qty": 2, "min": 0, "max": 20}, {"name": "Lined suit", "price": 2500, "unit": "per suit", "min": 0, "max": 20}, {"name": "Kurti / short shirt", "price": 1200, "unit": "per shirt", "min": 0, "max": 20}, {"name": "Long frock style", "price": 3000, "unit": "per suit", "min": 0, "max": 10}]}, {"label": "Trousers", "items": [{"name": "Shalwar", "price": 700, "unit": "per piece", "min": 0, "max": 20}, {"name": "Straight trouser", "price": 800, "unit": "per piece", "qty": 1, "min": 0, "max": 20}, {"name": "Cigarette pants", "price": 900, "unit": "per piece", "min": 0, "max": 20}]}, {"label": "Alterations", "items": [{"name": "Take in / let out", "price": 400, "unit": "per piece", "min": 0, "max": 10}, {"name": "Length shortened", "price": 300, "unit": "per piece", "min": 0, "max": 10}, {"name": "Sleeves changed", "price": 500, "unit": "per piece", "min": 0, "max": 10}]}, {"label": "Extras", "items": [{"name": "Lace or piping", "price": 300, "unit": "per suit", "min": 0, "max": 20}, {"name": "Dupatta hemming", "price": 250, "unit": "per dupatta", "min": 0, "max": 20}, {"name": "Tassels or buttons", "price": 200, "unit": "per suit", "min": 0, "max": 20}]}], "note": "Sample prices for this concept. The shop confirms the real price on WhatsApp before cutting.", "thanks": "Shukriya! Stitching soon"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1320,6 +1359,7 @@ var WA='923093333763';
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1500,6 +1540,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

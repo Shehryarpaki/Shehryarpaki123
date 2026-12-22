@@ -1068,6 +1068,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Menu + decor, one quote", "title": "Plan your function at Grand Empire", "sub": "Choose a package, set your guest count and add the decor you want. The quote builds itself, and one slide sends it to us on WhatsApp.", "merchant": "Grand Empire Hall", "merchantSub": "Saddar Cantt · Lahore", "whatsapp": "923215555067", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Packages", "items": [{"name": "Silver package", "price": 2500, "unit": "per head", "step": 25, "max": 1200}, {"name": "Gold package", "price": 3500, "unit": "per head", "qty": 150, "step": 25, "max": 1200}, {"name": "Empire package", "price": 5000, "unit": "per head", "step": 25, "max": 1200}]}, {"label": "Menu add-ons", "items": [{"name": "BBQ live counter", "price": 450, "unit": "per head", "step": 25, "max": 1200}, {"name": "Extra main (qorma or karahi)", "price": 300, "unit": "per head", "step": 25, "max": 1200}, {"name": "Gulab jamun & kheer", "price": 200, "unit": "per head", "step": 25, "max": 1200}, {"name": "Welcome drinks", "price": 120, "unit": "per head", "step": 25, "max": 1200}]}, {"label": "Decor", "items": [{"name": "Floral theme stage", "price": 120000, "unit": "per function", "qty": 1, "max": 3}, {"name": "Floral ceiling", "price": 150000, "unit": "per function", "max": 3}, {"name": "Entrance walkway & lighting", "price": 60000, "unit": "per function", "max": 3}, {"name": "Table centrepieces", "price": 2000, "unit": "per table", "step": 5, "max": 120}]}], "note": "Package rates are the sample prices on this concept page, add-ons and decor are samples too. We send the final menu and decor quote on WhatsApp.", "waIntro": "Assalam o Alaikum Grand Empire Hall! Please send a quote for:", "thanks": "Shukriya! Send on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1162,6 +1163,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1342,6 +1344,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

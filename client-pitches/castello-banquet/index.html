@@ -981,6 +981,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan your evening", "title": "Price your event at Castello", "sub": "Pick a package, set your guest count and add the extras. The estimate and receipt update as you go, then one slide sends it to our coordinator.", "merchant": "Castello Banquet Hall", "merchantSub": "Lahore Cantt · Lahore", "whatsapp": "923262333666", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Packages", "items": [{"name": "Classic package", "price": 2800, "unit": "per guest", "step": 25, "max": 1000}, {"name": "Signature package", "price": 3900, "unit": "per guest", "qty": 150, "step": 25, "max": 1000}, {"name": "Royal package", "price": 5500, "unit": "per guest", "step": 25, "max": 1000}]}, {"label": "Menu extras", "items": [{"name": "Extra BBQ item", "price": 350, "unit": "per guest", "step": 25, "max": 1000}, {"name": "Live station (karahi or pasta)", "price": 450, "unit": "per guest", "step": 25, "max": 1000}, {"name": "Dessert bar", "price": 400, "unit": "per guest", "step": 25, "max": 1000}, {"name": "Kashmiri chai & coffee", "price": 150, "unit": "per guest", "step": 25, "max": 1000}]}, {"label": "Décor & extras", "items": [{"name": "Floral entrance & aisle", "price": 85000, "unit": "per event", "qty": 1, "max": 2}, {"name": "Fresh table centrepieces", "price": 2500, "unit": "per table", "step": 5, "max": 80}, {"name": "Golf-course photo session", "price": 25000, "unit": "per slot", "max": 2}, {"name": "Bridal room styling", "price": 20000, "unit": "per event", "max": 1}]}], "note": "Package rates are the sample prices on this concept page, extras are samples too. Our coordinator sends the final quote on WhatsApp.", "waIntro": "Assalam o Alaikum Castello team! I would like a quote for my event:", "thanks": "Shukriya! Send on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1075,6 +1076,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1255,6 +1257,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

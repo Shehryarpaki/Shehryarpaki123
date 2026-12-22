@@ -725,6 +725,7 @@ footer a:hover{color:var(--gold-2)}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Mithai counter", "title": "Pack your mithai box", "sub": "Pick sweets by the kilo, add cakes and nimko, and send the order to Fazal on WhatsApp in one slide.", "merchant": "Fazal Sweets & Bakers", "merchantSub": "Johar Town · Lahore", "whatsapp": "923228444717", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Mithai", "items": [{"name": "Gulab Jamun", "price": 1600, "unit": "per kg", "qty": 2, "max": 20}, {"name": "Barfi", "price": 1800, "unit": "per kg", "qty": 1, "max": 20}, {"name": "Ras Malai", "price": 1500, "unit": "per dozen", "max": 20}, {"name": "Laddu", "price": 1400, "unit": "per kg", "max": 20}, {"name": "Fresh Jalebi", "price": 900, "unit": "per kg", "max": 20}]}, {"label": "Cakes & bakes", "items": [{"name": "Celebration Cake", "price": 2200, "unit": "per 2 lb", "max": 10}, {"name": "Cookies & Biscuits", "price": 1200, "unit": "per kg", "max": 20}, {"name": "Savoury Bakes", "price": 120, "unit": "per piece", "step": 6, "max": 120}]}, {"label": "Nimko", "items": [{"name": "Special Mix Nimko", "price": 1100, "unit": "per kg", "max": 20}, {"name": "Daal Moth", "price": 1000, "unit": "per kg", "max": 20}, {"name": "Masala Peanuts", "price": 950, "unit": "per kg", "max": 20}, {"name": "Nimko Gift Tin", "price": 1800, "unit": "per tin", "max": 50}]}], "note": "Sample prices for this concept. Fazal confirms the final quote on WhatsApp.", "thanks": "Shukriya! Mithai ready hai"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -819,6 +820,7 @@ footer a:hover{color:var(--gold-2)}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -999,6 +1001,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

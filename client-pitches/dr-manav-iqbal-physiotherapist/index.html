@@ -9,19 +9,19 @@
 <meta name="theme-color" content="#D7E9F5">
 <meta property="og:title" content="Dr. Manav Iqbal, Physiotherapist, Lahore">
 <meta property="og:description" content="Move without the pain. Call or WhatsApp 0321-8827638 to book a session.">
-<meta property="og:image" content="https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta property="og:image" content="https://images.pexels.com/photos/5793904/pexels-photo-5793904.jpeg?auto=compress&cs=tinysrgb&w=1200">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23D7E9F5'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Lexend,Arial,sans-serif' font-weight='600' font-size='38' fill='%2318313D'%3EM%3C/text%3E%3Ccircle cx='50' cy='15' r='6' fill='%23EF6F5A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=1600">
+<link rel="preload" as="image" href="https://images.pexels.com/photos/5793904/pexels-photo-5793904.jpeg?auto=compress&cs=tinysrgb&w=1600">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Physiotherapy",
   "name": "Dr. Manav Iqbal, Physiotherapist",
-  "image": "https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  "image": "https://images.pexels.com/photos/5793904/pexels-photo-5793904.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "telephone": "+92-321-8827638",
   "address": {"@type": "PostalAddress", "addressLocality": "Lahore", "addressRegion": "Punjab", "addressCountry": "PK"},
   "areaServed": "Lahore",
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit}
 .strike{position:relative;display:inline-block}
 .hero-art{position:absolute;right:var(--pad);top:clamp(24px,3vw,44px);bottom:40px;width:min(31vw,480px);z-index:1}
 .hero-art>.capsule{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--sky-3)}
-.hero-art .capsule img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.hero-art .capsule img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .cap-meta{position:absolute;z-index:4;right:16px;bottom:16px;background:var(--white);color:var(--ink);font:500 11px/1.35 var(--f-sans);letter-spacing:.06em;padding:8px 11px;border-radius:10px;max-width:220px}
 .hero-fig{position:absolute;z-index:2;left:calc(100% - var(--pad) - min(31vw,480px) - 4.2vw);transform:translateX(-50%);bottom:34px;height:min(76%,660px);width:auto;aspect-ratio:220/460;overflow:visible}
 .fig path{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -182,7 +182,8 @@ button{font:inherit;color:inherit}
 .facts b{display:block;font:600 clamp(26px,2.6vw,38px)/1 var(--f-sans);letter-spacing:-.03em}
 .facts span{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-2);line-height:1.4}
 /* 21st.dev / Magic UI: highlighter (rough-notation style) */
-.hl{position:relative;display:inline;z-index:0;white-space:nowrap}
+.hl{position:relative;display:inline;z-index:0}
+.strike.hl{white-space:nowrap}
 .hl svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:-1}
 .hl path{fill:none;stroke-linecap:round}
 @media (max-width:860px){.doc-grid{grid-template-columns:1fr}.doc-photo img{border-radius:24px 120px 24px 24px;aspect-ratio:5/5}.facts{grid-template-columns:1fr 1fr 1fr}.facts span{font-size:12.5px}}
@@ -226,7 +227,8 @@ button{font:inherit;color:inherit}
 .sn{display:inline-flex;font:600 clamp(80px,11vw,170px)/1 var(--f-sans);letter-spacing:-.05em;color:var(--ink)}
 /* 21st.dev / Motion Primitives: sliding-number */
 .sn-d{position:relative;display:inline-block;width:.62em;overflow:hidden;height:1em}
-.sn-d span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sn-s{position:absolute;left:0;right:0;top:0;display:block;font-style:normal}
+.sn-s b{display:flex;height:1em;align-items:center;justify-content:center;font-weight:inherit}
 .bar{margin-top:40px}
 .bar-track{position:relative;height:14px;border-radius:999px;background:var(--white);overflow:hidden;border:1px solid var(--line)}
 .bar-fill{position:absolute;inset:0;background:var(--coral);transform-origin:left;transform:scaleX(.03);border-radius:999px}
@@ -336,20 +338,17 @@ footer p{margin:10px 0 0}
 .mbar .w{background:#fff;color:var(--ink)}
 @media (max-width:860px){.mbar{display:flex}}
 
-/* touch-up */
-.h2,.home h2,.card-top h2{text-wrap:balance}
-.lede,.areas p,.conds p,.steps p,.home p,details p,.hero-low p{text-wrap:pretty}
-.info{background:var(--paper);padding-top:0}
-.info-grid>div{padding-bottom:4px}
-.btn:active{transform:scale(.97)}
-.btn-ghost{background:rgba(255,255,255,.0)}
-.areas li:hover .n,.areas li.is-on .n{color:var(--coral-ink)}
-summary{transition:color .2s}
-summary:hover{color:var(--coral-ink)}
-.direct a:hover span{color:var(--ink)}
-footer a:hover{border-bottom-color:var(--coral);color:#fff}
-.hero-meta a:hover{color:var(--ink)}
-@media (max-width:860px){.note::before{display:none}.call .row p{margin:6px 0 0;flex-basis:100%}.facts div{padding-right:10px}.cond-head{gap:22px}.recov-fill{margin-top:40px}}
+/* perf (phones): scroll reveals run as compositor CSS transitions instead of per-frame GSAP tweens (same motion) */
+html.cr-on .cr{opacity:0;transform:translate3d(0,var(--cr-y,36px),0)}
+html.cr-on .cr.in{opacity:1;transform:none;transition:opacity var(--cr-d,.9s) var(--cr-e,cubic-bezier(.215,.61,.355,1)) var(--cr-delay,0s),transform var(--cr-d,.9s) var(--cr-e,cubic-bezier(.215,.61,.355,1)) var(--cr-delay,0s)}
+html.cr-on .crc{clip-path:inset(12% 12% 12% 12%);transform:scale(1.06)}
+html.cr-on .crc.in{clip-path:inset(0% 0% 0% 0%);transform:none;transition:clip-path 1.17s cubic-bezier(.645,.045,.355,1),transform 1.17s cubic-bezier(.645,.045,.355,1)}
+@keyframes mkfw{from{opacity:.18}to{opacity:1}}
+/* perf: offscreen loops pause (html classes set by IntersectionObserver in the page script) */
+.mq-css>*{animation:mq-loop var(--mq-dur,34s) linear infinite}
+@keyframes mq-loop{to{transform:translate3d(-50%,0,0)}}
+.mq-off>*,.pulse.is-off::after{animation-play-state:paused!important}
+html.qz-off .qz-slide-label{animation-play-state:paused}
 /* perf: the kit marks every split word will-change; GSAP promotes them only while animating */
 .mk-w,.mk-c{will-change:auto!important}
 /* reduced motion / static */
@@ -380,9 +379,9 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
 
   <div class="hero-art">
     <div class="capsule" data-liquid data-liquid-strength="1.1">
-      <img crossorigin="anonymous" src="https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/20860582/pexels-photo-20860582.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="(max-width:760px) 66vw, 31vw" width="1600" height="1067" alt="A physiotherapist lifts a patient's straight leg to test hamstring and lower-back movement on a blue treatment table" fetchpriority="high">
+      <img crossorigin="anonymous" src="https://images.pexels.com/photos/5793904/pexels-photo-5793904.jpeg?auto=compress&cs=tinysrgb&w=1600" srcset="https://images.pexels.com/photos/5793904/pexels-photo-5793904.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/5793904/pexels-photo-5793904.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="(max-width:760px) 66vw, 31vw" width="1600" height="1067" alt="A physiotherapist guides a patient lying on a treatment table through a hip and shoulder movement check" fetchpriority="high">
     </div>
-    <p class="cap-meta">Fig. 01 / leg-raise test for the lower back. Placeholder photo.</p>
+    <p class="cap-meta">Fig. 01 / hip and shoulder movement check. Placeholder photo.</p>
   </div>
 
   <svg class="hero-fig fig" viewBox="0 0 220 460" aria-hidden="true">
@@ -486,7 +485,7 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
       </div>
       <div class="facts">
         <div><b>1</b><span>physiotherapist, start to finish</span></div>
-        <div><b class="num">0</b><span>receptionists in between. The listed mobile is his own</span></div>
+        <div><b class="num">0321</b><span>his own mobile, not a call centre</span></div>
         <div><b>5</b><span>areas on the body map, and more</span></div>
       </div>
     </div>
@@ -529,8 +528,8 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
         <li><h3>Your home plan</h3><p>Two or three exercises you can do at home, shown slowly, plus how many sessions you may need.</p><span class="t">Sample timings</span></li>
       </ol>
       <figure class="visit-photo" style="margin:0" data-reveal>
-        <img src="https://images.pexels.com/photos/20860593/pexels-photo-20860593.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="1650" loading="lazy" alt="A physiotherapist watches a patient lean back to check how his lower back moves">
-        <figcaption>Checking how the lower back bends. Placeholder photo.</figcaption>
+        <img src="https://images.pexels.com/photos/4506107/pexels-photo-4506107.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="1650" loading="lazy" alt="A physiotherapist places one hand on a patient's shoulder and one on her lower back to check her posture">
+        <figcaption>Checking posture through the back and shoulders. Placeholder photo.</figcaption>
       </figure>
     </div>
   </div>
@@ -631,7 +630,7 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
   </div>
 </section>
 
-<section class="info sec" id="find" aria-labelledby="find-h">
+<section class="info sec" id="find" aria-labelledby="find-h" style="padding-top:0">
   <div class="wrap">
     <h2 class="eyebrow" id="find-h" style="margin:0 0 18px">09 / Find the clinic</h2>
     <div class="info-grid">
@@ -1099,6 +1098,82 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
   var hasG=!!w.gsap&&!reduce;
   var coarse=w.matchMedia('(pointer: coarse)').matches;
 
+  /* ---------- perf: run looping decorations only while on screen ---------- */
+  function onScreen(el,cb,margin){ if(!('IntersectionObserver' in w)) return; new IntersectionObserver(function(es){cb(es[0].isIntersecting);},{rootMargin:margin||'100px 0px'}).observe(el); }
+  d.querySelectorAll('[data-marquee]').forEach(function(el){
+    var inner=el.firstElementChild; if(!inner) return;
+    if(hasG){ gsap.killTweensOf(inner); gsap.set(inner,{clearProps:'transform'}); }
+    el.style.setProperty('--mq-dur',(parseFloat(el.dataset.marquee)||28)+'s'); el.classList.add('mq-css');
+    onScreen(el,function(v){el.classList.toggle('mq-off',!v);});
+  });
+  /* GSAP: 3D only while tweening (the kit forces 3D forever, leaving ~40 permanent layers) */
+  if(hasG) gsap.config({force3D:'auto'});
+  /* phones: hand the one-shot scroll reveals (split headings, data-reveal, data-stagger) to CSS transitions.
+     GSAP drives them from the main thread every frame, which on a slow phone collides with scrolling;
+     transform/opacity transitions run on the compositor. Same distances, durations, easing and stagger. */
+  if(hasG&&coarse&&'IntersectionObserver' in w){
+    H.classList.add('cr-on');
+    var crIO=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting||e.boundingClientRect.top<0){ e.target._cr.forEach(function(el){el.classList.add('in');}); crIO.unobserve(e.target); }
+    });},{rootMargin:'0px 0px -12% 0px'});
+    gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){
+      var st=t.scrollTrigger, sv=t.vars.scrollTrigger; if(!st||!sv||sv.scrub||t.progress()>0) return;
+      var tg=t.targets(); if(!tg.length||!tg[0].nodeType) return;
+      var e0=tg[0], par=e0.parentNode, kind=e0.classList.contains('mk-w')?'w':e0.hasAttribute('data-reveal')?'r':(par&&par.hasAttribute&&par.hasAttribute('data-stagger'))?'s':'';
+      if(!kind) return;
+      st.kill(); t.kill(); gsap.set(tg,{clearProps:'transform,opacity,translate,rotate,scale,visibility'});
+      tg.forEach(function(el,i){ el.classList.add('cr');
+        el.style.setProperty('--cr-y',kind==='w'?'110%':kind==='s'?'40px':'36px');
+        el.style.setProperty('--cr-delay',(kind==='w'?i*.06:kind==='s'?i*.09:(parseFloat(el.dataset.reveal)||0))+'s');
+        if(kind==='w'){el.style.setProperty('--cr-d','.99s');el.style.setProperty('--cr-e','cubic-bezier(.165,.84,.44,1)');} });
+      var trig=kind==='w'?(e0.closest('[data-split]')||e0):kind==='s'?par:e0;
+      trig._cr=(trig._cr||[]).concat(tg); crIO.observe(trig);
+    });
+  }
+  /* once a one-shot reveal has finished, hand the element back to plain CSS (its end state), so finished
+     reveals stop adding transform/opacity nodes that every later scrolled frame has to re-layerize */
+  if(hasG) gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){
+    var st=t.vars.scrollTrigger, tg=t.targets();
+    if((st&&st.scrub)||t.vars.repeat||t.eventCallback('onComplete')||!tg.length||!tg[0].nodeType) return;
+    if(tg[0].closest&&tg[0].closest('.hero-fig')) return;
+    t.eventCallback('onComplete',function(){ gsap.set(tg,{clearProps:'transform,opacity,translate,rotate,scale,visibility'}); });
+  });
+  /* data-clip: a clip-path anywhere on the page made every scrolled frame repaint the whole page on phones.
+     Hold the clip off until the photo is near, and drop it once the reveal has finished (inset(0) looks the same). */
+  if(hasG) d.querySelectorAll('[data-clip]').forEach(function(el){
+    var tws=gsap.getTweensOf(el); if(!tws.length) return;
+    if(H.classList.contains('cr-on')&&tws[0].scrollTrigger&&!tws[0].progress()){ /* phones: same window-opening reveal as a CSS transition */
+      tws.forEach(function(t){ if(t.scrollTrigger) t.scrollTrigger.kill(); t.kill(); });
+      gsap.set(el,{clearProps:'clipPath,transform,scale,translate,rotate'});
+      el.addEventListener('transitionend',function(e){ if(e.target===el&&e.propertyName==='clip-path') el.classList.remove('crc','in'); });
+      var near=new IntersectionObserver(function(es){ if(es[0].isIntersecting||es[0].boundingClientRect.top<0){ el.classList.add('crc'); near.disconnect();
+        var go=new IntersectionObserver(function(es2){ if(es2[0].isIntersecting||es2[0].boundingClientRect.top<0){ go.disconnect(); requestAnimationFrame(function(){ el.classList.add('in'); }); } },{rootMargin:'0px 0px -15% 0px'}); go.observe(el); } },{rootMargin:'0px 0px 120% 0px'});
+      near.observe(el); return;
+    }
+    var from=el.style.clipPath; el.style.clipPath='none';
+    tws.forEach(function(t){ t.eventCallback('onComplete',function(){ gsap.set(el,{clearProps:'clipPath,transform,scale'}); }); });
+    var armed=false; function arm(){ if(armed) return; armed=true; if(!tws[0].progress()) el.style.clipPath=from; }
+    if('IntersectionObserver' in w){ var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ arm(); o.disconnect(); } },{rootMargin:'0px 0px 120% 0px'}); o.observe(el); } else arm();
+  });
+  /* phones: the scroll-scrubbed word fill becomes a CSS scroll-driven animation (runs off the main thread).
+     Same start/end points (para top at 80% -> para bottom at 45%) and the same per-word stagger. */
+  var fillP=d.querySelector('[data-fill]');
+  if(hasG&&fillP&&H.classList.contains('cr-on')&&w.CSS&&CSS.supports('animation-timeline: view()')){
+    var fws=fillP.querySelectorAll('.mk-fw');
+    if(fws.length){
+      gsap.getTweensOf(fws).forEach(function(t){ if(t.scrollTrigger) t.scrollTrigger.kill(); t.kill(); });
+      gsap.set(fws,{clearProps:'opacity'});
+      var fph=function(){ fillP.style.setProperty('--ph',fillP.offsetHeight+'px'); }; fph(); w.addEventListener('resize',fph);
+      fillP.style.viewTimelineName='--mkfill';
+      var n=fws.length, T=1+.1*(n-1);
+      [].forEach.call(fws,function(el,i){ var a=(i*.1/T).toFixed(4), b=((i*.1+1)/T).toFixed(4);
+        el.style.animation='mkfw linear both'; el.style.animationTimeline='--mkfill';
+        el.style.animationRange='cover calc(20vh + (35vh + var(--ph)) * '+a+') cover calc(20vh + (35vh + var(--ph)) * '+b+')'; });
+    }
+  }
+  d.querySelectorAll('.pulse').forEach(function(el){ onScreen(el,function(v){el.classList.toggle('is-off',!v);}); });
+  w.addEventListener('load',function(){ var q=d.querySelector('.qz-slide'); if(q){ H.classList.add('qz-off'); onScreen(q,function(v){H.classList.toggle('qz-off',!v);},'0px'); } });
+
   /* ---------- hero figure: draws in hunched, then straightens ---------- */
   var fig=d.querySelector('.hero-fig');
   function figTop(){ if(w.innerWidth<=760){ var a=d.querySelector('.hero-art'); fig.style.setProperty('--figTop',(a.offsetTop+a.offsetHeight-fig.getBoundingClientRect().height+8)+'px'); } }
@@ -1115,6 +1190,15 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
      .to(head,{rotation:0,duration:1.2,ease:'elastic.out(1,.5)'},'<.12')
      .to(joints,{scale:1,duration:.4,ease:'back.out(3)',stagger:.06},'-=.7');
   }
+  /* intro motion nobody can see: if the hero has left the screen, jump its entrance animations to the end */
+  var heroSec=d.querySelector('.hero');
+  if(hasG&&heroSec&&'IntersectionObserver' in w){
+    var hIO=new IntersectionObserver(function(es){ if(es[0].isIntersecting) return;
+      gsap.globalTimeline.getChildren(true,true,false).forEach(function(tw){ if(tw.scrollTrigger||tw.vars.repeat) return;
+        var tg=tw.targets&&tw.targets(); if(tg&&tg.length&&tg[0].nodeType&&heroSec.contains(tg[0])) tw.progress(1); });
+      if(t) t.progress(1); hIO.disconnect(); });
+    w.addEventListener('load',function(){ hIO.observe(heroSec); });
+  }
 
   /* ---------- 21st.dev / Magic UI: highlighter (rough-notation port) ---------- */
   function rnd(a){return (Math.random()*2-1)*a;}
@@ -1122,34 +1206,43 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
     var mx=(x1+x2)/2+rnd(j), my=(y1+y2)/2+rnd(j*.6);
     return 'M'+(x1+rnd(j*.5)).toFixed(1)+' '+(y1+rnd(j*.5)).toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+(x2+rnd(j*.5)).toFixed(1)+' '+(y2+rnd(j*.5)).toFixed(1);
   }
-  function drawHL(el){
-    if(el._hl) return; el._hl=1;
+  /* draws one rough stroke set per line the phrase occupies, so a highlighted phrase can wrap like normal text */
+  function hlSig(el){return [].map.call(el.getClientRects(),function(r){return Math.round(r.left)+','+Math.round(r.width);}).join('|');}
+  function drawHL(el,instant){
+    if(el._hl&&!instant) return; el._hl=1;
+    if(el._svg){el._svg.remove();el._svg=null;}
     var type=el.dataset.hl||'highlight', color=el.dataset.hlColor||'#F9C9BE';
-    var wdt=el.offsetWidth, h=el.offsetHeight, pad=2, iterations=2;
+    var pad=2, iterations=2;
     var ns='http://www.w3.org/2000/svg', svg=d.createElementNS(ns,'svg');
-    svg.setAttribute('width',wdt);svg.setAttribute('height',h);svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('aria-hidden','true');svg.setAttribute('width',1);svg.setAttribute('height',1);
+    if(type==='strike'){svg.style.zIndex=2;}
+    el.appendChild(svg); el._svg=svg;
+    var o=svg.getBoundingClientRect(), rs=[].slice.call(el.getClientRects()).filter(function(r){return r.width>1;});
+    if(!rs.length) rs=[el.getBoundingClientRect()];
+    el._sig=hlSig(el);
     var lines=[];
-    for(var i=0;i<iterations;i++){
-      if(type==='highlight') lines.push({d:roughLine(-pad,h*.55,wdt+pad,h*.52,2),sw:h*.62,op:.9});
-      else if(type==='underline') lines.push({d:roughLine(-pad,h*.96,wdt+pad,h*.94,1.6),sw:2.2,op:1});
-      else lines.push({d:roughLine(-pad*3,h*.56,wdt+pad*3,h*.5,h*.06),sw:Math.max(4,h*.075),op:1});
-    }
-    var total=(+el.dataset.hlDur||800)/1000, delay=+el.dataset.hlDelay||0;
+    rs.forEach(function(r){
+      var x=r.left-o.left, y=r.top-o.top, wdt=r.width, h=r.height;
+      for(var i=0;i<iterations;i++){
+        if(type==='highlight'){ var cap=Math.min(wdt/2-1,h*.31-4); lines.push({d:roughLine(x+cap,y+h*.55,x+wdt-cap,y+h*.52,2),sw:h*.62,op:.9}); }
+        else if(type==='underline') lines.push({d:roughLine(x-pad,y+h*.96,x+wdt+pad,y+h*.94,1.6),sw:2.2,op:1});
+        else lines.push({d:roughLine(x-pad*3,y+h*.56,x+wdt+pad*3,y+h*.5,h*.06),sw:Math.max(4,h*.075),op:1});
+      }
+    });
+    var total=(+el.dataset.hlDur||800)/1000, delay=+el.dataset.hlDelay||0, seg=total/iterations;
     lines.forEach(function(L,k){
       var p=d.createElementNS(ns,'path');p.setAttribute('d',L.d);p.setAttribute('stroke',color);p.setAttribute('stroke-width',L.sw);p.setAttribute('opacity',L.op);
-      if(type==='strike'){p.style.mixBlendMode='normal';}
       svg.appendChild(p);
-      var len=p.getTotalLength?0:0;
+      if(instant||reduce) return;
       requestAnimationFrame(function(){
-        len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
-        if(reduce){p.style.strokeDashoffset=0;return;}
-        p.style.transition='stroke-dashoffset '+(total/iterations)+'s ease-out '+(delay+k*total/iterations)+'s';
+        var len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+        p.style.transition='stroke-dashoffset '+seg+'s ease-out '+(delay+k*seg)+'s';
         requestAnimationFrame(function(){p.style.strokeDashoffset=0;});
       });
     });
-    if(type==='strike'){svg.style.zIndex=2;}
-    el.appendChild(svg);
   }
+  var hlT; w.addEventListener('resize',function(){clearTimeout(hlT);hlT=setTimeout(function(){
+    d.querySelectorAll('.hl').forEach(function(el){ if(el._hl&&el._sig!==hlSig(el)) drawHL(el,true); });},150);});
   var hls=d.querySelectorAll('.hl');
   if('IntersectionObserver' in w){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){drawHL(e.target);io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
@@ -1187,15 +1280,15 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
   var sn=d.getElementById('sn'), digits=[];
   function buildSN(n){
     sn.innerHTML='';digits=[];
-    for(var k=0;k<n;k++){var dd=d.createElement('span');dd.className='sn-d';var col=[];
-      for(var i=0;i<10;i++){var s=d.createElement('span');s.textContent=i;dd.appendChild(s);col.push(s);}
-      sn.appendChild(dd);digits.push(col);}
+    for(var k=0;k<n;k++){var dd=d.createElement('span');dd.className='sn-d';var strip=d.createElement('i');strip.className='sn-s';
+      for(var i=0;i<10;i++){var s=d.createElement('b');s.textContent=i;strip.appendChild(s);}
+      dd.appendChild(strip);sn.appendChild(dd);digits.push(strip);}
   }
   function renderSN(v){ // v: continuous value, two digits (01..06)
     var places=[10,1];
-    digits.forEach(function(col,k){
+    digits.forEach(function(strip,k){ /* one transform per digit column (was one per numeral) */
       var place=places[k], pv=(v/place)%10; if(place===10) pv=Math.floor(v/10)%10;
-      col.forEach(function(s,i){var off=(10+i-pv)%10; if(off>5) off-=10; s.style.transform='translateY('+(off*100)+'%)';});
+      strip.style.transform='translateY('+(-pv*10).toFixed(3)+'%)';
     });
   }
   buildSN(2);
@@ -1235,6 +1328,7 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
   ['name','phone','area'].forEach(function(n){f[n].addEventListener('input',function(){err(n,'');});});
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Plan your sessions", "title": "Build your treatment plan", "sub": "Pick the visits you think you need, see a rough total, then send the plan to Dr. Manav on WhatsApp. He confirms after the assessment.", "merchant": "Dr. Manav Iqbal", "merchantSub": "Physiotherapist · Lahore", "whatsapp": "923218827638", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Clinic visits", "items": [{"name": "First assessment", "price": 2500, "unit": "per visit", "qty": 1, "min": 0, "max": 1}, {"name": "Follow-up session", "price": 2000, "unit": "per session", "qty": 4, "min": 0, "max": 20}, {"name": "Six-session plan", "price": 11000, "unit": "per plan", "min": 0, "max": 3}]}, {"label": "Rehab", "items": [{"name": "Post-op rehab session", "price": 2500, "unit": "per session", "min": 0, "max": 20}, {"name": "Stroke rehab session", "price": 2500, "unit": "per session", "min": 0, "max": 20}, {"name": "Sports injury session", "price": 2200, "unit": "per session", "min": 0, "max": 20}]}, {"label": "Extras", "items": [{"name": "Kinesio taping", "price": 800, "unit": "per application", "min": 0, "max": 10}, {"name": "Exercise band kit", "price": 1500, "unit": "per kit", "min": 0, "max": 3}, {"name": "Home visit (ask us)", "price": 4000, "unit": "per visit", "min": 0, "max": 10}]}], "note": "Sample prices for this concept. Dr. Manav confirms your real plan and fees on WhatsApp.", "waIntro": "Assalam o Alaikum Dr. Manav, here is the physiotherapy plan I'm thinking of:", "thanks": "Get well soon. See you at the clinic"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1329,6 +1423,7 @@ footer a:hover{border-bottom-color:var(--coral);color:#fff}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1509,6 +1604,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

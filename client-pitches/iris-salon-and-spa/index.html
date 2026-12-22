@@ -1092,6 +1092,7 @@ p{text-wrap:pretty}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan & price", "title": "Plan your visit", "sub": "Add the treatments you want, see a starting total, then slide to send the list to Iris on WhatsApp.", "merchant": "Iris Salon & Spa", "merchantSub": "Gulberg II · Lahore", "whatsapp": "923018467799", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Hair", "items": [{"name": "Cut & blow-dry", "price": 3500, "unit": "per visit", "qty": 1}, {"name": "Global colour", "price": 9000, "unit": "per visit"}, {"name": "Keratin treatment", "price": 18000, "unit": "per visit"}, {"name": "Hair spa & protein", "price": 4500, "unit": "per visit"}]}, {"label": "Skin & nails", "items": [{"name": "Hydra facial", "price": 8500, "unit": "per session", "qty": 1}, {"name": "Classic facial", "price": 4000, "unit": "per session"}, {"name": "Mani & pedi", "price": 5000, "unit": "per visit", "qty": 1}, {"name": "Gel polish, hands", "price": 2500, "unit": "per visit"}]}, {"label": "Spa", "items": [{"name": "Head & shoulder, 30 min", "price": 2500, "unit": "per session"}, {"name": "Full body, 60 min", "price": 6500, "unit": "per session"}, {"name": "Hot stone massage", "price": 8000, "unit": "per session"}, {"name": "Moroccan bath", "price": 7500, "unit": "per session"}]}, {"label": "Bridal", "items": [{"name": "Bridal trial", "price": 8000, "unit": "per trial"}, {"name": "Mehndi / nikkah look", "price": 25000, "unit": "per look"}, {"name": "Barat bridal makeup", "price": 45000, "unit": "per look"}, {"name": "Party makeup", "price": 8000, "unit": "per person"}]}], "note": "Sample prices for this concept. Iris confirms the final price on WhatsApp before your visit.", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1186,6 +1187,7 @@ p{text-wrap:pretty}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1366,6 +1368,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

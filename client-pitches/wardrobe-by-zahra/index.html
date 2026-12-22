@@ -927,6 +927,7 @@ fieldset.f{border:0;padding:0;margin:0}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "The estimate", "title": "Plan your wedding wardrobe", "sub": "Choose a look for each function, see roughly where it lands, then send the list to the atelier on WhatsApp before your consultation.", "merchant": "Wardrobe by Zahra", "merchantSub": "The atelier · Lahore", "whatsapp": "923415918304", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Bridal", "items": [{"name": "Baraat bridal", "price": 350000, "unit": "per piece", "qty": 1, "max": 2}, {"name": "Nikkah look", "price": 250000, "unit": "per piece", "max": 2}, {"name": "Walima look", "price": 280000, "unit": "per piece", "max": 2}]}, {"label": "Formal", "items": [{"name": "Mehndi outfit", "price": 75000, "unit": "per piece", "qty": 1, "max": 5}, {"name": "Dholki outfit", "price": 60000, "unit": "per piece", "max": 5}, {"name": "Event formal", "price": 85000, "unit": "per piece", "max": 5}]}, {"label": "Luxury Pret", "items": [{"name": "Pret two-piece", "price": 28000, "unit": "per piece", "qty": 2, "max": 10}, {"name": "Pret three-piece", "price": 38000, "unit": "per piece", "max": 10}, {"name": "Organza dupatta", "price": 15000, "unit": "per piece", "max": 10}]}], "note": "Sample prices for this concept, not the house's rates. The atelier quotes on WhatsApp after the consultation.", "slideLabel": "Slide to send to the atelier", "thanks": "Shukriya! See you at the atelier"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1021,6 +1022,7 @@ fieldset.f{border:0;padding:0;margin:0}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1201,6 +1203,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

@@ -960,6 +960,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Plan & price it", "title": "Put the flowers on the counter", "sub": "Add bouquets, wedding bits or stage work, watch the total, then slide to send the list to Hamza on WhatsApp.", "merchant": "Hamza Flower Shop", "merchantSub": "Liberty Market · Lahore", "whatsapp": "923084657755", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bouquets", "items": [{"name": "Hand-tied rose bouquet", "price": 2500, "unit": "each", "qty": 1, "max": 20}, {"name": "Seasonal mixed bouquet", "price": 3500, "unit": "each", "max": 20}, {"name": "Basket arrangement", "price": 4500, "unit": "each", "max": 20}, {"name": "Imported tulips, 10", "price": 6500, "unit": "per bunch", "max": 10}]}, {"label": "Wedding bits", "items": [{"name": "Motia gajray", "price": 400, "unit": "per pair", "qty": 2, "step": 2, "max": 60}, {"name": "Rose pattiyan", "price": 1200, "unit": "per kg", "max": 30}, {"name": "Nikah table flowers", "price": 15000, "unit": "per setup", "max": 3}, {"name": "Table centrepiece", "price": 2500, "unit": "each", "max": 40}]}, {"label": "Stage & entry", "items": [{"name": "Stage backdrop", "price": 60000, "unit": "per stage", "max": 3}, {"name": "Entrance arch", "price": 35000, "unit": "each", "max": 3}, {"name": "Walkway pillars", "price": 8000, "unit": "per pair", "max": 10}]}], "note": "Sample prices for this concept. Hamza confirms the final quote on WhatsApp.", "thanks": "Shukriya! Phool taiyar milenge"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1054,6 +1055,7 @@ footer{background:var(--leaf);color:var(--cream);padding:80px 0 30px;overflow:hi
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1234,6 +1236,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

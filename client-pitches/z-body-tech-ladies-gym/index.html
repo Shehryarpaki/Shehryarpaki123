@@ -104,9 +104,9 @@ a{color:inherit}
   .half.r{height:44svh}
   .word{font-size:22.5vw}
   .half.l .word{bottom:52px}
-  .half.r .word{bottom:auto;top:62px;right:3vw}
-  .half.r::after{background:linear-gradient(0deg,rgba(90,40,20,0) 40%,rgba(80,36,18,.7))}
-  .half.r .tag{top:auto;bottom:18px}
+  .half.r .word{bottom:-.1em;top:auto;right:3vw}
+  .half.r::after{background:linear-gradient(180deg,rgba(90,40,20,0) 50%,rgba(80,36,18,.72))}
+  .half.r .tag{top:66px;bottom:auto}
   .join{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-48px 4vw -54px;border-radius:44px;padding:30px 22px 26px}
   @keyframes slideL{from{transform:translateY(40%)}to{transform:translateY(0)}}
   @keyframes slideR{from{transform:translateY(-40%)}to{transform:translateY(0)}}
@@ -122,7 +122,7 @@ a{color:inherit}
 .vel span{font:700 clamp(40px,7vw,96px)/1 var(--d);letter-spacing:-.03em;padding:0 .35em;white-space:nowrap}
 .vel span.o{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
 .vel em{display:inline-block;width:.9em;height:.42em;border-radius:99px;background:var(--sage-l);flex:none;font-size:clamp(40px,7vw,96px)}
-@media(max-width:760px){.vel{padding-top:72px}}
+@media(max-width:760px){.vel{padding-top:26px}}
 
 /* sections */
 .sec{padding:clamp(80px,11vw,150px) 0}
@@ -144,9 +144,12 @@ a{color:inherit}
 /* 21st.dev image comparison */
 .cmp{position:relative;aspect-ratio:4/5;border-radius:240px 240px 28px 28px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--sage-d)}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cmp .ci-l{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
-.cmp .ci-r{clip-path:inset(0 0 0 var(--p,50%))}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--bone)}
+/* compositor-only compare: the left photo sits in a sliding window (translate, no clip-path repaint) */
+.cmp .cl{position:absolute;inset:0;overflow:hidden;z-index:1;transform:translateX(-50%);will-change:transform}
+.cmp .cl img{transform:translateX(50%);will-change:transform}
+.cmp .bar{position:absolute;inset:0;z-index:2;pointer-events:none;will-change:transform}
+.cmp .bar::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--bone)}
+.cmp .lab{z-index:3}
 .cmp .knob{position:absolute;top:50%;left:50%;width:64px;height:34px;margin:-17px 0 0 -32px;border-radius:99px;background:var(--bone);color:var(--sage-dd);display:grid;place-items:center;font:700 12px/1 var(--d);letter-spacing:.06em;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .cmp .lab{position:absolute;bottom:18px;font:700 13px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;background:rgba(31,41,29,.82);color:var(--bone);padding:8px 12px;border-radius:99px}
 .cmp .lab.a{left:18px}.cmp .lab.b{right:18px;background:rgba(164,80,44,.92)}
@@ -157,7 +160,7 @@ a{color:inherit}
 .mem{background:var(--sage-d);color:var(--bone)}
 .mem .sh h2{color:var(--bone)}.mem .sh p{color:#cfd6c7}.mem .sh .n{color:var(--terra-l);border-color:var(--terra-l)}
 .stack{display:grid;gap:28px;padding-bottom:10vh}
-.card{position:sticky;top:96px;display:grid;grid-template-columns:1.1fr 1fr;min-height:min(520px,72vh);border-radius:36px;overflow:hidden;background:var(--bone);color:var(--ink)}
+.card{position:sticky;top:96px;transform-origin:50% 0;display:grid;grid-template-columns:1.1fr 1fr;min-height:min(520px,72vh);border-radius:36px;overflow:hidden;background:var(--bone);color:var(--ink)}
 .card:nth-child(2){background:var(--terra-l);top:116px}
 .card:nth-child(3){background:var(--sage-l);top:136px}
 .card .tx{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;gap:14px}
@@ -173,11 +176,14 @@ a{color:inherit}
 .card .ph{position:relative;margin:14px;border-radius:26px;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .row{display:flex;gap:8px;flex-wrap:wrap}
+.card>.dim{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;border-radius:inherit}
+[data-zpix]{position:relative}.zpx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:760px){.card{grid-template-columns:1fr;top:84px;min-height:0}.card:nth-child(2){top:96px}.card:nth-child(3){top:108px}.card .ph{height:190px;order:-1;margin:10px 10px 0}}
 
 /* 30-day starter */
 .start{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 .fillp{font:600 clamp(24px,2.7vw,38px)/1.2 var(--d);letter-spacing:-.02em;color:var(--sage-dd);margin:0}
+.mk-js:not(.mk-static) .fillp{will-change:transform} /* own layer: the scrubbed word fill repaints only this paragraph */
 .prog{margin-top:44px}
 .prog .top{display:flex;justify-content:space-between;align-items:baseline;font:600 13px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .prog .big{font:800 clamp(64px,8vw,120px)/.85 var(--d);letter-spacing:-.05em;color:var(--terra-d)}
@@ -233,9 +239,11 @@ a{color:inherit}
 .btrail{pointer-events:none;position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;-webkit-mask:linear-gradient(transparent,transparent) padding-box,linear-gradient(#000,#000) border-box;-webkit-mask-composite:source-in;mask:linear-gradient(transparent,transparent) padding-box intersect,linear-gradient(#000,#000) border-box}
 .btrail i{position:absolute;width:90px;aspect-ratio:1;background:radial-gradient(circle,var(--terra) 0,var(--terra) 30%,transparent 70%);offset-path:rect(0 auto auto 0 round 90px);offset-distance:0%;animation:btr 7s linear infinite}
 @keyframes btr{to{offset-distance:100%}}
+.btrail.waapi i{offset-path:none;animation:none;left:-45px;top:-45px;will-change:transform}
 @supports not (offset-path:rect(0 auto auto 0)){.btrail{display:none}}
 .mk-static .btrail i{animation:none}
 .btrail:not(.on) i{animation-play-state:paused}
+[data-qz]:not(.zin) .qz-slide-label{animation-play-state:paused}
 .fm{display:grid;gap:16px}
 .fm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fm label{display:grid;gap:6px;font:600 13.5px/1.2 var(--b);color:var(--sage-dd)}
@@ -322,7 +330,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
     <div class="word" aria-hidden="true">Train</div>
   </div>
   <div class="half r">
-    <div data-liquid data-liquid-strength="1.1" style="position:absolute;inset:0;overflow:hidden"><img crossorigin="anonymous" src="https://images.pexels.com/photos/3985331/pexels-photo-3985331.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="A beautician brushing a face mask onto a client during a facial" style="width:100%;height:100%;object-fit:cover;object-position:70% 40%"></div>
+    <div data-liquid data-liquid-strength="1.1" style="position:absolute;inset:0;overflow:hidden"><img crossorigin="anonymous" src="https://images.pexels.com/photos/4586717/pexels-photo-4586717.jpeg?auto=compress&cs=tinysrgb&w=1400" width="1400" height="933" alt="A beautician brushing a face mask onto a client during a facial" style="width:100%;height:100%;object-fit:cover;object-position:58% 30%"></div>
     <div class="tag">The salon<i>02</i></div>
     <div class="word" aria-hidden="true">Glow</div>
   </div>
@@ -356,8 +364,8 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
       <div>
         <!-- 21st.dev / Motion Primitives: image-comparison -->
         <div class="cmp" data-cmp role="slider" tabindex="0" aria-label="Drag to compare the gym and the salon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-          <img class="ci-l" loading="lazy" src="https://images.pexels.com/photos/4162451/pexels-photo-4162451.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="1375" alt="A rack of dumbbells on the gym floor">
-          <img class="ci-r" loading="lazy" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=80" width="1100" height="1375" alt="A quiet salon with styling chairs and mirrors">
+          <div class="cl"><img class="ci-l" loading="lazy" decoding="async" src="https://images.pexels.com/photos/4162451/pexels-photo-4162451.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="1375" alt="A rack of dumbbells on the gym floor"></div>
+          <img class="ci-r" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=80" width="1100" height="1375" alt="A quiet salon with styling chairs and mirrors">
           <div class="bar"><div class="knob" aria-hidden="true">&lsaquo; &rsaquo;</div></div>
           <span class="lab a">Train</span><span class="lab b">Glow</span>
         </div>
@@ -370,7 +378,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
 <section class="sec mem" id="plans" aria-labelledby="plans-h">
   <div class="wrap">
     <div class="sh"><div class="n">02</div><div><h2 id="plans-h">Pick how you want to come in.</h2><p>Three simple ways to join. <span class="sample">Sample prices</span> The real fees are confirmed on WhatsApp.</p></div></div>
-    <div class="stack" data-stack>
+    <div class="stack" data-zstack>
       <article class="card">
         <div class="tx">
           <div class="no">A · Monthly</div>
@@ -379,7 +387,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
           <div class="pr num">from Rs 4,000<small>per month · sample price</small></div>
           <div class="row"><a class="pill pill-t" target="_blank" rel="noopener" href="https://wa.me/923043517196?text=Assalam%20o%20alaikum%2C%20I%27m%20asking%20about%20the%20monthly%20gym%20membership.">Ask about this</a></div>
         </div>
-        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1000&q=80" width="1000" height="1100" alt="Close-up of black dumbbells lined up on a rack"></div>
+        <div class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1000&q=80" width="1000" height="1100" alt="Close-up of black dumbbells lined up on a rack"></div>
       </article>
       <article class="card">
         <div class="tx">
@@ -389,7 +397,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
           <div class="pr num">from Rs 6,500<small>per month · sample price</small></div>
           <div class="row"><a class="pill pill-t" target="_blank" rel="noopener" href="https://wa.me/923043517196?text=Assalam%20o%20alaikum%2C%20I%27m%20asking%20about%20the%20gym%20%2B%20salon%20membership.">Ask about this</a></div>
         </div>
-        <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=80" width="1000" height="1100" alt="A stylist blow-drying a client's hair in the salon"></div>
+        <div class="ph"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=80" width="1000" height="1100" alt="A stylist blow-drying a client's hair in the salon"></div>
       </article>
       <article class="card">
         <div class="tx">
@@ -399,7 +407,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
           <div class="pr num">from Rs 12,000<small>per month · sample price</small></div>
           <div class="row"><a class="pill pill-t" target="_blank" rel="noopener" href="https://wa.me/923043517196?text=Assalam%20o%20alaikum%2C%20I%27m%20asking%20about%20personal%20training.">Ask about this</a></div>
         </div>
-        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/4162441/pexels-photo-4162441.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1100" alt="Wooden gymnastic rings hanging from straps"></div>
+        <div class="ph"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/4162441/pexels-photo-4162441.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1100" alt="Wooden gymnastic rings hanging from straps"></div>
       </article>
     </div>
   </div>
@@ -418,7 +426,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
           <div class="wk"><div><b>Week 1</b>Learn the floor</div><div><b>Week 2</b>Three visits</div><div><b>Week 3</b>Add weights</div><div><b>Week 4</b>Your own routine</div></div>
         </div>
       </div>
-      <div class="ph" data-clip><img loading="lazy" src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=1100&q=80" width="1100" height="1375" alt="Rolled-up exercise mats in green, grey and purple stored on shelves"></div>
+      <div class="ph" data-clip><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=1100&q=80" width="1100" height="1375" alt="Rolled-up exercise mats in green, grey and purple stored on shelves"></div>
     </div>
   </div>
 </section>
@@ -442,7 +450,7 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
   <div class="wrap">
     <div class="sh"><div class="n">05</div><div><h2 id="salon-h">The salon menu.</h2><p><span class="sample">Sample prices</span> Real rates are on WhatsApp. Members of plan B get one of these each month.</p></div></div>
     <div class="salon">
-      <div class="ph" data-pixel><img loading="lazy" src="https://images.pexels.com/photos/3985302/pexels-photo-3985302.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1333" alt="A beautician's gloved hands giving a facial massage"></div>
+      <div class="ph" data-zpix><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/4586719/pexels-photo-4586719.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="1500" alt="A beautician in pink gloves brushing a face mask onto a client during a facial"></div>
       <div class="menu">
         <h3>Threading &amp; wax</h3>
         <ul class="ml num">
@@ -558,8 +566,10 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
 /* 21st.dev / Motion Primitives: image-comparison (vanilla port: drag/touch sets a spring-less percentage; keyboard arrows too) */
 (function(){
   document.querySelectorAll('[data-cmp]').forEach(function(el){
-    var drag=false,raf=0,pend=50;
-    function set(p){pend=Math.min(100,Math.max(0,p));if(!raf)raf=requestAnimationFrame(function(){raf=0;el.style.setProperty('--p',pend+'%');el.setAttribute('aria-valuenow',Math.round(pend));});}
+    var drag=false,raf=0,pend=50,shown=50,cl=el.querySelector('.cl'),ci=cl.firstElementChild,bar=el.querySelector('.bar');
+    function set(p){pend=Math.min(100,Math.max(0,p));if(!raf)raf=requestAnimationFrame(function(){raf=0;
+      cl.style.transform='translateX('+(pend-100)+'%)';ci.style.transform='translateX('+(100-pend)+'%)';bar.style.transform='translateX('+(pend-50)+'%)';
+      var n=Math.round(pend);if(n!==shown){shown=n;el.setAttribute('aria-valuenow',n);}});}
     function at(x){var r=el.getBoundingClientRect();set((x-r.left)/r.width*100);}
     var fine=matchMedia('(pointer:fine)').matches;
     el.addEventListener('pointerdown',function(e){drag=true;at(e.clientX);});
@@ -594,9 +604,23 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
   });
 })();
 
-/* border-trail only animates while visible */
-(function(){var b=document.querySelector('.btrail');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.add('on');return;}
-  new IntersectionObserver(function(es){b.classList.toggle('on',es[0].isIntersecting);}).observe(b);})();
+/* perf: booking slider shimmer (background-clip text, repaints every frame) only runs while the booking section is on screen */
+(function(){var q=document.querySelector('[data-qz]');if(!q||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){q.classList.toggle('zin',es[0].isIntersecting);}).observe(q);})();
+
+/* border-trail only animates while visible.
+   perf: the glow travels with a WAAPI transform animation (runs on the compositor) instead of a main-thread offset-path animation */
+(function(){var b=document.querySelector('.btrail');if(!b)return;var dot=b.querySelector('i'),an=null,vis=false;
+  var ok=dot&&dot.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('mk-static');
+  function build(){if(!ok)return;var w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;var t=an?an.currentTime:0;if(an)an.cancel();
+    var P=2*(w+h),a=w/P,c=(w+h)/P,d=(2*w+h)/P;
+    an=dot.animate([{transform:'translate(0px,0px)',offset:0},{transform:'translate('+w+'px,0px)',offset:a},{transform:'translate('+w+'px,'+h+'px)',offset:c},{transform:'translate(0px,'+h+'px)',offset:d},{transform:'translate(0px,0px)',offset:1}],{duration:7000,iterations:Infinity});
+    an.currentTime=t||0;if(!vis)an.pause();}
+  if(ok){b.classList.add('waapi');build();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,200);});
+    if('ResizeObserver' in window)new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(build,200);}).observe(b);}
+  function show(v){vis=v;b.classList.toggle('on',v);if(an){v?an.play():an.pause();}}
+  if(!('IntersectionObserver' in window)){show(true);return;}
+  new IntersectionObserver(function(es){show(es[0].isIntersecting);}).observe(b);})();
 
 /* booking form -> WhatsApp */
 (function(){
@@ -618,6 +642,42 @@ body .qz-kicker{color:var(--terra-d);font-weight:600}
     window.open(url,'_blank','noopener');
   });
 })();
+
+
+/* perf: stacking cards = scale + black overlay opacity (compositor-only; replaces a scrubbed filter:brightness that repainted every frame) */
+window.addEventListener('DOMContentLoaded',function(){
+  var H=document.documentElement;
+  document.querySelectorAll('[data-zstack]').forEach(function(wrap){
+    var cards=[].slice.call(wrap.children),tws=[];
+    cards.forEach(function(c,i){c.style.zIndex=i+1;var dm=document.createElement('i');dm.className='dim';dm.setAttribute('aria-hidden','true');c.appendChild(dm);
+      if(i===cards.length-1||!window.gsap||!window.ScrollTrigger||H.classList.contains('mk-static')||H.classList.contains('mk-light'))return;
+      c.style.willChange="transform";dm.style.willChange="opacity";
+      var top=parseFloat(getComputedStyle(c).top)||80;
+      var tl=gsap.timeline({scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top '+top+'px',scrub:true}});
+      tl.to(c,{scale:.92,ease:'none'},0).to(dm,{opacity:.38,ease:'none'},0);tws.push(tl);});
+    document.addEventListener('mk:light',function(){tws.forEach(function(t){try{t.scrollTrigger.kill(true);t.progress(0).kill();}catch(e){}});});
+  });
+  /* perf: pixel reveal from a tiny pre-cropped copy; redraw only when the block count changes */
+  document.querySelectorAll('[data-zpix]').forEach(function(el){
+    var im=el.querySelector('img');if(!im||!window.gsap||!window.ScrollTrigger||H.classList.contains('mk-static'))return;
+    var c=document.createElement('canvas');c.className='zpx';c.setAttribute('aria-hidden','true');el.appendChild(c);
+    var x=c.getContext('2d'),src=null,bmp=null,last=-1,W=0,Hh=0,o=document.createElement('canvas'),ox=o.getContext('2d');
+    function prep(){W=el.clientWidth;Hh=el.clientHeight;if(!W||!im.naturalWidth)return false;
+      c.width=W;c.height=Hh;var M=128,sc=M/Math.max(W,Hh);src=document.createElement('canvas');src.width=Math.ceil(W*sc);src.height=Math.ceil(Hh*sc);
+      var S=bmp||im,nw=bmp?bmp.width:im.naturalWidth,nh=bmp?bmp.height:im.naturalHeight,ir=nw/nh,cr=W/Hh,sw,sh,sx,sy;if(ir>cr){sh=nh;sw=sh*cr;sx=(nw-sw)/2;sy=0;}else{sw=nw;sh=sw/cr;sx=0;sy=(nh-sh)/2;}
+      try{src.getContext('2d').drawImage(bmp||im,sx,sy,sw,sh,0,0,src.width,src.height);}catch(e){c.remove();return false;}return true;}
+    function draw(p){var blocks=Math.max(1,Math.round(4+p*p*120));if(blocks===last||!src)return;last=blocks;
+      var bw=Math.ceil(blocks*W/Math.max(W,Hh)),bh=Math.ceil(blocks*Hh/Math.max(W,Hh));o.width=bw;o.height=bh;
+      ox.drawImage(src,0,0,bw,bh);x.imageSmoothingEnabled=false;x.drawImage(o,0,0,bw,bh,0,0,W,Hh);}
+    var st={p:0};
+    function go(){gsap.to(st,{p:1,duration:1.4,ease:'power2.in',onUpdate:function(){draw(st.p);},onComplete:function(){gsap.to(c,{opacity:0,duration:.3,onComplete:function(){c.remove();}});}});}
+    function init(){if(!prep()){c.remove();return;}draw(0);ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:go});}
+    /* decode off the main thread first, so the first pixel frame never stalls scrolling */
+    function ready(){if(!window.createImageBitmap||!window.fetch)return init();
+      fetch(im.currentSrc||im.src,{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(bl){return createImageBitmap(bl,{resizeWidth:320,resizeQuality:'low'});}).then(function(b){bmp=b;init();},init);}
+    if(im.complete&&im.naturalWidth)ready();else im.addEventListener('load',ready,{once:true});
+  });
+});
 
 /* 30-day progress bar fills with scroll (scaleX only) */
 window.addEventListener('DOMContentLoaded',function(){
@@ -1041,6 +1101,7 @@ window.addEventListener('DOMContentLoaded',function(){
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "07 / Plan your month", "title": "Plan your month, gym and salon", "sub": "Pick a membership, add salon visits or training, and one slide sends the whole plan to us on WhatsApp.", "merchant": "Z Body Tech", "merchantSub": "Ladies gym & salon · Lahore", "whatsapp": "923043517196", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Gym", "items": [{"name": "First visit", "price": 0, "unit": "free trial", "qty": 1, "max": 1}, {"name": "Monthly gym", "price": 4000, "unit": "per month", "max": 3}, {"name": "Gym + salon", "price": 6500, "unit": "per month", "max": 3}, {"name": "Admission fee", "price": 1500, "unit": "one time", "max": 1}]}, {"label": "Training", "items": [{"name": "Personal training", "price": 12000, "unit": "per month", "max": 3}, {"name": "Single 1:1 session", "price": 1500, "unit": "per session", "max": 8}, {"name": "30-day starter plan", "price": 2000, "unit": "one time", "max": 1}]}, {"label": "Salon", "items": [{"name": "Eyebrows threading", "price": 250, "unit": "per visit", "max": 6}, {"name": "Cleansing facial", "price": 2500, "unit": "per visit", "max": 4}, {"name": "Wash and blow-dry", "price": 1200, "unit": "per visit", "max": 6}, {"name": "Hair cut", "price": 1500, "unit": "per visit", "max": 3}, {"name": "Arms wax", "price": 1200, "unit": "per visit", "max": 4}]}], "note": "Sample prices for this concept only. Real fees are confirmed by Z Body Tech on WhatsApp.", "waIntro": "Assalam o alaikum Z Body Tech, I'd like to plan this month:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Train today. Glow after."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1135,6 +1196,7 @@ window.addEventListener('DOMContentLoaded',function(){
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1315,6 +1377,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

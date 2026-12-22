@@ -898,6 +898,7 @@ footer a:hover{color:var(--gold-300)}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Bring the khandaan", "title": "Price your table at Ziafat", "sub": "Count the grown-ups and the kids, pick your sitting and add a cake for the birthday guest. Under 4 eats free. One slide sends it to us on WhatsApp.", "merchant": "Ziafat Gulberg", "merchantSub": "Gulberg II · Lahore", "whatsapp": "923456789104", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Buffet", "items": [{"name": "Dinner buffet, adult", "price": 3300, "unit": "per person + tax", "qty": 8, "max": 200}, {"name": "Dinner buffet, kids 4–10", "price": 1650, "unit": "per child + tax", "qty": 3, "max": 100}, {"name": "Lunch buffet, adult", "price": 2700, "unit": "per person + tax", "max": 200}, {"name": "Lunch buffet, kids 4–10", "price": 1650, "unit": "per child + tax", "max": 100}]}, {"label": "Ramadan", "items": [{"name": "Iftar buffet, adult", "price": 3500, "unit": "per person + tax", "max": 200}, {"name": "Iftar buffet, kids 4–10", "price": 1750, "unit": "per child + tax", "max": 100}, {"name": "Sehri buffet", "price": 2200, "unit": "per person + tax", "max": 200}]}, {"label": "Extras", "items": [{"name": "Birthday cake, 2 lb", "price": 3500, "unit": "each", "qty": 1, "max": 5}, {"name": "Reserved section, 20+ guests", "price": 15000, "unit": "per booking", "max": 1}, {"name": "Balloon & table decor", "price": 6000, "unit": "per table", "max": 10}]}], "note": "Buffet rates are the sample prices on this concept page, Ramadan and extras are samples too. Ziafat confirms your table and the final bill on WhatsApp.", "waIntro": "Assalam o Alaikum Ziafat! I would like to book a table for:", "thanks": "Shukriya! Table lock karwayein"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -992,6 +993,7 @@ footer a:hover{color:var(--gold-300)}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1172,6 +1174,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

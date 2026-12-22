@@ -1090,6 +1090,7 @@ details p{padding:0 0 22px;color:#4a3d30;max-width:56ch}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Daawat ka hisaab", "title": "Plan the menu for your guests", "sub": "Set the headcount for each function, add the BBQ counter and the extras. The degs add themselves up, and one slide sends it to us on WhatsApp.", "merchant": "Wah G Wah Caterers", "merchantSub": "Canal Road · Lahore", "whatsapp": "923218333386", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Functions", "items": [{"name": "Mehndi menu", "price": 1800, "unit": "per head", "step": 25, "max": 1500}, {"name": "Barat menu", "price": 2400, "unit": "per head", "qty": 150, "step": 25, "max": 1500}, {"name": "Walima menu", "price": 2600, "unit": "per head", "step": 25, "max": 1500}, {"name": "Corporate lunch", "price": 1200, "unit": "per head", "step": 25, "max": 1500}]}, {"label": "Live BBQ", "items": [{"name": "Live BBQ counter", "price": 650, "unit": "per head", "qty": 150, "step": 25, "max": 1500}, {"name": "Fish tikka (winter)", "price": 400, "unit": "per head", "step": 25, "max": 1500}, {"name": "Live chaat & kabab counter", "price": 350, "unit": "per head", "step": 25, "max": 1500}]}, {"label": "Extras", "items": [{"name": "Chai on rotation", "price": 120, "unit": "per head", "step": 25, "max": 1500}, {"name": "Roghni naan upgrade", "price": 80, "unit": "per head", "step": 25, "max": 1500}, {"name": "Dessert table", "price": 300, "unit": "per head", "step": 25, "max": 1500}, {"name": "Event management, full night", "price": 75000, "unit": "per event", "max": 3}]}], "note": "Function and BBQ rates are the sample prices on this concept page, extras are samples too. The final quote comes on WhatsApp.", "waIntro": "Assalam o Alaikum Wah G Wah! Please send a quote for this menu:", "thanks": "Shukriya! WhatsApp pe bhejein"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1184,6 +1185,7 @@ details p{padding:0 0 22px;color:#4a3d30;max-width:56ch}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1364,6 +1366,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

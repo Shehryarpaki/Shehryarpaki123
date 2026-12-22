@@ -78,8 +78,8 @@ p{margin:0}
 @keyframes smk{0%{opacity:.5;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-70px) scale(3.4)}}
 .lhead.off .sm{animation:none;opacity:0}.lhead.off .lbeam,.lhead.off .lspot{opacity:0;transition:opacity .4s}
 .hero-row{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;margin-top:30px;color:var(--ink)}
-.hero-lede{font:500 clamp(20px,2.3vw,32px)/1.18 var(--display);letter-spacing:-.01em;max-width:23ch;text-wrap:balance}
-.hero-lede .l2{display:block;text-wrap:balance}
+.hero-lede{font:500 clamp(20px,2.3vw,32px)/1.18 var(--display);letter-spacing:-.01em;max-width:20ch}
+.hero-lede .dash{color:var(--laser-t)}
 .hero-sub{margin-top:16px;max-width:52ch;color:var(--muted)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .chip{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 10px;margin-top:22px;text-decoration:none}
@@ -93,7 +93,6 @@ p{margin:0}
 .polaroid figcaption b{color:var(--laser-t)}
 .tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(213,229,225,.85);border:1px solid rgba(21,23,26,.08);transform:rotate(-4deg)}
 @media (max-width:900px){.hero{padding:22px 0 54px}.hero-row{grid-template-columns:1fr;gap:34px}.polaroid{justify-self:center;width:84%;margin-top:0!important;margin-right:0!important}.hero-top span:nth-child(3){display:none}.bedframe{margin-left:-2vw;margin-right:-2vw}.bed-label{padding:0 2vw}.hero-top{gap:6px}.bed-label{font-size:9px}}
-@media (min-width:901px){.bl-r{right:auto!important;left:calc(50% - 8ch)}}
 /* section frame */
 .sec{padding:clamp(80px,11vw,150px) 0;position:relative}
 .sec-head{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;margin-bottom:clamp(40px,5vw,70px)}
@@ -103,8 +102,8 @@ p{margin:0}
 @media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:14px}}
 /* materials */
 .mats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.mat{position:relative;border:1px solid var(--line);background:#fff;padding:12px;display:flex;flex-direction:column;gap:12px;transition:translate .35s cubic-bezier(.2,.7,.2,1),border-color .25s}
-.mat:hover{translate:0 -6px;border-color:var(--laser)}
+.mat{position:relative;border:1px solid var(--line);background:#fff;padding:12px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mat:hover{transform:translateY(-6px)}
 .sw{aspect-ratio:1/1.15;position:relative;overflow:hidden}
 .sw:after{content:"";position:absolute;left:12%;top:50%;width:76%;height:1.5px;background:var(--laser);opacity:0;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s,opacity .2s;box-shadow:0 0 6px 1px rgba(225,29,72,.6)}
 .mat:hover .sw:after{opacity:1;transform:scaleX(1)}
@@ -124,7 +123,7 @@ p{margin:0}
 .mat h3{font:700 15px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .mat .spec{font:400 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
 .mat .code{position:absolute;top:18px;left:18px;font:400 10px/1 var(--mono);letter-spacing:.12em;color:rgba(21,23,26,.55)}
-.mats-note{margin-top:22px}
+.mats-note{margin-top:18px}
 @media (max-width:1000px){.mats{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.mats{grid-template-columns:repeat(2,1fr);gap:10px}}
 /* make grid */
@@ -139,7 +138,7 @@ p{margin:0}
 .mk .n{font:400 11px/1 var(--mono);color:var(--laser-t);letter-spacing:.1em}
 .mk p{color:var(--muted);font-size:14px;max-width:44ch}
 .mk1{grid-column:1/6}.mk1 .ph{aspect-ratio:4/5}
-.mk2{grid-column:6/13}.mk2 .ph{aspect-ratio:16/10}@media (min-width:901px){.mk2 .ph{aspect-ratio:9/8}}
+.mk2{grid-column:6/13}.mk2 .ph{aspect-ratio:16/10}
 .mk3{grid-column:1/5}.mk3 .ph{aspect-ratio:1/1}
 .mk4{grid-column:5/9;margin-top:60px}.mk4 .ph{aspect-ratio:3/4}
 .mk5{grid-column:9/13}.mk5 .ph{aspect-ratio:1/1}
@@ -262,6 +261,12 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
 .mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;display:none;gap:8px}
 .mbar a{flex:1;justify-content:center}
 @media (max-width:760px){.mbar{display:flex}body{padding-bottom:70px}}
+/* perf: clip-path wipe re-done with composited scale (same look: 76% box, image held at 1.06) */
+.mk-js:not(.mk-static) [data-clipr]{scale:.76;transition:scale 1.17s cubic-bezier(.65,0,.35,1)}
+.mk-js:not(.mk-static) [data-clipr] img{scale:1.395;transition:scale 1.17s cubic-bezier(.65,0,.35,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.mk-js [data-clipr].in,.mk-js [data-clipr].in img{scale:1}
+.beam.paused i,.spin.paused .ring{animation-play-state:paused}
+.mk-pixel{image-rendering:pixelated}
 </style>
 </head>
 <body data-cursor>
@@ -311,12 +316,12 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
         </div>
       </div>
       <span class="bed-label" style="left:0;bottom:-4px">X 000 → 820 mm (sample)</span>
-      <span class="bed-label bl-r" style="right:0;bottom:-4px">Birch ply · 6 mm</span>
+      <span class="bed-label" style="right:0;bottom:-4px">Birch ply · 6 mm</span>
     </div>
     </div>
     <div class="hero-row">
       <div>
-        <p class="hero-lede">Send us your logo or design on WhatsApp. <span class="l2">We print it, cut it or burn it into the material you choose.</span></p>
+        <p class="hero-lede">Send us your logo or design on WhatsApp <span class="dash">—</span> we print it, cut it or burn it into the material you choose.</p>
         <p class="hero-sub">UV printing, laser cutting and engraving from our Lahore workshop. Nameplates, shields, gifts, signboards and wedding cards. One piece or a full office order.</p>
         <div class="hero-cta">
           <a class="btn laser" href="https://wa.me/923334934643?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20send%20a%20design%20for%20laser%20%2F%20UV%20work." target="_blank" rel="noopener">WhatsApp 0333 4934643</a>
@@ -362,11 +367,11 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
     </div>
     <div class="mgrid">
       <article class="mk mk1"><div class="ph" data-pixel><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/38030787/pexels-photo-38030787.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="1350" alt="A hand holding a laser-cut wooden letter R"></div><div class="cap"><h3>Nameplates</h3><span class="n">01</span></div><p>House plates, desk plates, door names. Wood, acrylic or metal, cut letters or engraved.</p></article>
-      <article class="mk mk2"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/38030779/pexels-photo-38030779.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="667" alt="A laser module glowing violet as it engraves a wooden board"></div><div class="cap"><h3>Shields &amp; awards</h3><span class="n">02</span></div><p>School prize days, sports events, staff awards. Your logo and names engraved, one piece or a full set.</p></article>
+      <article class="mk mk2"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/38030779/pexels-photo-38030779.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="667" alt="A laser module glowing violet as it engraves a wooden board"></div><div class="cap"><h3>Shields &amp; awards</h3><span class="n">02</span></div><p>School prize days, sports events, staff awards. Your logo and names engraved, one piece or a full set.</p></article>
       <article class="mk mk3"><div class="ph" data-pixel><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/38030781/pexels-photo-38030781.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="600" alt="A floral drawing engraved into a round wooden slice"></div><div class="cap"><h3>Gift engraving</h3><span class="n">03</span></div><p>Names, dates and photos on wood, pens, bottles and frames.</p></article>
-      <article class="mk mk4"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7479038/pexels-photo-7479038.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="600" alt="Deep engraved lines and a circle cut into a pale board"></div><div class="cap"><h3>Signage</h3><span class="n">04</span></div><p>Shop boards, office signs and room numbers, printed or engraved.</p></article>
+      <article class="mk mk4"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7479038/pexels-photo-7479038.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="600" alt="Deep engraved lines and a circle cut into a pale board"></div><div class="cap"><h3>Signage</h3><span class="n">04</span></div><p>Shop boards, office signs and room numbers, printed or engraved.</p></article>
       <article class="mk mk5"><div class="ph" data-pixel><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/17260645/pexels-photo-17260645.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="600" alt="A fine laser-cut plywood piece next to a pair of pliers"></div><div class="cap"><h3>Wedding cards</h3><span class="n">05</span></div><p>Laser-cut jaali cards, boxes and name tags for the shaadi.</p></article>
-      <article class="mk mk6"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7254427/pexels-photo-7254427.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="1000" alt="A laser nozzle close over a tan leather surface"></div><div class="cap"><h3>Corporate gifts</h3><span class="n">06</span></div><p>Diaries, pens, key chains and shields with your company logo, in bulk for events and Eid.</p></article>
+      <article class="mk mk6"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7254427/pexels-photo-7254427.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="1000" alt="A laser nozzle close over a tan leather surface"></div><div class="cap"><h3>Corporate gifts</h3><span class="n">06</span></div><p>Diaries, pens, key chains and shields with your company logo, in bulk for events and Eid.</p></article>
       <div class="mk-side">
         <h3>Have something else in mind?</h3>
         <p>If it is flat and fits on the bed, ask us. Send a photo of what you want and we will tell you if we can make it.</p>
@@ -412,11 +417,11 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
       <div><h2>Machines, ply &amp; patience</h2><p class="lead">An owner-run workshop in Lahore. When you call, you talk to the people who run the machines.</p></div>
     </div>
     <div class="shop">
-      <figure class="a"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/38030789/pexels-photo-38030789.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="1500" alt="A pegboard wall of hand tools, chisels and power tools in a workshop"></div><figcaption class="meta">Tool wall · placeholder</figcaption></figure>
-      <figure class="b"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7479035/pexels-photo-7479035.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="1200" alt="Sheets of plywood standing on edge"></div><figcaption class="meta">Ply sheets · placeholder</figcaption></figure>
+      <figure class="a"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/38030789/pexels-photo-38030789.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" width="1000" height="1500" alt="A pegboard wall of hand tools, chisels and power tools in a workshop"></div><figcaption class="meta">Tool wall · placeholder</figcaption></figure>
+      <figure class="b"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7479035/pexels-photo-7479035.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" width="800" height="1200" alt="Sheets of plywood standing on edge"></div><figcaption class="meta">Ply sheets · placeholder</figcaption></figure>
       <div>
-        <figure class="c"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7254422/pexels-photo-7254422.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="900" alt="A brass laser cutting nozzle just above a plywood sheet"></div><figcaption class="meta">Cutting nozzle · placeholder</figcaption></figure>
-        <figure class="c2"><div class="ph" data-clip><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7254420/pexels-photo-7254420.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="900" alt="A laser nozzle working on a dark textured surface"></div><figcaption class="meta">Engraving · placeholder</figcaption></figure>
+        <figure class="c"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7254422/pexels-photo-7254422.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="900" alt="A brass laser cutting nozzle just above a plywood sheet"></div><figcaption class="meta">Cutting nozzle · placeholder</figcaption></figure>
+        <figure class="c2"><div class="ph" data-clipr><img crossorigin="anonymous" loading="lazy" src="https://images.pexels.com/photos/7254420/pexels-photo-7254420.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" width="900" height="900" alt="A laser nozzle working on a dark textured surface"></div><figcaption class="meta">Engraving · placeholder</figcaption></figure>
       </div>
     </div>
   </div>
@@ -828,11 +833,11 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
   d.querySelectorAll('[data-pixel]').forEach(function(el){
     var im=el.querySelector('img');if(!im)return;var c=d.createElement('canvas');c.className='mk-pixel';c.setAttribute('aria-hidden','true');el.appendChild(c);
     var x=c.getContext('2d'),done=false;
-    function draw(p){var W=el.clientWidth,Hh=el.clientHeight;if(!W||!im.naturalWidth)return;c.width=W;c.height=Hh;
-      var blocks=Math.max(1,Math.round(4+p*p*120)),bw=Math.ceil(blocks*W/Math.max(W,Hh)),bh=Math.ceil(blocks*Hh/Math.max(W,Hh));
-      var o=d.createElement('canvas');o.width=bw;o.height=bh;var ox=o.getContext('2d');
+    var sm=null,W0=0,H0=0;function draw(p){if(!p||!W0){W0=el.clientWidth;H0=el.clientHeight;}var W=W0,Hh=H0;if(!W||!im.naturalWidth)return;
+      var blocks=Math.max(1,Math.round(4+p*p*120));if(blocks===draw.b)return;draw.b=blocks;var bw=Math.ceil(blocks*W/Math.max(W,Hh)),bh=Math.ceil(blocks*Hh/Math.max(W,Hh));
+      c.width=bw;c.height=bh;
       var ir=im.naturalWidth/im.naturalHeight,cr=W/Hh,sw,sh,sx,sy;if(ir>cr){sh=im.naturalHeight;sw=sh*cr;sx=(im.naturalWidth-sw)/2;sy=0;}else{sw=im.naturalWidth;sh=sw/cr;sx=0;sy=(im.naturalHeight-sh)/2;}
-      try{ox.drawImage(im,sx,sy,sw,sh,0,0,bw,bh);x.imageSmoothingEnabled=false;x.drawImage(o,0,0,bw,bh,0,0,W,Hh);}catch(e){c.remove();done=true;}}
+      try{if(!sm){var q=128/Math.max(W,Hh);sm=d.createElement('canvas');sm.width=Math.max(1,Math.round(W*q));sm.height=Math.max(1,Math.round(Hh*q));sm.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,sm.width,sm.height);}x.drawImage(sm,0,0,sm.width,sm.height,0,0,bw,bh);}catch(e){c.remove();done=true;}}
     var st={p:0};
     function go(){if(done)return;gsap.to(st,{p:1,duration:1.4,ease:'power2.in',onUpdate:function(){draw(st.p);},onComplete:function(){gsap.to(c,{opacity:0,duration:.3,onComplete:function(){c.remove();}});}});}
     function prep(){draw(0);ScrollTrigger.create({trigger:el,start:'top 80%',once:true,onEnter:go});}
@@ -951,12 +956,14 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
   var T=3400;
   function finish(){wrap.classList.add('done');head.classList.add('off');head.style.transform='translateX('+(plq.clientWidth*.93)+'px)';}
   function run(){var W=plq.clientWidth,k=W/1000,hd=parseFloat(getComputedStyle(head).getPropertyValue('--hd'))||90,bh=parseFloat(getComputedStyle(head).getPropertyValue('--bh'))||65;var t0=performance.now();
-    function f(now){var p=Math.min(1,(now-t0)/T),u=88+824*p,s=Math.max(.001,u/1000);
+    function f(now){if(gone){finish();return;}var p=Math.min(1,(now-t0)/T),u=88+824*p,s=Math.max(.001,u/1000);
       wrap.style.transform='scaleX('+s+')';inner.style.transform='scaleX('+(1/s)+')';
       var y=(95+Math.abs(Math.sin(now/38))*170)*k;head.style.transform='translateX('+(u*k).toFixed(1)+'px)';
       spot.style.transform='translateY('+y.toFixed(1)+'px)';beam.style.transform='scaleY('+((y+hd-bh+1)/100).toFixed(3)+')';
       if(p<1)requestAnimationFrame(f);else{wrap.classList.add('done');head.classList.add('off');head.style.transition='transform .7s cubic-bezier(.3,.7,.2,1)';head.style.transform='translateX('+(W*.93)+'px)';}}
     requestAnimationFrame(f);}
+  /* perf: if the plaque scrolls out of view mid-run, jump to the finished plaque instead of animating offscreen */
+  var gone=false;if('IntersectionObserver' in window){new IntersectionObserver(function(e){gone=!e[0].isIntersecting;}).observe(plq);}
   function sizeHead(){var r=document.querySelector('.rails');head.style.setProperty('--hd',Math.max(36,r.offsetHeight-6)+'px');}
   sizeHead();addEventListener('resize',sizeHead);
   if(reduce){finish();}else{head.style.transform='translateX('+(88*plq.clientWidth/1000)+'px)';var go=function(){setTimeout(run,350);};(document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go());}
@@ -968,6 +975,18 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
       (function s(now){var p=Math.min(1,(now-t0)/D);var k=1-Math.pow(1-p,4)*(1+0*p);el.textContent=(v*k).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(s);})(t0);});
     io.observe(el);
   });
+
+  /* perf: clip reveal (composited) + pause border-beam / spinning ring while offscreen */
+  (function(){var els=[].slice.call(document.querySelectorAll('[data-clipr]'));
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+    else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -15% 0px'});els.forEach(function(e){io.observe(e);});}
+    var pz=[].slice.call(document.querySelectorAll('.beam,.spin'));
+    if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting);});});pz.forEach(function(e){e.classList.add('paused');io2.observe(e);});}
+    /* booking kit's shimmer label animates background-position forever (repaints every frame, even offscreen): run it only while visible */
+    function shim(){if(!('IntersectionObserver' in window))return;var io3=new IntersectionObserver(function(es){es.forEach(function(e){e.target.style.animationPlayState=e.isIntersecting?'running':'paused';});});
+      document.querySelectorAll('.qz-slide-label').forEach(function(e){e.style.animationPlayState='paused';io3.observe(e);});}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shim);else setTimeout(shim,0);
+  })();
 
   /* 21st.dev / Magic UI: spinning-text */
   document.querySelectorAll('[data-spin-text]').forEach(function(box){
@@ -993,6 +1012,7 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
   form.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',function(){el.closest('.fld').classList.remove('bad');});});
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Plan the job", "title": "Build your order, see the cost", "sub": "Pick what you need and how many. The donut shows where the money goes, the receipt prints the list, then slide to send it to the workshop on WhatsApp with your design.", "merchant": "Elite UV Printing", "merchantSub": "Laser cut & engrave · Lahore", "whatsapp": "923334934643", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Nameplates", "items": [{"name": "Desk nameplate", "price": 1500, "unit": "per piece", "qty": 1, "max": 50}, {"name": "House nameplate", "price": 3500, "unit": "per piece", "max": 10}, {"name": "Door / room sign", "price": 900, "unit": "per piece", "max": 100}, {"name": "Acrylic signboard", "price": 6000, "unit": "per board", "max": 10}]}, {"label": "Awards", "items": [{"name": "Acrylic shield", "price": 2500, "unit": "per piece", "qty": 2, "max": 200}, {"name": "Wooden shield", "price": 2200, "unit": "per piece", "max": 200}, {"name": "Glass award", "price": 4500, "unit": "per piece", "max": 100}]}, {"label": "Gifts", "items": [{"name": "Name on pen", "price": 600, "unit": "per piece", "max": 500}, {"name": "Leather diary logo", "price": 900, "unit": "per piece", "max": 500}, {"name": "Engraved wood frame", "price": 1800, "unit": "per piece", "max": 50}, {"name": "Metal bottle engraving", "price": 800, "unit": "per piece", "max": 300}]}, {"label": "Wedding", "items": [{"name": "Laser-cut jaali card", "price": 250, "unit": "per card", "max": 1000, "step": 10}, {"name": "Card box, MDF", "price": 450, "unit": "per box", "max": 1000, "step": 10}, {"name": "Name tags", "price": 80, "unit": "per tag", "max": 1000, "step": 10}]}], "note": "Sample prices for this concept. The workshop sends the real price on WhatsApp after seeing your design.", "slideLabel": "Slide to send to the workshop", "thanks": "Shukriya! Attach your design"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1087,6 +1107,7 @@ footer{background:var(--ink);color:#DCE3E1;padding:70px 0 34px}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1267,11 +1288,11 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>
 <!-- ==== /BOOKING KIT ==== -->
 
-<style>.qz-title{font-weight:800;letter-spacing:-.03em;text-wrap:balance}h2{text-wrap:balance}.sec-head p.lead,.mk p,.steps p{text-wrap:pretty}</style>
 </body>
 </html>

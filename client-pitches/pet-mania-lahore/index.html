@@ -979,6 +979,7 @@ footer{background:var(--navy);color:var(--cream);padding:70px 0 30px;overflow:hi
 </script>
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Fill the basket", "title": "Stock up the pet pantry", "sub": "Add what your pet goes through in a month, see the total, then send the basket to us on WhatsApp for today's price and delivery time.", "merchant": "Pet Mania Lahore", "merchantSub": "80/1 DHA K Block · Lahore", "whatsapp": "923333337379", "currency": "Rs", "chartBy": "tab", "colors": ["#14213D", "#B07A43", "#7A4A1E", "#E8CFA0"], "tabs": [{"label": "Dog", "items": [{"name": "Adult dry food, 3 kg", "price": 4500, "unit": "per bag", "qty": 1, "max": 10}, {"name": "Puppy food, 1 kg", "price": 1800, "unit": "per bag", "max": 10}, {"name": "Treats and chews", "price": 650, "unit": "per pack", "qty": 1, "max": 12}, {"name": "Collar and lead set", "price": 1500, "unit": "per set", "max": 4}]}, {"label": "Cat", "items": [{"name": "Cat dry food, 1.2 kg", "price": 2400, "unit": "per bag", "qty": 1, "max": 10}, {"name": "Wet food pouch", "price": 350, "unit": "per pouch", "qty": 4, "max": 40}, {"name": "Cat litter, 5 L", "price": 1200, "unit": "per bag", "qty": 1, "max": 10}, {"name": "Cat scratcher", "price": 2200, "unit": "per piece", "max": 3}]}, {"label": "Birds & small", "items": [{"name": "Bird seed mix, 1 kg", "price": 900, "unit": "per bag", "max": 10}, {"name": "Small pet bedding", "price": 800, "unit": "per pack", "max": 10}, {"name": "Water bottle or feeder", "price": 600, "unit": "per piece", "max": 6}]}, {"label": "Extras", "items": [{"name": "Food and water bowls", "price": 600, "unit": "per piece", "max": 6}, {"name": "Pet bed", "price": 3500, "unit": "per piece", "max": 3}, {"name": "Toys", "price": 400, "unit": "per piece", "max": 10}]}], "note": "Sample prices for this concept. Pet Mania confirms today's price and stock on WhatsApp.", "slideLabel": "Slide to send the basket", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1073,6 +1074,7 @@ footer{background:var(--navy);color:var(--cream);padding:70px 0 30px;overflow:hi
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1253,6 +1255,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

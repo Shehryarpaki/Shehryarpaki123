@@ -64,7 +64,7 @@ a{color:inherit}
 .hero-stage{position:relative;margin-top:clamp(10px,2vw,24px)}
 .hero h1{margin:0;font:400 clamp(84px,13.4vw,214px)/.84 var(--serif);letter-spacing:-.035em;position:relative;z-index:3;color:var(--ind)}
 .hero h1 .l2{display:block;padding-left:12vw}
-.hero .hero-photo{position:absolute;z-index:2;right:3vw;top:1.6vw;width:clamp(240px,25vw,370px);aspect-ratio:4/5;border-radius:220px 220px 14px 14px;overflow:hidden;transform:rotate(3deg);box-shadow:0 30px 60px -30px rgba(31,35,87,.5)}
+.hero .hero-photo{position:absolute;z-index:2;right:3vw;top:-1vw;width:clamp(220px,21vw,320px);aspect-ratio:4/4.6;border-radius:220px 220px 14px 14px;overflow:hidden;transform:rotate(3deg);box-shadow:0 30px 60px -30px rgba(31,35,87,.5)}
 .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-photo .cap{position:absolute;left:14px;bottom:12px;z-index:4;background:var(--paper);color:var(--ind);font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
 .hero h1 .ov{position:relative;z-index:3}
@@ -369,6 +369,18 @@ fieldset.f legend{padding:0;margin-bottom:7px}
   .faq{margin-top:10px}
   [data-qz] .qz-title{max-width:none}
 }
+/* perf: scroll-driven (compositor) versions of the two scroll-scrubbed effects in the 5-day section */
+@keyframes nbFw{from{opacity:.18}to{opacity:1}}
+@keyframes nbTrack{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.fill-p{view-timeline-name:--nbfp}
+.mk-fw.nb-fw{animation:nbFw linear both;animation-timeline:--nbfp}
+#track{view-timeline-name:--nbtr}
+.nb-sda .track-fill{animation:nbTrack linear both;animation-timeline:--nbtr;animation-range:cover 30vh exit 40vh}
+@keyframes nbRail{from{transform:translateX(0)}to{transform:translateX(var(--nbdist,0px))}}
+.cat.nb-sticky{overflow:clip;view-timeline-name:--nbcat}
+.cat.nb-sticky .mk-track{position:sticky;top:0;animation:nbRail linear both;animation-timeline:--nbcat;animation-range:contain 0% contain 100%}
+/* perf: booking label shimmer only runs while the booking section is on screen */
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
   .btrail i{animation:none}
   .roll>span{transition:none}
@@ -1084,7 +1096,7 @@ fieldset.f legend{padding:0;margin-bottom:7px}
 
 <script>
 (function(){
-  var d=document,w=window,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+  var d=document,w=window,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches,coarse=matchMedia('(pointer: coarse)').matches;
 
   /* 21st.dev / Motion Primitives: text-roll: split label into letters that roll on hover */
   d.querySelectorAll('[data-roll]').forEach(function(el){var t=el.textContent;el.setAttribute('aria-label',t);el.textContent='';
@@ -1095,10 +1107,10 @@ fieldset.f legend{padding:0;margin-bottom:7px}
     if(reduce){el.textContent=target;return;}
     el.textContent='0';
     var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
-      setTimeout(function(){var x=0,v=0,last=performance.now(),k=100,c=60;
+      setTimeout(function(){var x=0,v=0,shown=0,last=performance.now(),k=100,c=60;
         (function step(now){var dt=Math.min(.032,(now-last)/1000);last=now;var a=k*(target-x)-c*v;v+=a*dt;x+=v*dt;
-          el.textContent=Math.max(0,Math.round(x));
-          if(Math.abs(target-x)>.01||Math.abs(v)>.01)requestAnimationFrame(step);else el.textContent=target;})(last);},delay);});
+          var n=Math.max(0,Math.round(x));if(n!==shown){shown=n;el.textContent=n;}
+          if(Math.abs(target-x)>.4||Math.abs(v)>.4)requestAnimationFrame(step);else if(shown!==target)el.textContent=target;})(last);},delay);});
     io.observe(el);}
   d.querySelectorAll('[data-ticker]').forEach(ticker);
 
@@ -1108,8 +1120,31 @@ fieldset.f legend{padding:0;margin-bottom:7px}
 
   /* 5-day tape fills with pink thread as you scroll */
   var fill=d.querySelector('.track-fill');
+  var sda=w.CSS&&CSS.supports&&CSS.supports('animation-timeline:view()');
   if(fill){if(reduce||!w.gsap||!w.ScrollTrigger){fill.style.transform='scaleY(1)';}
+    else if(sda){d.documentElement.classList.add('nb-sda');} /* perf: browser-driven, runs on the compositor */
     else gsap.to(fill,{scaleY:1,ease:'none',scrollTrigger:{trigger:'#track',start:'top 70%',end:'bottom 60%',scrub:.4}});}
+
+  /* perf: on touch screens the pinned sideways catalogue becomes position:sticky + a scroll-driven transform:
+     same motion (the rail slides left while the section holds still), but the browser drives it on the compositor
+     instead of ScrollTrigger re-pinning and re-tweening from JS on every scroll event. */
+  var cat=d.querySelector('.cat[data-hscroll]'),ctr=cat&&cat.querySelector('.mk-track');
+  if(cat&&ctr&&coarse&&sda&&w.ScrollTrigger&&!reduce){var cst=ScrollTrigger.getAll().filter(function(s){return s.trigger===cat;});
+    if(cst.length){cst.forEach(function(s){var a=s.animation;s.kill(true);if(a){a.kill();}});gsap.set(ctr,{clearProps:'transform'});
+      cat.classList.add('nb-sticky');
+      var csz=function(){var dist=Math.max(0,ctr.scrollWidth-cat.clientWidth);cat.style.setProperty('--nbdist',(-dist)+'px');cat.style.height=(ctr.offsetHeight+dist)+'px';};
+      csz();w.addEventListener('resize',csz);w.addEventListener('load',csz);ScrollTrigger.refresh();}}
+
+  /* perf: the word-by-word fill (motion kit scrubs 32 word opacities from JS on every scroll frame).
+     Where the browser supports scroll-driven animations, hand the same fill to CSS (compositor) instead. */
+  var fp=d.querySelector('.fill-p[data-fill]');
+  if(fp&&sda&&w.ScrollTrigger&&!reduce){var fst=ScrollTrigger.getAll().filter(function(s){return s.trigger===fp;});
+    var words=[].slice.call(fp.querySelectorAll('.mk-fw'));
+    if(fst.length&&words.length){fst.forEach(function(s){var a=s.animation;s.kill();if(a)a.kill();});gsap.set(words,{clearProps:'opacity'});
+      var n=words.length,tot=.5+.1*(n-1);
+      var lay=function(){var vh=innerHeight,h=fp.offsetHeight,S=.2*vh,E=.55*vh+h;
+        words.forEach(function(wd,i){var a=S+(E-S)*(.1*i/tot),b=S+(E-S)*((.1*i+.5)/tot);wd.style.animationRange='cover '+a.toFixed(1)+'px cover '+b.toFixed(1)+'px';});};
+      words.forEach(function(wd){wd.classList.add('nb-fw');});lay();w.addEventListener('resize',lay);}}
 
   /* thin pink thread following the cursor (desktop) */
   if(fine&&!reduce){
@@ -1127,8 +1162,53 @@ fieldset.f legend{padding:0;margin-bottom:7px}
       if(pts.length)raf=requestAnimationFrame(draw);}
   }
 
+  /* perf: pause looping work while it is off screen (marquee tween, booking-label shimmer) */
+  if('IntersectionObserver' in w){
+    d.querySelectorAll('[data-marquee]').forEach(function(el){var inner=el.firstElementChild;if(!inner||!w.gsap)return;
+      new IntersectionObserver(function(e){gsap.getTweensOf(inner).forEach(function(t){e[0].isIntersecting?t.resume():t.pause();});}).observe(el);});
+    /* hero entrance (tape unroll, stitch draw-in, pin) jumps to its end once the hero is scrolled away */
+    var hero=d.querySelector('.hero');if(hero)new IntersectionObserver(function(e){if(e[0].isIntersecting)return;
+      hero.getAnimations({subtree:true}).forEach(function(a){if(a.effect&&a.effect.getTiming().iterations!==Infinity)try{a.finish();}catch(x){}});
+      if(w.gsap&&hs)gsap.getTweensOf(hs).forEach(function(t){t.progress(1);});}).observe(hero);
+    d.querySelectorAll('[data-qz]').forEach(function(el){new IntersectionObserver(function(e){el.classList.toggle('qz-vis',e[0].isIntersecting);}).observe(el);});
+  }
+  /* perf: entrance reveals. The motion kit drives every reveal from the GSAP ticker with force3D, so each one costs
+     main-thread work every frame and leaves a GPU layer behind. Same look, cheaper path: on touch screens the reveals
+     are handed to CSS transitions (they run on the compositor) with the kit's own light-mode timings; everywhere, a finished reveal drops its leftover layer. */
+  if(w.gsap){
+    var E={'power4.out':'cubic-bezier(.16,1,.3,1)','power3.out':'cubic-bezier(.22,.61,.36,1)'};
+    var pend=[];
+    var clean=function(tg){gsap.set(tg,{clearProps:'transform,opacity,willChange'});tg.forEach(function(e){if(e.classList.contains('mk-w'))e.style.willChange='auto';});};
+    gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){
+      var st=t.scrollTrigger,v=t.vars,tg=t.targets&&t.targets();if(!tg||!tg.length||!tg[0].nodeType)return;
+      if(!((st&&st.vars.once)||(!st&&!v.repeat&&t.duration()<3&&tg[0].matches&&tg[0].matches('.mk-w,[data-reveal]'))))return;
+      if(v.clipPath||v.scale||!('opacity' in v))return;
+      if(!coarse){var prev=t.eventCallback('onComplete');t.eventCallback('onComplete',function(){if(prev)prev.apply(this,arguments);clean(tg);});return;}
+      var trig=st?st.trigger:null,dur=Math.min(v.duration||t.duration(),tg[0].classList.contains('mk-w')?.66:.6),dl=v.delay||0,sg=typeof v.stagger==='number'?Math.min(v.stagger,tg[0].classList.contains('mk-w')?.03:.05):0,ease=E[v.ease]||E['power3.out'];
+      var from=(v.yPercent?'translateY('+v.yPercent+'%)':'translateY('+(v.y||0)+'px)')+(v.rotate?' rotate('+v.rotate+'deg)':'');
+      if(st)st.kill();t.kill();
+      tg.forEach(function(e){e.style.transition='none';e.style.transform=from;e.style.opacity='0';if(e.classList.contains('mk-w'))e.style.willChange='auto';});
+      var play=function(){tg.forEach(function(e,i){var de=(dl+i*sg)+'s';
+        e.style.transition='transform '+dur+'s '+ease+' '+de+',opacity '+dur+'s '+ease+' '+de;
+        e.style.transform='none';e.style.opacity='1';
+        e.addEventListener('transitionend',function te(ev){if(ev.propertyName!=='transform')return;e.removeEventListener('transitionend',te);e.style.transition='';e.style.transform='';e.style.opacity='';});});};
+      if(!trig){requestAnimationFrame(function(){requestAnimationFrame(play);});return;}
+      pend.push([trig,play]);
+    });
+    /* IntersectionObserver (no scroll handler, no layout reads). When one block reveals, any pending block above it
+       goes too, so a jump (anchor link) never leaves skipped blocks hidden. */
+    if(pend.length){var rio=new IntersectionObserver(function(es){es.forEach(function(en){
+        if(!(en.isIntersecting||en.boundingClientRect.top<0))return;var el=en.target;
+        pend=pend.filter(function(q){if(q[0]===el||(q[0].compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)){rio.unobserve(q[0]);q[1]();return false;}return true;});});
+        if(!pend.length)rio.disconnect();},{rootMargin:'0px 0px -13% 0px'});
+      pend.forEach(function(q){rio.observe(q[0]);});}
+  }
   var bt=d.querySelector('.btrail');if(bt&&'IntersectionObserver' in w){new IntersectionObserver(function(e){bt.classList.toggle('run',e[0].isIntersecting);}).observe(bt.parentNode);}
-  var fab=d.querySelector('.fab');if(fab){var fo=function(){fab.classList.toggle('on',scrollY>innerHeight*.8);};addEventListener('scroll',fo,{passive:true});fo();}
+  /* floating buttons appear once the first 80% of a screen has scrolled by (IntersectionObserver: no work per scroll event) */
+  var fab=d.querySelector('.fab');if(fab){if('IntersectionObserver' in w){var fsn=d.createElement('div');fsn.setAttribute('aria-hidden','true');
+      fsn.style.cssText='position:absolute;left:0;top:80vh;width:1px;height:1px;pointer-events:none;visibility:hidden';d.body.appendChild(fsn);
+      new IntersectionObserver(function(e){fab.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}).observe(fsn);}
+    else{var fo=function(){fab.classList.toggle('on',scrollY>innerHeight*.8);};addEventListener('scroll',fo,{passive:true});fo();}}
   /* order form -> WhatsApp */
   var f=d.getElementById('orderForm');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var ok=true;
@@ -1146,6 +1226,7 @@ fieldset.f legend{padding:0;margin-bottom:7px}
   });}
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Price your order", "title": "Add it up before you message", "sub": "Pick ready-size or custom, add any extras, watch the receipt print, then slide to send the whole list on WhatsApp.", "merchant": "Noor Boutique", "merchantSub": "Gulberg · Lahore", "whatsapp": "923164382905", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Ready-size", "items": [{"name": "Lawn 2-piece", "price": 4500, "unit": "per suit", "qty": 1, "step": 1, "min": 0, "max": 10}, {"name": "Lawn 3-piece", "price": 6500, "unit": "per suit", "step": 1, "min": 0, "max": 10}, {"name": "Embroidered formal", "price": 9500, "unit": "per suit", "step": 1, "min": 0, "max": 10}]}, {"label": "Custom stitching", "items": [{"name": "Shirt + trouser", "price": 2500, "unit": "stitching only", "step": 1, "min": 0, "max": 10}, {"name": "Lined suit", "price": 3500, "unit": "stitching only", "qty": 1, "step": 1, "min": 0, "max": 10}, {"name": "Formal with lace work", "price": 5500, "unit": "stitching only", "step": 1, "min": 0, "max": 10}]}, {"label": "Extras", "items": [{"name": "Dupatta edging", "price": 600, "unit": "per dupatta", "step": 1, "min": 0, "max": 10}, {"name": "Lace on trouser hem", "price": 800, "unit": "per pair", "step": 1, "min": 0, "max": 10}, {"name": "Extra buttons & loops", "price": 400, "unit": "per shirt", "step": 1, "min": 0, "max": 10}]}], "note": "Sample prices for this concept. Noor Boutique confirms the real price on WhatsApp before anything is cut.", "waIntro": "Assalam-o-alaikum Noor Boutique, I'd like a price for this order:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1240,6 +1321,7 @@ fieldset.f legend{padding:0;margin-bottom:7px}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1420,6 +1502,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

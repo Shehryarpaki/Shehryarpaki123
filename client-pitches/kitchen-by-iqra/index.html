@@ -172,6 +172,10 @@ p{margin:0 0 1em;text-wrap:pretty}
 .beam i{position:absolute;width:140px;aspect-ratio:1;background:linear-gradient(to left,var(--chilli),#3f7146,transparent);offset-path:rect(0 auto auto 0 round 140px);animation:beam 9s linear infinite;offset-distance:0%}
 @keyframes beam{to{offset-distance:100%}}
 .mk-static .beam i,.beam.paused i{animation-play-state:paused}
+.beam i{will-change:transform}
+.tier.mk-stack-card{filter:none!important}
+.tier-dim{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none;border-radius:inherit;will-change:opacity}
+.qz-slide-label.qz-off{animation-play-state:paused}
 @media (max-width:900px){.lunch .wrap{grid-template-columns:1fr}}
 
 /* plate counter */
@@ -405,13 +409,12 @@ summary:hover{color:var(--leaf-3)}
       <svg class="stamp" data-spin="140" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" fill="#c3311d"/><text font-family="Public Sans,sans-serif" font-size="11.5" font-weight="800" letter-spacing="3.2" fill="#fff"><textPath href="#circ">COOKED AT HOME · PACKED HOT · </textPath></text><text x="60" y="68" text-anchor="middle" font-family="Bree Serif,serif" font-size="24" fill="#fff">K·I</text></svg>
     </figure>
     <div>
-      <div class="kick"><b>01</b> &nbsp;A note from the kitchen</div>
-      <h2 data-split>Cooked by Iqra, not by a factory</h2>
+      <div class="kick"><b>01</b> &nbsp;About the kitchen</div>
+      <h2 data-split>Cooked at home, not in a factory</h2>
       <div class="letter">
         <p>This is a home kitchen in Jubilee Town, not a restaurant. Every morning the day's salan goes on the stove, roti is made fresh, and your plates are packed hot so they still taste like home when they reach your desk.</p>
-        <p>You order on WhatsApp, the same way you would ask a friend's ammi to send lunch. Tell me how many plates, which office, and if anyone can't eat something spicy. I'll handle the rest.</p>
+        <p>Orders come in on WhatsApp, the same way you would ask a friend's ammi to send lunch. Send the number of plates, the office address, and a note if anyone can't eat something spicy, and the kitchen plans the day's cooking around it.</p>
       </div>
-      <div class="sig">Iqra</div>
       <div class="facts">
         <div><b>Mon to Sat</b><span>lunch delivery</span></div>
         <div><b>10+ plates</b><span>free delivery</span></div>
@@ -1108,6 +1111,33 @@ summary:hover{color:var(--leaf-3)}
   var beam=d.querySelector('.beam');
   if(beam&&'IntersectionObserver' in w){beam.classList.add('paused');new IntersectionObserver(function(e){beam.classList.toggle('paused',!e[0].isIntersecting);}).observe(beam);}
 
+  /* Perf on budget phones: same look, less per-frame paint.
+     - stacked tiers dim with a composited black overlay (opacity) instead of an animated filter, which repainted the card every frame
+     - finished one-shot reveals drop their leftover translate3d so they stop being separate layers
+     - the marquee strip and the slide-to-send shimmer pause while offscreen */
+  if(G){
+    d.querySelectorAll('.tier.mk-stack-card').forEach(function(c){
+      var tw=G.getTweensOf(c).filter(function(t){return t.scrollTrigger;})[0];if(!tw)return;
+      var dim=d.createElement('span');dim.className='tier-dim';dim.setAttribute('aria-hidden','true');c.appendChild(dim);
+      var prev=tw.eventCallback('onUpdate');
+      tw.eventCallback('onUpdate',function(){if(prev)prev.apply(this,arguments);dim.style.opacity=(tw.progress()*.38).toFixed(3);});
+    });
+    G.globalTimeline.getChildren(true,true,false).forEach(function(tw){
+      var st=tw.scrollTrigger;if(tw.vars.repeat===-1||(st&&st.vars.scrub))return;
+      var prev=tw.eventCallback('onComplete');
+      tw.eventCallback('onComplete',function(){if(prev)prev.apply(this,arguments);
+        var t=tw.targets().filter(function(x){return x&&x.style&&!x.classList.contains('mk-stack-card');});
+        G.set(t,{clearProps:'transform,opacity,clipPath'});t.forEach(function(x){x.style.willChange='auto';});});
+    });
+    var strip=d.querySelector('.strip>div');
+    if(strip&&'IntersectionObserver' in w){var mq=G.getTweensOf(strip);
+      new IntersectionObserver(function(e){var on=e[0].isIntersecting;mq.forEach(function(t){on?t.resume():t.pause();});}).observe(strip.parentNode);}
+  }
+  function shim(){var ls=d.querySelectorAll('.qz-slide-label');if(!ls.length||!('IntersectionObserver' in w))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('qz-off',!e.isIntersecting);});});
+    ls.forEach(function(l){l.classList.add('qz-off');io.observe(l);});}
+  if(d.readyState==='complete')shim();else w.addEventListener('load',shim);
+
   /* Order form -> WhatsApp */
   var f=d.getElementById('of');
   if(f){
@@ -1141,6 +1171,7 @@ summary:hover{color:var(--leaf-3)}
   }
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Count the plates, see the cost", "title": "Price your office lunch", "sub": "Add plates for your team, a Friday biryani or a party order. The estimate fills in as you go, then one slide sends it to Iqra on WhatsApp.", "merchant": "Kitchen by Iqra", "merchantSub": "Jubilee Town · Lahore", "whatsapp": "923364780599", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Daily lunch", "items": [{"name": "Daal chawal plate", "price": 400, "unit": "per plate", "qty": 6, "step": 1, "max": 60}, {"name": "Salan + 2 roti plate", "price": 450, "unit": "per plate", "qty": 4, "step": 1, "max": 60}, {"name": "Karahi + paratha plate", "price": 550, "unit": "per plate", "step": 1, "max": 60}, {"name": "Extra roti", "price": 30, "unit": "each", "step": 2, "max": 100}]}, {"label": "Plans", "items": [{"name": "Weekly plan (Mon-Sat)", "price": 2500, "unit": "per person", "step": 1, "max": 40}, {"name": "Monthly plan (26 days)", "price": 9500, "unit": "per person", "step": 1, "max": 40}, {"name": "Team plate, 10+ a day", "price": 420, "unit": "per plate", "step": 5, "max": 100}]}, {"label": "Biryani & party", "items": [{"name": "Chicken biryani", "price": 1600, "unit": "per kg", "step": 1, "max": 30}, {"name": "Chicken qorma / karahi", "price": 1900, "unit": "per kg", "step": 1, "max": 30}, {"name": "Office party box", "price": 650, "unit": "per head", "step": 5, "max": 150}, {"name": "Kheer", "price": 900, "unit": "per kg", "step": 1, "max": 20}]}], "note": "Sample prices for this concept. Delivery is free on 10+ plates a day. Iqra confirms the final rate on WhatsApp.", "waIntro": "Assalam o Alaikum Iqra! I would like lunch / an order for:", "slideLabel": "Slide to send to Iqra", "thanks": "Shukriya! Send it to Iqra"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1235,6 +1266,7 @@ summary:hover{color:var(--leaf-3)}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1415,6 +1447,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

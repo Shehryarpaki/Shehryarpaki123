@@ -903,6 +903,7 @@ html,body{overflow-x:clip}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Fig. 03½ · Court night", "title": "Book a court night", "sub": "Pick your hours and your extras, the total adds itself up, and one slide sends it to the club on WhatsApp.", "merchant": "Padel Arena", "merchantSub": "K21 Club, Model Town · Lahore", "whatsapp": "923413911999", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Courts", "items": [{"name": "Court 1, 60 min", "price": 6000, "unit": "per hour", "qty": 1, "max": 6}, {"name": "Court 2, 60 min", "price": 6000, "unit": "per hour", "max": 6}, {"name": "Either court, 90 min", "price": 8500, "unit": "per 90 min", "max": 4}]}, {"label": "Gear", "items": [{"name": "Racket hire", "price": 500, "unit": "per racket", "qty": 2, "max": 8}, {"name": "New balls", "price": 1500, "unit": "per can", "qty": 1, "max": 6}, {"name": "Grip tape", "price": 400, "unit": "each", "max": 8}]}, {"label": "Coaching", "items": [{"name": "Beginner coaching", "price": 3500, "unit": "per session", "max": 6}, {"name": "Group clinic, up to 4", "price": 9000, "unit": "per session", "max": 4}, {"name": "Find a fourth player", "price": 1500, "unit": "per player", "max": 3}]}], "note": "Sample prices for this concept only. Padel Arena confirms the real rate and the slot on WhatsApp.", "waIntro": "Assalam o alaikum Padel Arena, I want to book this court night:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Shukriya! See you on court"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -997,6 +998,7 @@ html,body{overflow-x:clip}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1177,6 +1179,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

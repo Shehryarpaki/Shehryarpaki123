@@ -54,7 +54,7 @@ a{color:inherit}
 .hero{position:relative;isolation:isolate;overflow:hidden;height:max(720px,calc(100svh - 96px));background:var(--bg)}
 .lights{position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;z-index:3}
 .lights svg{position:absolute;inset:0;width:100%;height:100%}
-.bulb{position:absolute;width:12px;height:16px;margin:-2px 0 0 -6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:#ffd36b;animation:tw 2.6s ease-in-out infinite;will-change:opacity}
+.bulb{position:absolute;width:12px;height:16px;margin:-2px 0 0 -6px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:#ffd36b;animation:tw 2.6s ease-in-out infinite}
 .off .bulb,.off .arch-sway,.off .str{animation-play-state:paused}
 .bulb::before{content:"";position:absolute;left:3px;top:-5px;width:6px;height:6px;border-radius:2px;background:#3d2b38}
 .bulb.c2{background:#ff8fb8}
@@ -64,8 +64,9 @@ a{color:inherit}
 .frame{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--pink)}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .arch{position:absolute;inset:0;pointer-events:none;z-index:2}
-.bl{position:absolute;border-radius:50% 50% 48% 48%/54% 54% 46% 46%;transform:translate(-50%,-50%) scale(0);animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 9%,rgba(255,255,255,0) 26%),var(--c)}
-@keyframes pop{to{transform:translate(-50%,-50%) scale(1)}}
+.bl{position:absolute;border-radius:50% 50% 48% 48%/54% 54% 46% 46%;transform:scale(0);animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 9%,rgba(255,255,255,0) 26%),var(--c)}
+@keyframes pop{to{transform:scale(1)}}
+.arch.set .bl{animation:none;transform:none}
 .arch-sway{position:absolute;inset:0;animation:sway 7s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
 .h1{position:absolute;left:4vw;top:150px;z-index:4;margin:0;font:800 clamp(64px,10.4vw,186px)/.84 var(--disp);letter-spacing:-.035em;color:var(--ink)}
@@ -81,6 +82,7 @@ a{color:inherit}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .badge{position:absolute;z-index:5;width:150px;height:150px;left:-62px;bottom:46px}
 .badge svg{width:100%;height:100%;display:block}
+.badge .badge-ctr{position:absolute;inset:0;pointer-events:none}
 .hero-meta{position:absolute;right:8vw;bottom:62px;z-index:4;transform:translateY(100%);padding-top:10px;font:700 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .hero .mk-trail-img{width:clamp(22px,2.4vw,36px);aspect-ratio:3/4;object-fit:contain}
 .mk-trail-src{display:none}
@@ -263,7 +265,15 @@ details p{margin:0 0 20px;color:var(--ink2);max-width:640px}
  .mbar a svg{width:18px;height:18px}.mbar .w{background:var(--leaf)}.mbar .c{background:var(--mag)}
  body{padding-bottom:76px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.bulb,.arch-sway,.str{animation:none}.bl{animation:none;transform:translate(-50%,-50%) scale(1)}.rot-w{transition:none}}
+@media (prefers-reduced-motion:reduce){.bulb,.arch-sway,.str{animation:none}.bl{animation:none;transform:none}.rot-w{transition:none}}
+
+/* perf pass: bunting loop on the compositor, paused offscreen */
+.bt-mq{overflow:hidden}.bt-mq>.row{display:flex;width:max-content;animation:btmq 26s linear infinite}
+@keyframes btmq{to{transform:translateX(-50%)}}
+.bunting.off .bt-mq>.row{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.bt-mq>.row{animation:none}}
+/* booking slider shimmer repaints text every frame: run it only while the section is on screen */
+[data-qz]:not(.qz-live) .qz-slide-label{animation-play-state:paused}
 
 /* touch-up pass */
 @media (min-width:901px){.h1{top:clamp(150px,21vh,230px)}.hero-sub{bottom:clamp(56px,8vh,96px)}}
@@ -328,12 +338,14 @@ summary:hover{color:var(--mag)}
    <img crossorigin="anonymous" src="https://images.pexels.com/photos/15389414/pexels-photo-15389414.jpeg?auto=compress&cs=tinysrgb&w=1100" srcset="https://images.pexels.com/photos/15389414/pexels-photo-15389414.jpeg?auto=compress&cs=tinysrgb&w=700 700w, https://images.pexels.com/photos/15389414/pexels-photo-15389414.jpeg?auto=compress&cs=tinysrgb&w=1100 1100w" sizes="(max-width:900px) 74vw, 33vw" width="1100" height="1467" alt="A peach, cream and pink balloon arch over a fringe backdrop, with pink tulips in a glass vase in front" fetchpriority="high">
   </div>
   <div class="arch" aria-hidden="true"><div class="arch-sway" id="arch"></div></div>
-  <div class="badge" data-spin="240" aria-hidden="true">
-   <svg viewBox="0 0 160 160">
+  <div class="badge" aria-hidden="true">
+   <svg class="badge-ring" data-spin="240" viewBox="0 0 160 160">
     <defs><path id="ring" d="M80 80m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/></defs>
     <g id="petals"></g>
     <circle cx="80" cy="80" r="40" fill="#fff8ef"/>
     <text font-family="Mulish,sans-serif" font-weight="800" font-size="10.5" letter-spacing="2.4" fill="#2b1129"><textPath href="#ring">MAYO DECOR · GENDA PHOOL · MAYO DECOR · GENDA ·</textPath></text>
+   </svg>
+   <svg class="badge-ctr" viewBox="0 0 160 160">
     <text x="80" y="77" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="19" fill="#c8175d">Mayo</text>
     <text x="80" y="95" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="19" fill="#2c7a33">decor</text>
    </svg>
@@ -355,7 +367,7 @@ summary:hover{color:var(--mag)}
 </section>
 
 <div class="bunting" aria-hidden="true">
- <div data-marquee="26"><div class="row"><span>Birthday</span><span>Mayo</span><span>Mehndi</span><span>Baby shower</span><span>Room surprise</span><span>Gift hampers</span><span>Birthday</span><span>Mayo</span><span>Mehndi</span><span>Baby shower</span><span>Room surprise</span><span>Gift hampers</span></div></div>
+ <div class="bt-mq"><div class="row"><span>Birthday</span><span>Mayo</span><span>Mehndi</span><span>Baby shower</span><span>Room surprise</span><span>Gift hampers</span><span>Birthday</span><span>Mayo</span><span>Mehndi</span><span>Baby shower</span><span>Room surprise</span><span>Gift hampers</span><span>Birthday</span><span>Mayo</span><span>Mehndi</span><span>Baby shower</span><span>Room surprise</span><span>Gift hampers</span><span>Birthday</span><span>Mayo</span><span>Mehndi</span><span>Baby shower</span><span>Room surprise</span><span>Gift hampers</span></div></div>
 </div>
 
 <section class="sec" id="decor">
@@ -569,7 +581,7 @@ summary:hover{color:var(--mag)}
    for(var m=0;m<2;m++){
     var s=base*(.55+rnd()*.7),b=d.createElement('span');b.className='bl';
     var off=(rnd()-.5)*base*.9,nx=p[0]-cx,ny=p[1]-cy,len=Math.hypot(nx,ny)||1;
-    b.style.cssText='width:'+s+'px;height:'+(s*1.1)+'px;left:'+(p[0]+nx/len*off)+'px;top:'+(p[1]+ny/len*off)+'px;--c:'+COLS[(k*3+m*5)%COLS.length]+';animation-delay:'+(.25+k*.03+m*.05).toFixed(2)+'s';
+    b.style.cssText='width:'+s+'px;height:'+(s*1.1)+'px;left:'+(p[0]+nx/len*off-s/2)+'px;top:'+(p[1]+ny/len*off-s*.55)+'px;--c:'+COLS[(k*3+m*5)%COLS.length]+';animation-delay:'+(.25+k*.03+m*.05).toFixed(2)+'s';
     a.appendChild(b);}
   });
  }
@@ -601,7 +613,9 @@ summary:hover{color:var(--mag)}
  }
 
  lights();arch();garland();
- if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});});d.querySelectorAll('.hero,#decor').forEach(function(x){io.observe(x);});}
+ setTimeout(function(){var a=d.querySelector('.arch');if(a)a.classList.add('set');},2600);
+ if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});});d.querySelectorAll('.hero,#decor,.bunting').forEach(function(x){io.observe(x);});
+  var qio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('qz-live',e.isIntersecting);});},{rootMargin:'100px'});d.querySelectorAll('[data-qz]').forEach(function(x){qio.observe(x);});}
  var rt;w.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){lights();arch();},200);});
 
  // 21st.dev / Magic UI: word-rotate (vanilla port of the AnimatePresence enter/exit)
@@ -1080,6 +1094,7 @@ summary:hover{color:var(--mag)}
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "06 · Plan it", "title": "Build your party, see the price", "sub": "Add the decor and gifts you want, watch where the money goes, then slide to send the whole list to us on WhatsApp.", "merchant": "King Event's & Gift's", "merchantSub": "Decor & gifts · Lahore", "whatsapp": "923264719770", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Balloons", "items": [{"name": "Balloon arch", "price": 6000, "unit": "per arch", "qty": 1, "max": 3}, {"name": "Balloon backdrop wall", "price": 9000, "unit": "per wall", "max": 2}, {"name": "Ceiling balloons (50)", "price": 3500, "unit": "per 50", "max": 6}, {"name": "Foil number / letters", "price": 1500, "unit": "per piece", "max": 8}]}, {"label": "Flowers & lights", "items": [{"name": "Genda garlands (10)", "price": 4000, "unit": "per 10", "qty": 1, "max": 10}, {"name": "Rose petals & table flowers", "price": 3500, "unit": "per table", "max": 6}, {"name": "Fairy-light canopy", "price": 12000, "unit": "per event", "max": 2}, {"name": "Mayo seating corner", "price": 15000, "unit": "per event", "max": 2}]}, {"label": "Gifts", "items": [{"name": "Surprise box", "price": 2500, "unit": "per box", "max": 10}, {"name": "Gift hamper", "price": 4500, "unit": "per hamper", "max": 10}, {"name": "Box + balloon bunch", "price": 3500, "unit": "per delivery", "max": 10}]}], "note": "Sample prices for this concept. The final price comes on WhatsApp after we hear the date and place.", "slideLabel": "Slide to send on WhatsApp", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1174,6 +1189,7 @@ summary:hover{color:var(--mag)}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1354,6 +1370,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

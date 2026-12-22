@@ -1122,6 +1122,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "06 / Plan the month", "title": "Build your training month", "sub": "Pick a membership, add coaching or extras, and one slide sends the whole plan to the studio on WhatsApp.", "merchant": "Convert Fitness Atelier", "merchantSub": "DHA · Lahore", "whatsapp": "923218422240", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Classes", "items": [{"name": "First session", "price": 2000, "unit": "one time", "qty": 1, "max": 1}, {"name": "Drop-in class", "price": 2500, "unit": "per class", "max": 10}, {"name": "Three a week, monthly", "price": 15000, "unit": "per month", "max": 3}, {"name": "Unlimited, monthly", "price": 22000, "unit": "per month", "max": 3}]}, {"label": "Coaching", "items": [{"name": "8 coached sessions", "price": 32000, "unit": "per pack", "max": 3}, {"name": "12 coached sessions", "price": 45000, "unit": "per pack", "max": 3}, {"name": "Single 1:1 session", "price": 4500, "unit": "per session", "max": 8}]}, {"label": "Extras", "items": [{"name": "Movement assessment", "price": 3000, "unit": "one time", "max": 1}, {"name": "Written home program", "price": 4000, "unit": "per plan", "max": 2}, {"name": "Locker, monthly", "price": 1500, "unit": "per month", "max": 3}]}], "note": "Sample prices for this concept only. Real fees and packages are confirmed by the studio on WhatsApp.", "waIntro": "Assalam o alaikum Convert Fitness Atelier, I'd like to plan this month:", "slideLabel": "Slide to send on WhatsApp", "thanks": "Log it. Lift it. See you soon."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1216,6 +1217,7 @@ fieldset.fld{border:0;padding:0;margin:0}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1396,6 +1398,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

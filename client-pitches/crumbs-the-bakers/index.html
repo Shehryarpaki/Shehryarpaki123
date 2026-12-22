@@ -272,6 +272,21 @@ details p{margin:0 0 22px;color:var(--ink-2);max-width:60ch}
 .fab{position:fixed;right:14px;bottom:14px;z-index:45;display:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--crumb);align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(43,32,25,.6)}
 .fab svg{width:26px;height:26px}
 @media(max-width:860px){.fab{display:flex}}
+/* perf (budget phones): split words don't each need their own compositor layer; off-screen loops pause */
+html .mk-w,html .mk-c{will-change:auto}
+.mk-paused,.mk-paused *,.mk-paused ::after{animation-play-state:paused!important}
+/* slide-to-send shimmer: same sweep, but a composited band moving over the label instead of repainting clipped text each frame */
+#plan .qz-slide-label{animation:none;background:none;color:var(--qz-accent-ink);-webkit-text-fill-color:currentColor;overflow:hidden}
+#plan .qz-slide-label::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--qz-accent) 70%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:crShim 2.6s linear infinite}
+#plan .qz-slide.qz-ok .qz-slide-label::after{display:none}
+@keyframes crShim{to{transform:translateX(100%)}}
+/* marquee band: CSS-driven (runs on the compositor) instead of a GSAP tween that writes a transform from JS every frame */
+.band>.cr-marq{animation:crMarq var(--marq,34s) linear infinite}
+@keyframes crMarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band>.cr-marq{animation:none}}
+@media (prefers-reduced-motion:reduce){#plan .qz-slide-label::after{display:none}}
+/* legibility: an oat cut-out edge lets dark headline type read where it crosses the loaf photo */
+.hero h1{paint-order:stroke fill;-webkit-text-stroke:.075em var(--oat)}
 /* touch-up */
 .h2,.qz-title,.where .big{text-wrap:balance}
 .lede,.step p,.order-head p,.where-side p,details p,.qz-sub,.loaves li p{text-wrap:pretty}
@@ -612,6 +627,29 @@ summary:hover{color:var(--amber-d)}
       cur.classList.add('out');nx.classList.remove('out');nx.classList.add('in');void nx.offsetWidth;nx.classList.remove('in');
       setTimeout(function(){cur.classList.remove('out');cur.classList.add('in');},460);},(parseFloat(el.dataset.loop)||2)*1000);});
 
+
+  /* Pause decorative loops while off-screen: the marquee, the spinning stamp, the starter bubbles and the
+     slide-to-send shimmer otherwise force a style/paint/layerize pass on every frame, wherever you are on the page. */
+  function pauseOffscreen(){if(!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target,on=e.isIntersecting;
+      el.classList.toggle('mk-paused',!on);});},{rootMargin:'60px 0px'});
+    if(window.gsap)d.querySelectorAll('[data-marquee]').forEach(function(el){var inner=el.firstElementChild;if(!inner)return;
+      gsap.killTweensOf(inner);gsap.set(inner,{clearProps:'transform'});inner.style.setProperty('--marq',(parseFloat(el.dataset.marquee)||28)+'s');inner.classList.add('cr-marq');});
+    var seen=[];function watch(){d.querySelectorAll('[data-marquee],.stamp,.still .jar,.qz-slide').forEach(function(el){if(seen.indexOf(el)<0){seen.push(el);io.observe(el);}});}
+    watch();setTimeout(watch,600);setTimeout(watch,2500);
+    /* The motion kit forces translate3d on everything GSAP touches, which leaves every revealed word and card on its own
+       compositor layer for good. Here 3D is used only mid-tween, so finished/pending elements fall back to plain 2D. */
+    if(window.gsap){gsap.config({force3D:'auto'});
+      [].forEach.call(d.querySelectorAll('[style*="translate3d"]'),function(el){if(!el._gsap)return;el._gsap.force3D='auto';
+        if(!gsap.isTweening(el))gsap.set(el,{x:'+=0'});});
+      /* Section headings: the words already rise out of their own masks, so the extra per-word opacity fade only added
+         ~30 compositing effects per frame on phones; plain 2D moves avoid a layer per word. Same rise, same stagger, no fade. */
+      if(window.ScrollTrigger)ScrollTrigger.getAll().forEach(function(s){var a=s.animation,el=s.trigger;
+        if(!s.vars.once||!a||!el||!el.hasAttribute('data-split')||a.progress()>0)return;var w=a.targets();
+        s.kill();a.kill();gsap.set(w,{opacity:1});
+        gsap.fromTo(w,{yPercent:110},{yPercent:0,duration:.99,ease:'power4.out',stagger:d.documentElement.classList.contains('mk-light')?.03:.06,force3D:false,
+          scrollTrigger:{trigger:el,start:'top 85%',once:true}});});}}
+  if(d.readyState==='complete')setTimeout(pauseOffscreen,50);else addEventListener('load',function(){setTimeout(pauseOffscreen,50);});
   /* Pre-order form */
   var f=d.getElementById('orderForm'), area=d.getElementById('areaFld');
   f.querySelectorAll('input[name=how]').forEach(function(r){r.addEventListener('change',function(){area.hidden=f.how.value!=='Delivery';});});
@@ -1049,6 +1087,7 @@ summary:hover{color:var(--amber-d)}
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "04½ · The bread board", "title": "Plan the week's bread", "sub": "Add loaves for the bake day, see where the money goes, and slide to send the whole list on WhatsApp.", "merchant": "Crumbs The Bakers", "merchantSub": "Johar Town · Lahore", "whatsapp": "923314466695", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Loaves", "items": [{"name": "Classic country loaf", "price": 1100, "unit": "per loaf", "qty": 1}, {"name": "Whole wheat", "price": 1200, "unit": "per loaf"}, {"name": "Seeded", "price": 1350, "unit": "per loaf"}, {"name": "Sandwich loaf", "price": 950, "unit": "per loaf"}]}, {"label": "Baguette & focaccia", "items": [{"name": "Sourdough baguette", "price": 600, "unit": "each", "qty": 1}, {"name": "Focaccia, half tray", "price": 1000, "unit": "per tray"}, {"name": "Focaccia, full tray", "price": 1800, "unit": "per tray"}]}, {"label": "Extras", "items": [{"name": "Slicing", "price": 100, "unit": "per loaf"}, {"name": "Cotton bread bag", "price": 450, "unit": "each"}, {"name": "Delivery in Lahore", "price": 350, "unit": "approx.", "max": 1}]}], "note": "Sample prices for this concept. Bake days and the final total are confirmed on WhatsApp.", "thanks": "Thank you. Fresh on bake day."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1143,6 +1182,7 @@ summary:hover{color:var(--amber-d)}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1323,6 +1363,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

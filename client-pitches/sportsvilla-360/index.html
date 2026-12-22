@@ -964,6 +964,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(60px,8vw,110px
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "03½ / The bill", "title": "Book a match night", "sub": "Pick your sport, your hours and the occasion. The bill adds up as you go and one slide sends it to us on WhatsApp.", "merchant": "Sportsvilla 360", "merchantSub": "Johar Town · Lahore", "whatsapp": "923214620379", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Cricket", "items": [{"name": "Cricket slot, daytime", "price": 3500, "unit": "per hour", "max": 6}, {"name": "Cricket slot, evening", "price": 4500, "unit": "per hour", "qty": 1, "max": 6}, {"name": "Cricket league night", "price": 5000, "unit": "per hour", "max": 4}]}, {"label": "Futsal", "items": [{"name": "Futsal slot, daytime", "price": 3000, "unit": "per hour", "max": 6}, {"name": "Futsal slot, evening", "price": 4000, "unit": "per hour", "qty": 1, "max": 6}, {"name": "Futsal league night", "price": 4500, "unit": "per hour", "max": 4}]}, {"label": "Occasions", "items": [{"name": "Birthday match, 2 hours", "price": 9000, "unit": "per package", "max": 2}, {"name": "Office game, 2 hours", "price": 10000, "unit": "per package", "max": 2}, {"name": "Kit & bibs", "price": 1000, "unit": "per team", "max": 4}, {"name": "Water crate", "price": 800, "unit": "per crate", "max": 6}]}], "note": "Sample prices for this concept. Real rates and the slot are confirmed on WhatsApp.", "waIntro": "Assalam o alaikum Sportsvilla 360, here is our team sheet:", "thanks": "See you on the pitch!"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1058,6 +1059,7 @@ footer{background:var(--ink);color:var(--paper);padding-top:clamp(60px,8vw,110px
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1238,6 +1240,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

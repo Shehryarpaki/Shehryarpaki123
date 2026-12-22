@@ -104,7 +104,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 @media (max-width:600px){.ribbon{font-size:10.5px;padding:5px 8px}.hdr .btn-ink .x{display:none}}
 
 /* service marquee */
-.tape{background:var(--red);color:var(--paper);padding:14px 0;border-block:2px solid var(--ink)}
+.tape{overflow:hidden;background:var(--red);color:var(--paper);padding:14px 0;border-block:2px solid var(--ink)}
+/* CSS marquee: runs on the compositor (no per-frame JS), paused offscreen */
+.tape>div{display:flex;width:max-content;animation:tape-run 34s linear infinite}
+@keyframes tape-run{to{transform:translateX(-50%)}}
+.tape.off>div,[data-qz].off *,[data-qz].off *::before,[data-qz].off *::after{animation-play-state:paused!important}
+/* touch: reveals as CSS transitions (compositor) instead of per-frame JS tweens */
+.rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
 .tape span{font:400 clamp(22px,2.6vw,34px)/1 var(--serif);padding-right:28px;white-space:nowrap}
 .tape i{font-style:normal;font:500 13px/1 var(--mono);color:var(--yellow);padding-right:28px;align-self:center}
 
@@ -172,6 +179,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .ev-rows i{flex:1;border-bottom:2px dotted rgba(27,22,18,.3);transform:translateY(-5px)}
 .ev-rows span{font:500 13px/1 var(--mono);white-space:nowrap}
 .nw{display:block;white-space:nowrap}
+.ln{display:block}.nb{white-space:nowrap}
 @media (max-width:900px){.ev .t,.ev .p1{grid-column:1/-1}}
 
 /* restoration (image comparison) */
@@ -193,6 +201,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .steps li::before{content:counter(s,decimal-leading-zero);font:500 12px/1.6 var(--mono);color:var(--red)}
 .fine{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
 @media (max-width:900px){.rest-grid{grid-template-columns:1fr}}
+/* touch: same aged look without blend/blur passes (cheaper to composite while scrolling) */
+@media (pointer:coarse){.cmp .before{filter:sepia(.85) contrast(.78) brightness(1.1)}.cmp .damage{mix-blend-mode:normal;opacity:.7}.cmp .after-wrap img{filter:none}}
 
 /* story */
 .story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,90px);align-items:center}
@@ -203,7 +213,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .mark svg path{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
 .mark.u svg{inset:auto -2% -18% -2%;width:104%;height:30%}
 .story .pix{position:relative}
-.story .pix [data-pixel]{aspect-ratio:4/5}
+.story .pix [data-pixel],.story .pix .px-wrap{aspect-ratio:4/5}
+.px-wrap{position:relative;overflow:hidden}.px-c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;transition:opacity .3s}
 .story .pix img{width:100%;height:100%;object-fit:cover}
 .story .print{transform:rotate(1.8deg)}
 @media (max-width:900px){.story-grid{grid-template-columns:1fr}}
@@ -279,7 +290,7 @@ form.bk::before{content:"MESSAGE SLIP · TO THE COUNTER";position:absolute;top:-
 .mbar a{flex:1;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
 .mbar .btn-line{background:var(--paper)}
 @media (max-width:700px){.mbar{display:flex}.ft{padding-bottom:90px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.tape>div{animation:none}}
 @media (pointer:coarse){body::after{display:none}}
 </style>
 </head>
@@ -343,7 +354,7 @@ form.bk::before{content:"MESSAGE SLIP · TO THE COUNTER";position:absolute;top:-
   </div>
 </section>
 
-<div class="tape" data-marquee="34" aria-hidden="true"><div>
+<div class="tape" aria-hidden="true"><div>
   <span>Passport &amp; ID photos</span><i>01</i><span>Prints &amp; enlargements</span><i>02</i><span>Old photo restoration</span><i>03</i><span>Scanning</span><i>04</i><span>Weddings</span><i>05</i><span>Aqeeqah</span><i>06</i><span>School events</span><i>07</i><span>Framing</span><i>08</i>
   <span>Passport &amp; ID photos</span><i>01</i><span>Prints &amp; enlargements</span><i>02</i><span>Old photo restoration</span><i>03</i><span>Scanning</span><i>04</i><span>Weddings</span><i>05</i><span>Aqeeqah</span><i>06</i><span>School events</span><i>07</i><span>Framing</span><i>08</i>
 </div></div>
@@ -385,7 +396,7 @@ form.bk::before{content:"MESSAGE SLIP · TO THE COUNTER";position:absolute;top:-
   <div class="wrap pp-grid">
     <div>
       <div class="kick mono">Passport &amp; ID · same day</div>
-      <h2 class="h2" id="pp-h" data-reveal>Walk in for the photo. Walk out with it.</h2>
+      <h2 class="h2" id="pp-h" data-reveal><span class="ln"><span class="nb">Walk in for</span> <span class="nb">the photo.</span></span> <span class="ln"><span class="nb">Walk out</span> <span class="nb">with it.</span></span></h2>
       <p class="lede">Plain background, the right size, no shadows behind the ears. We know what the passport office, NADRA and the visa forms ask for, and we take it again if it isn't right.</p>
       <ul class="pp-list">
         <li><span class="n">A</span><span>Passport size, set of 8</span><span class="pr">Rs 600</span></li>
@@ -576,6 +587,40 @@ form.bk::before{content:"MESSAGE SLIP · TO THE COUNTER";position:absolute;top:-
 <div class="mbar"><a class="btn btn-line" href="tel:+923008468562">Call</a><a class="btn btn-ink" href="https://wa.me/923008468562">WhatsApp</a></div>
 
 <script>
+/* perf: pause the CSS marquee and the order-slip loops while offscreen; on touch, reveals use CSS transitions */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting);});},{rootMargin:'100px 0px'});
+  document.querySelectorAll('.tape,[data-qz]').forEach(function(el){el.classList.add('off');io.observe(el);});
+  if(!matchMedia('(pointer: coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var intro=document.body.hasAttribute('data-intro')?1.2:0,els=[];
+  function add(el,dl){el.classList.add('rv');var inView=el.getBoundingClientRect().top<innerHeight;if(dl||inView)el.style.transitionDelay=(dl+(inView?intro:0))+'s';els.push(el);}
+  document.querySelectorAll('[data-reveal]').forEach(function(el){var dl=parseFloat(el.getAttribute('data-reveal'))||0;el.removeAttribute('data-reveal');add(el,dl);});
+  document.querySelectorAll('[data-stagger]').forEach(function(el){el.removeAttribute('data-stagger');[].forEach.call(el.children,function(c,i){add(c,i*.09);});});
+  /* touch: skip paint/layerize work for sections far offscreen; sizes are locked to the measured height so pins and triggers do not move */
+  addEventListener('load',function(){
+    var secs=[].slice.call(document.querySelectorAll('main > section, main > div, body > footer')).filter(function(e){return !e.hasAttribute('data-zoom')&&!e.querySelector('[data-zoom]')&&e.offsetHeight>200;});
+    var hs=secs.map(function(e){var c=getComputedStyle(e);return e.offsetHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-parseFloat(c.borderTopWidth)-parseFloat(c.borderBottomWidth);});
+    secs.forEach(function(e,i){e.style.containIntrinsicSize='auto '+Math.max(0,Math.round(hs[i]))+'px';e.style.contentVisibility='auto';});
+  });
+  /* touch: same "developing" pixel reveal, but drawn into a tiny canvas from a 256px copy and stretched by CSS (no full-size redraw per frame) */
+  document.querySelectorAll('[data-pixel]').forEach(function(el){
+    var im=el.querySelector('img');if(!im)return;el.removeAttribute('data-pixel');el.classList.add('px-wrap');
+    var c=document.createElement('canvas');c.className='px-c';c.setAttribute('aria-hidden','true');el.appendChild(c);
+    var x=c.getContext('2d'),src=null,last=-1;
+    function mk(){var W=el.clientWidth,H=el.clientHeight;if(!W||!H||!im.naturalWidth)return false;var k=Math.min(1,256/Math.max(W,H)),s=document.createElement('canvas');
+      s.width=Math.max(1,Math.round(W*k));s.height=Math.max(1,Math.round(H*k));
+      var ir=im.naturalWidth/im.naturalHeight,cr=W/H,sw,sh,sx,sy;if(ir>cr){sh=im.naturalHeight;sw=sh*cr;sx=(im.naturalWidth-sw)/2;sy=0;}else{sw=im.naturalWidth;sh=sw/cr;sx=0;sy=(im.naturalHeight-sh)/2;}
+      try{s.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,s.width,s.height);}catch(e){c.remove();return false;}src=s;return true;}
+    function draw(p){var b=Math.max(1,Math.round(4+p*p*120));if(b===last)return;last=b;var m=Math.max(src.width,src.height),bw=Math.ceil(b*src.width/m),bh=Math.ceil(b*src.height/m);
+      c.width=bw;c.height=bh;x.drawImage(src,0,0,bw,bh);}
+    function go(){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);draw(k*k);if(k<1)requestAnimationFrame(f);else{c.style.opacity=0;setTimeout(function(){c.remove();},350);}})(t0);}
+    function prep(){if(!mk())return;draw(0);var io3=new IntersectionObserver(function(es){if(es[0].isIntersecting){io3.disconnect();go();}},{rootMargin:'0px 0px -20% 0px'});io3.observe(el);}
+    if(im.complete&&im.naturalWidth)prep();else im.addEventListener('load',prep,{once:true});
+  });
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(function(e){ro.observe(e);});
+})();
 /* passport sheet: 8 outlines */
 (function(){var g=document.getElementById('ppsheet');if(!g)return;var s='';for(var i=0;i<8;i++){s+='<svg viewBox="0 0 35 45" aria-hidden="true"><rect x=".5" y=".5" width="34" height="44" fill="#e9eef3" stroke="#1b1612" stroke-width=".6"/><circle cx="17.5" cy="17" r="7.2" fill="none" stroke="#1b1612" stroke-width=".7"/><path d="M5 44c1.5-8 6.5-12 12.5-12S28.5 36 30 44" fill="none" stroke="#1b1612" stroke-width=".7"/><path d="M3 4h4M3 4v4M32 4h-4M32 4v4" stroke="#b3121f" stroke-width=".6"/><text x="17.5" y="42" font-size="2.6" text-anchor="middle" font-family="monospace" fill="#4a4239">'+(i+1)+'</text></svg>';}g.innerHTML=s;})();
 
@@ -1050,6 +1095,7 @@ form.bk::before{content:"MESSAGE SLIP · TO THE COUNTER";position:absolute;top:-
 })();
 </script>
 
+
 <script type="application/json" id="qz-config">{"kicker": "Order slip · Price it", "title": "Price it before you come in.", "sub": "Pick sizes and quantities, watch the total add up, then send the whole slip to the studio on WhatsApp.", "merchant": "H. Rana Digital Lab & Studio", "merchantSub": "Samanabad · Lahore", "whatsapp": "923008468562", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Prints", "items": [{"name": "4×6 print", "price": 60, "unit": "per print", "qty": 10, "step": 5, "min": 0, "max": 200}, {"name": "6×8 print", "price": 150, "unit": "per print", "step": 1, "max": 100}, {"name": "8×12 enlargement", "price": 600, "unit": "each", "qty": 1, "max": 30}, {"name": "12×18 enlargement", "price": 1500, "unit": "each", "max": 20}, {"name": "20×30 poster print", "price": 3500, "unit": "each", "max": 10}]}, {"label": "Passport & ID", "items": [{"name": "Passport photos ×8", "price": 600, "unit": "per set", "qty": 1, "max": 10}, {"name": "CNIC / form photos ×8", "price": 600, "unit": "per set", "max": 10}, {"name": "Visa size photos", "price": 800, "unit": "per set", "max": 10}, {"name": "Extra copies ×8", "price": 300, "unit": "per set", "max": 10}]}, {"label": "Restore & scan", "items": [{"name": "Photo restoration", "price": 1500, "unit": "per photo", "qty": 1, "max": 30}, {"name": "Album scanning", "price": 100, "unit": "per photo", "step": 10, "max": 500}, {"name": "Files on USB", "price": 800, "unit": "each", "max": 5}]}, {"label": "Frames", "items": [{"name": "Frame 8×12", "price": 1200, "unit": "each", "max": 20}, {"name": "Frame 12×18", "price": 2200, "unit": "each", "max": 20}, {"name": "Frame 20×30", "price": 4500, "unit": "each", "max": 10}]}], "note": "Sample prices for this concept. The studio confirms the final price and pick-up time on WhatsApp.", "slideLabel": "Slide to send the slip", "thanks": "Shukriya. Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1144,6 +1190,7 @@ form.bk::before{content:"MESSAGE SLIP · TO THE COUNTER";position:absolute;top:-
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1324,6 +1371,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

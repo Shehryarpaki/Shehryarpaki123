@@ -916,6 +916,7 @@ details p{margin:0 0 20px 56px;color:var(--ink2);max-width:58ch;font-size:16px}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Part two and a half · The tray", "title": "Build a dessert tray", "sub": "Pick from the index. The tray totals itself, the receipt prints, and one slide sends it to the counter on WhatsApp.", "merchant": "Dessert Directory", "merchantSub": "DHA Phase 3 · Lahore", "whatsapp": "923217070707", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Cakes", "items": [{"name": "Baked cheesecake, fresh berries", "price": 650, "unit": "per slice", "qty": 2}, {"name": "Kunafa cheesecake", "price": 700, "unit": "per slice"}, {"name": "Red velvet, cream cheese", "price": 550, "unit": "per slice"}, {"name": "Milk cake, tres leches", "price": 600, "unit": "per slice"}]}, {"label": "Domes & gâteaux", "items": [{"name": "Chocolate dome, praline", "price": 850, "unit": "each", "qty": 1}, {"name": "Cherry & vanilla dome", "price": 850, "unit": "each"}, {"name": "Hazelnut & berry petit gâteau", "price": 800, "unit": "each"}, {"name": "Pistachio & rose entremet", "price": 950, "unit": "each"}]}, {"label": "Classics", "items": [{"name": "Tiramisu", "price": 750, "unit": "per cup"}, {"name": "Banoffee pie", "price": 550, "unit": "per slice"}, {"name": "Trifle, custard & fruit", "price": 1400, "unit": "per bowl"}]}, {"label": "Boxes", "items": [{"name": "Brownies, fudge", "price": 1200, "unit": "box of 6", "qty": 1}, {"name": "Cupcakes, raspberry", "price": 350, "unit": "each", "step": 2}]}], "note": "Sample prices from the index. The counter confirms with the baker and replies on WhatsApp."}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1010,6 +1011,7 @@ details p{margin:0 0 20px 56px;color:var(--ink2);max-width:58ch;font-size:16px}
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1190,6 +1192,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

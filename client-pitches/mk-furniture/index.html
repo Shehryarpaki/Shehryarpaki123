@@ -917,6 +917,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Room by room", "title": "Furnish the house at factory price", "sub": "Add the pieces for each room, see what the house comes to, then send the list to the factory on WhatsApp for an exact quote.", "merchant": "MK Furniture Factory", "merchantSub": "Shami Shaheed Road · Lahore", "whatsapp": "923267950000", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Lounge", "items": [{"name": "Sofa set, 5-seater", "price": 85000, "unit": "per piece", "qty": 1, "max": 4}, {"name": "L-shape corner sofa", "price": 110000, "unit": "per piece", "max": 4}, {"name": "Accent chair", "price": 22000, "unit": "per piece", "max": 8}, {"name": "TV unit", "price": 35000, "unit": "per piece", "max": 4}]}, {"label": "Bedroom", "items": [{"name": "King bed set", "price": 120000, "unit": "per set", "qty": 1, "max": 5}, {"name": "2-door wardrobe", "price": 70000, "unit": "per piece", "max": 5}, {"name": "Side table", "price": 12000, "unit": "per piece", "max": 8}]}, {"label": "Dining", "items": [{"name": "6-seater dining table", "price": 65000, "unit": "per set", "qty": 1, "max": 3}, {"name": "4-seater dining table", "price": 45000, "unit": "per set", "max": 3}, {"name": "8-seater dining table", "price": 95000, "unit": "per set", "max": 3}]}], "note": "Sample prices for this concept. MK sends the exact factory quote on WhatsApp.", "slideLabel": "Slide to send to the factory", "thanks": "Shukriya! Send this on WhatsApp"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -1011,6 +1012,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -1191,6 +1193,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>

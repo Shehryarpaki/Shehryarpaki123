@@ -722,6 +722,7 @@ document.querySelectorAll('.tab').forEach(function(t){
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Table for the gang", "title": "Plan brunch for the table", "sub": "Add plates for everyone, watch the bill add up, and slide to send the order to Arcadian on WhatsApp.", "merchant": "Arcadian Cafe", "merchantSub": "Gulberg II · Lahore", "whatsapp": "923219555400", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Brunch", "items": [{"name": "Arcadian Big Breakfast", "price": 1895, "unit": "per plate", "qty": 2, "max": 20}, {"name": "Buttermilk Pancake Stack", "price": 1450, "unit": "per plate", "qty": 1, "max": 20}, {"name": "Eggs Benedict", "price": 1650, "unit": "per plate", "max": 20}, {"name": "French Toast, berries", "price": 1350, "unit": "per plate", "max": 20}]}, {"label": "Mains & pasta", "items": [{"name": "Tenderloin Steak, Pepper Sauce", "price": 3950, "unit": "per plate", "max": 20}, {"name": "Creamy Chicken Alfredo", "price": 2250, "unit": "per plate", "max": 20}, {"name": "Grilled Chicken, Mushroom Sauce", "price": 2650, "unit": "per plate", "max": 20}, {"name": "Smash Burger & Fries", "price": 2150, "unit": "per plate", "max": 20}]}, {"label": "Shakes & dessert", "items": [{"name": "Lotus Biscoff Freakshake", "price": 1150, "unit": "per glass", "qty": 2, "max": 20}, {"name": "Molten Chocolate Fudge Cake", "price": 1050, "unit": "per slice", "max": 20}, {"name": "Iced Spanish Latte", "price": 850, "unit": "per glass", "max": 20}]}], "note": "Sample prices for this concept. Arcadian confirms the final bill on WhatsApp.", "thanks": "Shukriya! Table ho jaye?"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -816,6 +817,7 @@ document.querySelectorAll('.tab').forEach(function(t){
 .qz-slide-label{position:absolute;inset:0;display:grid;place-items:center;padding-left:56px;font-weight:700;font-size:15px;letter-spacing:.01em;
   background:linear-gradient(100deg,var(--qz-accent-ink) 40%,color-mix(in srgb,var(--qz-accent-ink) 35%,transparent) 50%,var(--qz-accent-ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:qzShim 2.6s linear infinite}
 @keyframes qzShim{from{background-position:120% 0}to{background-position:-120% 0}}
+[data-qz]:not(.qz-vis) .qz-slide-label{animation-play-state:paused}
 .qz-thumb{position:absolute;top:5px;left:5px;width:52px;height:52px;border-radius:50%;background:var(--qz-accent-ink);color:var(--qz-accent);display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.25);will-change:transform}
 .qz-thumb svg{width:24px;height:24px}
 .qz-slide.qz-ok .qz-slide-label{animation:none;color:var(--qz-accent-ink);background:none}
@@ -996,6 +998,7 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     (window.requestIdleCallback||function(f){setTimeout(f,1)})(function(){if(performance.now()-lastScroll<350)return void setTimeout(waitIdle,200);loadChart()},{timeout:1500})}
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
+  new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>
