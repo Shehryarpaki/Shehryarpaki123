@@ -42,16 +42,16 @@ labelled as such on the page.
 | Wardrobe by Zahra | Emailed wardrobebyzahraofficial@gmail.com, Dec 10 | WhatsApp 0341 5918304 · wardrobebyzahra.pk free |
 | Prestige Car Detailing (Kamahan) | Emailed prestige.ceramic.detailing@gmail.com, Dec 10 | WhatsApp 0300 1122568 · prestigedetailing.pk free |
 | Shine Care (home service) | Emailed shani03094221420@gmail.com, Dec 10 | WhatsApp 0309 4221420 · shinecare.pk free |
-| Fashion Boutique Lahore | Email fashionboutique351@gmail.com + WhatsApp 0308 6787567 | Not pitched yet |
-| Convert Fitness Atelier | Email convert.fitness.atelier@gmail.com + WhatsApp 0321 8422240 | Not pitched yet |
-| Pet Mania Lahore | Email PETMANIALAHORE@GMAIL.COM + WhatsApp 0333 3337379 | Not pitched yet |
-| Hamza Flower Shop | Email hamzaashraf700@gmail.com + WhatsApp 0308 4657755 | Not pitched yet |
-| Rz Fashion Jewellery | Email rzfashionjewellery@gmail.com + WhatsApp 0370 6578390 | Not pitched yet |
-| Zayireumrah Travel and Tours | Email ahmad.zayireumrah@gmail.com + WhatsApp 0315 0858482 | Not pitched yet |
-| Maniha Home Bakers | Email ManihaMunir2004@gmail.com + WhatsApp 0321 4321490 | Not pitched yet |
-| Iris Salon & Spa | Email irissalonspa1@gmail.com + WhatsApp 0301 8467799 | Not pitched yet |
-| Spaces & Places | Email spacesandplaces321@gmail.com + WhatsApp 0300 1999967 | Not pitched yet |
-| naQsh Production | Email naqsh.productions.inc@gmail.com + WhatsApp 0321 4480066 | Not pitched yet |
+| Fashion Boutique Lahore | Email fashionboutique351@gmail.com + WhatsApp 0308 6787567 | Emailed Dec 22 |
+| Convert Fitness Atelier | Email convert.fitness.atelier@gmail.com + WhatsApp 0321 8422240 | Emailed Dec 22 |
+| Pet Mania Lahore | Email PETMANIALAHORE@GMAIL.COM + WhatsApp 0333 3337379 | Emailed Dec 22 |
+| Hamza Flower Shop | Email hamzaashraf700@gmail.com + WhatsApp 0308 4657755 | Emailed Dec 22 |
+| Rz Fashion Jewellery | Email rzfashionjewellery@gmail.com + WhatsApp 0370 6578390 | Emailed Dec 22 |
+| Zayireumrah Travel and Tours | Email ahmad.zayireumrah@gmail.com + WhatsApp 0315 0858482 | Emailed Dec 22 |
+| Maniha Home Bakers | Email ManihaMunir2004@gmail.com + WhatsApp 0321 4321490 | Emailed Dec 22 |
+| Iris Salon & Spa | Email irissalonspa1@gmail.com + WhatsApp 0301 8467799 | Emailed Dec 22 |
+| Spaces & Places | Email spacesandplaces321@gmail.com + WhatsApp 0300 1999967 | Emailed Dec 22 |
+| naQsh Production | Email naqsh.productions.inc@gmail.com + WhatsApp 0321 4480066 | Emailed Dec 22 |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 
