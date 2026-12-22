@@ -1,0 +1,9 @@
+{"_before":"<section class=\"sec order\" id=\"order\"","_style":"--qz-bg:#d8d2c6;--qz-ink:#2b2019;--qz-muted:#54463a;--qz-line:rgba(43,32,25,.2);--qz-card:#f3efe7;--qz-accent:#2b2019;--qz-accent-ink:#efe3cc;--qz-paper:#fbf8f2;--qz-display:'Petrona',Georgia,serif",
+"kicker":"04½ · The bread board","title":"Plan the week's bread","sub":"Add loaves for the bake day, see where the money goes, and slide to send the whole list on WhatsApp.",
+"merchant":"Crumbs The Bakers","merchantSub":"Johar Town · Lahore","whatsapp":"923314466695","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Loaves","items":[{"name":"Classic country loaf","price":1100,"unit":"per loaf","qty":1},{"name":"Whole wheat","price":1200,"unit":"per loaf"},{"name":"Seeded","price":1350,"unit":"per loaf"},{"name":"Sandwich loaf","price":950,"unit":"per loaf"}]},
+ {"label":"Baguette & focaccia","items":[{"name":"Sourdough baguette","price":600,"unit":"each","qty":1},{"name":"Focaccia, half tray","price":1000,"unit":"per tray"},{"name":"Focaccia, full tray","price":1800,"unit":"per tray"}]},
+ {"label":"Extras","items":[{"name":"Slicing","price":100,"unit":"per loaf"},{"name":"Cotton bread bag","price":450,"unit":"each"},{"name":"Delivery in Lahore","price":350,"unit":"approx.","max":1}]}
+],
+"note":"Sample prices for this concept. Bake days and the final total are confirmed on WhatsApp.","thanks":"Thank you. Fresh on bake day."}

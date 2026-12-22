@@ -1,0 +1,10 @@
+{"_before":"<section class=\"book sec\" id=\"book\"","_style":"--qz-bg:#EAF4FA;--qz-ink:#18313D;--qz-muted:#4A6170;--qz-line:#C9DCE8;--qz-card:#FFFFFF;--qz-accent:#EF6F5A;--qz-accent-ink:#18313D;--qz-paper:#FFFFFF;--qz-display:'Lexend',system-ui,sans-serif",
+"kicker":"Plan your sessions","title":"Build your treatment plan","sub":"Pick the visits you think you need, see a rough total, then send the plan to Dr. Manav on WhatsApp. He confirms after the assessment.",
+"merchant":"Dr. Manav Iqbal","merchantSub":"Physiotherapist · Lahore","whatsapp":"923218827638","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Clinic visits","items":[{"name":"First assessment","price":2500,"unit":"per visit","qty":1,"min":0,"max":1},{"name":"Follow-up session","price":2000,"unit":"per session","qty":4,"min":0,"max":20},{"name":"Six-session plan","price":11000,"unit":"per plan","min":0,"max":3}]},
+ {"label":"Rehab","items":[{"name":"Post-op rehab session","price":2500,"unit":"per session","min":0,"max":20},{"name":"Stroke rehab session","price":2500,"unit":"per session","min":0,"max":20},{"name":"Sports injury session","price":2200,"unit":"per session","min":0,"max":20}]},
+ {"label":"Extras","items":[{"name":"Kinesio taping","price":800,"unit":"per application","min":0,"max":10},{"name":"Exercise band kit","price":1500,"unit":"per kit","min":0,"max":3},{"name":"Home visit (ask us)","price":4000,"unit":"per visit","min":0,"max":10}]}
+],
+"note":"Sample prices for this concept. Dr. Manav confirms your real plan and fees on WhatsApp.",
+"waIntro":"Assalam o Alaikum Dr. Manav, here is the physiotherapy plan I'm thinking of:","thanks":"Get well soon. See you at the clinic"}

@@ -1,0 +1,11 @@
+{"_before":"<section class=\"sec\" id=\"contact\"","_style":"--qz-bg:#F2F5F4;--qz-ink:#15171A;--qz-muted:#4A5157;--qz-line:rgba(21,23,26,.14);--qz-card:#FFFFFF;--qz-accent:#C8143D;--qz-accent-ink:#FFFFFF;--qz-paper:#FBF7F0;--qz-display:'Unbounded','Arial Black',sans-serif",
+"kicker":"Plan the job","title":"Build your order, see the cost","sub":"Pick what you need and how many. The donut shows where the money goes, the receipt prints the list, then slide to send it to the workshop on WhatsApp with your design.",
+"merchant":"Elite UV Printing","merchantSub":"Laser cut & engrave · Lahore","whatsapp":"923334934643","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Nameplates","items":[{"name":"Desk nameplate","price":1500,"unit":"per piece","qty":1,"max":50},{"name":"House nameplate","price":3500,"unit":"per piece","max":10},{"name":"Door / room sign","price":900,"unit":"per piece","max":100},{"name":"Acrylic signboard","price":6000,"unit":"per board","max":10}]},
+ {"label":"Awards","items":[{"name":"Acrylic shield","price":2500,"unit":"per piece","qty":2,"max":200},{"name":"Wooden shield","price":2200,"unit":"per piece","max":200},{"name":"Glass award","price":4500,"unit":"per piece","max":100}]},
+ {"label":"Gifts","items":[{"name":"Name on pen","price":600,"unit":"per piece","max":500},{"name":"Leather diary logo","price":900,"unit":"per piece","max":500},{"name":"Engraved wood frame","price":1800,"unit":"per piece","max":50},{"name":"Metal bottle engraving","price":800,"unit":"per piece","max":300}]},
+ {"label":"Wedding","items":[{"name":"Laser-cut jaali card","price":250,"unit":"per card","max":1000,"step":10},{"name":"Card box, MDF","price":450,"unit":"per box","max":1000,"step":10},{"name":"Name tags","price":80,"unit":"per tag","max":1000,"step":10}]}
+],
+"note":"Sample prices for this concept. The workshop sends the real price on WhatsApp after seeing your design.",
+"slideLabel":"Slide to send to the workshop","thanks":"Shukriya! Attach your design"}

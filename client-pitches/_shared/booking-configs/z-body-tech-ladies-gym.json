@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec\" id=\"trial\"","_style":"--qz-bg:#e9e2d4;--qz-ink:#1f291d;--qz-muted:#56604f;--qz-line:rgba(31,41,29,.16);--qz-card:#fbf8f2;--qz-accent:#a4502c;--qz-accent-ink:#ffffff;--qz-paper:#fbf8f2;--qz-display:'Syne','Arial Black',sans-serif",
+"kicker":"07 / Plan your month","title":"Plan your month, gym and salon","sub":"Pick a membership, add salon visits or training, and one slide sends the whole plan to us on WhatsApp.",
+"merchant":"Z Body Tech","merchantSub":"Ladies gym & salon · Lahore","whatsapp":"923043517196","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Gym","items":[{"name":"First visit","price":0,"unit":"free trial","qty":1,"max":1},{"name":"Monthly gym","price":4000,"unit":"per month","max":3},{"name":"Gym + salon","price":6500,"unit":"per month","max":3},{"name":"Admission fee","price":1500,"unit":"one time","max":1}]},
+ {"label":"Training","items":[{"name":"Personal training","price":12000,"unit":"per month","max":3},{"name":"Single 1:1 session","price":1500,"unit":"per session","max":8},{"name":"30-day starter plan","price":2000,"unit":"one time","max":1}]},
+ {"label":"Salon","items":[{"name":"Eyebrows threading","price":250,"unit":"per visit","max":6},{"name":"Cleansing facial","price":2500,"unit":"per visit","max":4},{"name":"Wash and blow-dry","price":1200,"unit":"per visit","max":6},{"name":"Hair cut","price":1500,"unit":"per visit","max":3},{"name":"Arms wax","price":1200,"unit":"per visit","max":4}]}
+],
+"note":"Sample prices for this concept only. Real fees are confirmed by Z Body Tech on WhatsApp.",
+"waIntro":"Assalam o alaikum Z Body Tech, I'd like to plan this month:","slideLabel":"Slide to send on WhatsApp","thanks":"Train today. Glow after."}

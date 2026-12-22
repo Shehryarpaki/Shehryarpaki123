@@ -1,0 +1,35 @@
+{
+ "_before": "<section class=\"order on-light\" id=\"order\"",
+ "_style": "--qz-bg:#e3e7e6;--qz-ink:#152018;--qz-muted:#4b5a52;--qz-line:rgba(21,32,24,.16);--qz-card:#f7f8f7;--qz-accent:#1c3a22;--qz-accent-ink:#e9eee7;--qz-paper:#f7f8f7;--qz-display:'Bree Serif',Georgia,serif",
+ "kicker": "Count the plates, see the cost",
+ "title": "Price your office lunch",
+ "sub": "Add plates for your team, a Friday biryani or a party order. The estimate fills in as you go, then one slide sends it to Iqra on WhatsApp.",
+ "merchant": "Kitchen by Iqra",
+ "merchantSub": "Jubilee Town · Lahore",
+ "whatsapp": "923364780599",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {"label": "Daily lunch", "items": [
+   {"name": "Daal chawal plate", "price": 400, "unit": "per plate", "qty": 6, "step": 1, "max": 60},
+   {"name": "Salan + 2 roti plate", "price": 450, "unit": "per plate", "qty": 4, "step": 1, "max": 60},
+   {"name": "Karahi + paratha plate", "price": 550, "unit": "per plate", "step": 1, "max": 60},
+   {"name": "Extra roti", "price": 30, "unit": "each", "step": 2, "max": 100}
+  ]},
+  {"label": "Plans", "items": [
+   {"name": "Weekly plan (Mon-Sat)", "price": 2500, "unit": "per person", "step": 1, "max": 40},
+   {"name": "Monthly plan (26 days)", "price": 9500, "unit": "per person", "step": 1, "max": 40},
+   {"name": "Team plate, 10+ a day", "price": 420, "unit": "per plate", "step": 5, "max": 100}
+  ]},
+  {"label": "Biryani & party", "items": [
+   {"name": "Chicken biryani", "price": 1600, "unit": "per kg", "step": 1, "max": 30},
+   {"name": "Chicken qorma / karahi", "price": 1900, "unit": "per kg", "step": 1, "max": 30},
+   {"name": "Office party box", "price": 650, "unit": "per head", "step": 5, "max": 150},
+   {"name": "Kheer", "price": 900, "unit": "per kg", "step": 1, "max": 20}
+  ]}
+ ],
+ "note": "Sample prices for this concept. Delivery is free on 10+ plates a day. Iqra confirms the final rate on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Iqra! I would like lunch / an order for:",
+ "slideLabel": "Slide to send to Iqra",
+ "thanks": "Shukriya! Send it to Iqra"
+}
