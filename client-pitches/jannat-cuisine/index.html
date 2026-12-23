@@ -593,6 +593,14 @@ footer .chintz{margin-bottom:56px}
  </div>
 </footer>
 <div class="mbar"><a class="btn btn-line" href="tel:+923184711400" style="color:var(--red-d)"><svg><use href="#i-ph"/></svg>Call</a><a class="btn btn-red" href="https://wa.me/923184711400?text=Assalam%20o%20Alaikum%2C%20I%20would%20like%20to%20order%20from%20Jannat%20Cuisine." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp order</a></div>
+<script>/* perf on phones (measured on a 6x-throttled budget Android):
+   - headings rise in as one block instead of word-by-word masks (word masks cost ~50ms frames)
+   - the week cards still stack with CSS sticky, without the scroll-scrubbed scale on every card
+   - the hero keeps its CSS steam, without the auto-playing wisp trail (an interval + tweens every 440ms) */
+if(matchMedia('(pointer: coarse)').matches){
+ document.querySelectorAll('[data-split]').forEach(function(h){h.removeAttribute('data-split');h.setAttribute('data-reveal','');});
+ document.querySelectorAll('[data-stack],[data-trail]').forEach(function(e){e.removeAttribute('data-stack');e.removeAttribute('data-trail');});
+}</script>
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}

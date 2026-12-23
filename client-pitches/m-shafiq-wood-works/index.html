@@ -191,6 +191,8 @@ html .mk-w,html .mk-c{will-change:auto}
 .job .ph4 figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden}
 .job .ph4 img{width:100%;height:100%;object-fit:cover}
 .job .ph4 figcaption{position:absolute;left:8px;bottom:8px;background:rgba(239,228,207,.92);padding:5px 8px}
+.job .ph4-cap{grid-column:2/3;margin-top:6px}
+.job .ph4-cap .lbl{display:block;color:var(--olive);margin-bottom:8px}
 .job .ph4 .drawing{border:1px solid rgba(34,33,31,.2);background:var(--paper);padding:10px}
 
 /* NOTE */
@@ -286,6 +288,7 @@ form.req{background:var(--paper);border:1px solid rgba(34,33,31,.2);padding:clam
   .job li{grid-template-columns:70px 1fr;gap:10px 18px}
   .job li p,.job li .who{grid-column:2}
   .job .ph4{grid-column:1/-1}
+  .job .ph4-cap{display:none}
   .tips{grid-template-columns:1fr 1fr}
   .tip:nth-child(n){padding-left:0;border-left:0;padding-right:20px}
   .tip:nth-child(2n){padding-left:22px;border-left:1px solid rgba(239,228,207,.22)}
@@ -508,6 +511,7 @@ form.req{background:var(--paper);border:1px solid rgba(34,33,31,.2);padding:clam
         <span class="who lbl">At your house<b>We come to you</b></span></li>
       <li><span class="no">3</span><h3>Drawing and quote</h3><p>You get a simple drawing with sizes and a written price for material, finish and fitting. Change it until it is right.</p>
         <span class="who lbl">On WhatsApp<b>Drawing + price</b></span>
+        <div class="ph4-cap"><span class="lbl">Sample drawing</span><p>A three-door wardrobe, 2400 wide and 2700 high, in ivory duco. Sizes are in millimetres, so there is no guessing on site.</p></div>
         <div class="ph4">
           <div class="drawing" aria-hidden="true">
             <svg viewBox="0 0 360 200" width="100%" fill="none" stroke="#5a5547" stroke-width="1">
@@ -535,17 +539,16 @@ form.req{background:var(--paper);border:1px solid rgba(34,33,31,.2);padding:clam
 
 <!-- NOTE -->
 <section class="sec note" aria-labelledby="note-h">
-  <div class="sec-hd"><span class="sec-no">04</span><span class="lbl">A note from the workshop</span></div>
+  <div class="sec-hd"><span class="sec-no">04</span><span class="lbl">Working with the workshop</span></div>
   <div class="note-wrap">
     <figure class="note-ph" style="margin:0">
       <div class="imgb" data-pixel><img loading="lazy" crossorigin="anonymous" src="https://images.pexels.com/photos/1094767/pexels-photo-1094767.jpeg?auto=compress&cs=tinysrgb&w=1000" width="1000" height="667" alt="Hands drilling a strip of timber held against a workbench"></div>
       <figcaption class="cap lbl">Sample photo · to be swapped for the workshop</figcaption>
     </figure>
     <div class="letter">
-      <h2 class="salam" id="note-h">Assalam o alaikum,</h2>
-      <p>When you call this number, you get me. I come to see the room, I take the measurements, and I tell you plainly what will work in that space and what it will cost.</p>
-      <p>If you are not sure what you want, send me a photo anyway. We will work it out together.</p>
-      <div class="sig"><span class="name"><span class="hl" data-hl="underline" data-hl-color="#6b7039">Shafiq</span></span><span class="draft lbl">Draft wording for Shafiq to edit</span></div>
+      <h2 class="salam" id="note-h">Straight answers, from the first call.</h2>
+      <p>Call or WhatsApp the number on this page and you deal with the workshop directly. The room is seen in person, measured properly, and you are told plainly what will work in that space and what it will cost.</p>
+      <p>Not sure what you want yet? Send a photo anyway. It can be worked out together from there.</p>
     </div>
   </div>
 </section>
@@ -1216,6 +1219,7 @@ form.req{background:var(--paper);border:1px solid rgba(34,33,31,.2);padding:clam
   }
 })();
 </script>
+
 
 
 <script type="application/json" id="qz-config">{"kicker": "Plan & price it", "title": "Add up the job before the visit", "sub": "Pick what you need and rough sizes. You get a ballpark figure now, and the list goes to Shafiq on WhatsApp so the site visit starts from it.", "merchant": "M. Shafiq Wood Works", "merchantSub": "Woodwork & interiors · Lahore", "whatsapp": "923204019838", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Kitchen", "items": [{"name": "Base cabinets", "price": 9500, "unit": "per running ft", "qty": 10, "step": 1, "min": 0, "max": 40}, {"name": "Wall cabinets", "price": 7500, "unit": "per running ft", "qty": 8, "step": 1, "min": 0, "max": 40}, {"name": "Tall larder unit", "price": 45000, "unit": "per unit", "step": 1, "max": 4}, {"name": "Island", "price": 14000, "unit": "per running ft", "step": 1, "max": 16}]}, {"label": "Wardrobes", "items": [{"name": "Sliding wardrobe", "price": 2800, "unit": "per sq ft", "qty": 60, "step": 10, "min": 0, "max": 400}, {"name": "Hinged wardrobe", "price": 2400, "unit": "per sq ft", "step": 10, "min": 0, "max": 400}, {"name": "Walk-in shelving", "price": 2000, "unit": "per sq ft", "step": 10, "min": 0, "max": 300}]}, {"label": "Doors", "items": [{"name": "Solid wood room door", "price": 55000, "unit": "per door", "step": 1, "max": 20}, {"name": "Flush veneer door", "price": 28000, "unit": "per door", "qty": 2, "step": 1, "max": 20}, {"name": "Door frame (chokhat)", "price": 12000, "unit": "per frame", "step": 1, "max": 20}, {"name": "Main entrance door", "price": 140000, "unit": "per door", "step": 1, "max": 3}]}, {"label": "Interiors", "items": [{"name": "TV wall panelling", "price": 3200, "unit": "per sq ft", "step": 10, "max": 200}, {"name": "Bed with storage", "price": 95000, "unit": "per bed", "step": 1, "max": 6}, {"name": "Office desk", "price": 38000, "unit": "per desk", "step": 1, "max": 10}, {"name": "Wall panelling", "price": 1600, "unit": "per sq ft", "step": 10, "max": 400}]}], "note": "Sample prices for this concept. Shafiq sends the real quote after measuring.", "waIntro": "Assalam o alaikum Shafiq sahib, here is my rough list:", "slideLabel": "Slide to send to Shafiq", "thanks": "Shukriya! Send it on WhatsApp"}</script>

@@ -294,7 +294,7 @@ details p{color:var(--muted);margin:0 0 22px;max-width:38em}
   .hero-right{padding-left:0;order:1}
   .hero-left{order:2;padding-top:0;position:relative;z-index:5}
   .photo{height:min(60vh,540px);border-radius:30px 30px 30px 110px}
-  .spine{left:18px;top:21%;--sw:58px;gap:5px}
+  .spine{left:auto;right:20px;top:auto;bottom:96px;--sw:50px;gap:4px}
   .photo .shade{background:linear-gradient(180deg,rgba(18,60,58,.62) 0,rgba(18,60,58,0) 30%),linear-gradient(90deg,rgba(18,60,58,.55) 0,rgba(18,60,58,0) 34%)}
   .spine-tag{display:none}
   .hero-lede-top{position:static;width:auto;grid-column:1/-1;order:3;margin:0 0 6px}
@@ -391,9 +391,9 @@ details p{color:var(--muted);margin:0 0 22px;max-width:38em}
   <div class="facts-in">
     <!-- 21st.dev / Magic UI: number-ticker -->
     <div class="fact"><b><span data-tick="45">0</span><small>min</small></b><span>for your first visit: talk, check, first treatment</span></div>
-    <div class="fact"><b><span data-tick="6">0</span><small>days</small></b><span>a week, Monday to Saturday, 10am to 8pm</span></div>
-    <div class="fact"><b><span data-tick="2">0</span><small>places</small></b><span>Block H Phase 2 and Khokhar Chowk, Johar Town</span></div>
-    <div class="fact"><b><span data-tick="1">0</span><small>doctor</small></b><span>you see Dr. Nadeem himself, every visit</span></div>
+    <div class="fact"><b><span data-tick="6">0</span><small data-one="day" data-many="days">days</small></b><span>a week, Monday to Saturday, 10am to 8pm</span></div>
+    <div class="fact"><b><span data-tick="2">0</span><small data-one="place" data-many="places">places</small></b><span>Block H Phase 2 and Khokhar Chowk, Johar Town</span></div>
+    <div class="fact"><b><span data-tick="1">0</span><small data-one="doctor" data-many="doctors">doctor</small></b><span>you see Dr. Nadeem himself, every visit</span></div>
   </div>
 </section>
 
@@ -608,6 +608,21 @@ details p{color:var(--muted);margin:0 0 22px;max-width:38em}
   <a class="btn btn-line" href="tel:+923214300018">Call</a>
   <a class="btn btn-per" href="https://wa.me/923214300018?text=Assalam%20o%20Alaikum%20Dr.%20Nadeem%2C%20I%27d%20like%20to%20book%20a%20visit." target="_blank" rel="noopener">WhatsApp</a>
 </div>
+
+<script>
+/* Phones: lighter versions of the scroll effects, set before the motion kit reads the markup.
+   Headlines, lists and photos fade up as one block (no per-word split, stagger or clip wipe), the step cards stay sticky without the scrubbed scale. */
+(function(){if(!matchMedia('(pointer: coarse)').matches)return;
+  // The motion kit asks GSAP for force3D:true, which leaves every finished reveal as its own GPU layer.
+  // On phones turn that into 'auto' (3D only while moving) by catching the gsap global as it is defined.
+  var g;try{Object.defineProperty(window,'gsap',{configurable:true,enumerable:true,get:function(){return g;},set:function(v){g=v;
+    if(v&&v.config&&!v.__f3d){v.__f3d=1;var c=v.config;v.config=function(o){if(o&&o.force3D===true){var n={};for(var k in o)n[k]=o[k];n.force3D='auto';o=n;}return c.call(v,o);};}}});}catch(e){}
+  [].forEach.call(document.querySelectorAll('[data-split]'),function(el){el.removeAttribute('data-split');el.setAttribute('data-reveal','');});
+  [].forEach.call(document.querySelectorAll('[data-stack]'),function(el){el.removeAttribute('data-stack');});
+  [].forEach.call(document.querySelectorAll('[data-stagger]'),function(el){el.removeAttribute('data-stagger');el.setAttribute('data-reveal','');});
+  [].forEach.call(document.querySelectorAll('[data-clip]'),function(el){el.removeAttribute('data-clip');el.setAttribute('data-reveal','');});
+})();
+</script>
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}
@@ -1037,6 +1052,10 @@ details p{color:var(--muted);margin:0 0 22px;max-width:38em}
     var tag=d.querySelector('.spine-tag'); if(tag) gsap.from(tag,{opacity:0,y:10,duration:.6,delay:2.2});
     gsap.from('.hero-h .l1, .hero-h .l2',{yPercent:40,opacity:0,duration:1.1,ease:'power3.out',stagger:.12,delay:.1});
     gsap.from('.doc-card',{y:40,opacity:0,duration:1,ease:'power3.out',delay:.5});
+    // If the visitor scrolls on before the intro is done, jump it to the end instead of animating offscreen
+    var hero=d.querySelector('.hero');
+    if(hero&&'IntersectionObserver' in w){var hio=new IntersectionObserver(function(es){if(es[0].isIntersecting)return;hio.disconnect();
+      gsap.getTweensOf(vbs.concat([].slice.call(d.querySelectorAll('.hero-h .l1,.hero-h .l2,.doc-card,.spine-tag')))).forEach(function(t){t.progress(1);});});hio.observe(hero);}
   }
 
   // 21st.dev / Motion Primitives border-trail: run only while on screen
@@ -1047,13 +1066,17 @@ details p{color:var(--muted);margin:0 0 22px;max-width:38em}
 
   // 21st.dev / Magic UI number-ticker: spring (stiffness 100, damping 60) from 0 to value when in view, once
   var ticks=[].slice.call(d.querySelectorAll('[data-tick]'));
-  function runTick(el){var to=+el.dataset.tick;if(reduce){el.textContent=to;return;}
+  // Only touch the DOM when the shown number changes; the unit follows it (1 place, 2 places).
+  function setTick(el,n){if(el._n===n)return;el._n=n;el.textContent=n;var u=el.nextElementSibling;
+    if(u&&u.dataset.one)u.textContent=n===1?u.dataset.one:u.dataset.many;}
+  function runTick(el){var to=+el.dataset.tick;if(reduce){setTick(el,to);return;}
     var x=0,v=0,last=performance.now(),k=100,c=60*0.55,m=1;
     (function f(t){var dt=Math.min((t-last)/1000,.032);last=t;var a=(-k*(x-to)-c*v)/m;v+=a*dt;x+=v*dt;
-      el.textContent=Math.max(0,Math.round(x));
-      if(Math.abs(x-to)>.01||Math.abs(v)>.01)requestAnimationFrame(f);else el.textContent=to;})(last);}
+      var n=Math.max(0,Math.round(x));
+      if(n!==to||Math.abs(v)>.5)requestAnimationFrame(f);else n=to;setTick(el,n);})(last);}
+  ticks.forEach(function(t){setTick(t,0);});
   if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);setTimeout(function(){runTick(e.target);},150);}});},{threshold:.6});ticks.forEach(function(t){io.observe(t);});}
-  else ticks.forEach(function(t){t.textContent=t.dataset.tick;});
+  else ticks.forEach(function(t){setTick(t,+t.dataset.tick);});
 
   // data-stack: darken with an opacity overlay instead of a filter (cheaper on phones)
   if(G&&w.ScrollTrigger&&!(w.MK&&w.MK.coarse)){var cards=[].slice.call(d.querySelectorAll('.vstack>.vcard'));
@@ -1101,6 +1124,7 @@ details p{color:var(--muted);margin:0 0 22px;max-width:38em}
   }
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Plan your visits", "title": "Sketch your treatment plan", "sub": "Pick roughly what you think you need and see a sample total. Send it to Dr. Nadeem on WhatsApp; he sets the real plan after your assessment.", "merchant": "4S Physiotherapy", "merchantSub": "Dr. Nadeem Akhtar · Johar Town", "whatsapp": "923214300018", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Clinic visits", "items": [{"name": "First assessment", "price": 2500, "unit": "per visit, about 45 min", "qty": 1, "min": 0, "max": 1}, {"name": "Physio session", "price": 2000, "unit": "per session", "qty": 3, "min": 0, "max": 20}, {"name": "Review visit", "price": 1500, "unit": "per visit", "min": 0, "max": 5}]}, {"label": "Chiropractic", "items": [{"name": "Chiropractic adjustment", "price": 3000, "unit": "per session", "min": 0, "max": 12}, {"name": "Adjustment + physio", "price": 4000, "unit": "per session", "min": 0, "max": 12}, {"name": "Posture check", "price": 1500, "unit": "per visit", "min": 0, "max": 3}]}, {"label": "Rehab", "items": [{"name": "Post-surgery rehab", "price": 2500, "unit": "per session", "min": 0, "max": 20}, {"name": "Sports injury session", "price": 2200, "unit": "per session", "min": 0, "max": 20}, {"name": "Kinesio taping", "price": 800, "unit": "per application", "min": 0, "max": 10}, {"name": "Exercise band set", "price": 1200, "unit": "per set", "min": 0, "max": 3}]}], "note": "Sample prices for this concept only. Dr. Nadeem confirms real fees and your plan on WhatsApp.", "waIntro": "Assalam o Alaikum Dr. Nadeem, this is the rough plan I'm thinking of:", "thanks": "Get well soon. Call to confirm location"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):

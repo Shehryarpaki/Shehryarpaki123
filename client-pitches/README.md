@@ -62,6 +62,16 @@ labelled as such on the page.
 | H. Rana Digital Lab & Studio | WhatsApp 0300 8468562 | Not contacted yet (call/WhatsApp) |
 | Kitchen by Iqra | WhatsApp 0336 4780599 | Not contacted yet (call/WhatsApp) |
 | Crumbs The Bakers | WhatsApp 0331 4466695 | Not contacted yet (call/WhatsApp) |
+| Lahore Martial Arts Club | Email lahoremac@gmail.com + WhatsApp 0323 6050350 | Emailed Dec 23 |
+| Shito Ryu Karate Club Pakistan | WhatsApp 0300 8874149 + email lmac_lahore@yahoo.com (unconfirmed) | Not contacted yet (call/WhatsApp) |
+| Lahore Catering & Decor Company | Email lahoredecorcompany001122@gmail.com + WhatsApp 0333 4957600 | Emailed Dec 23 |
+| Jannat Cuisine | WhatsApp 0318 4711400 | Not contacted yet (call/WhatsApp) |
+| M. Shafiq Wood Works | Email ahmadmughal430@gmail.com + WhatsApp 0320 4019838 | Emailed Dec 23 |
+| Sagawat Wood Interior | Email sagawatwoodinterior@gmail.com + WhatsApp 0303 5026638 | Emailed Dec 23 |
+| Umair's Studio | Email umairsproduction@gmail.com + WhatsApp 0320 6216685 | Emailed Dec 23 |
+| 4S Physiotherapy Services (Dr. Nadeem Akhtar) | Email nadeemam12869@gmail.com + WhatsApp 0321 4300018 | Emailed Dec 23 |
+| Lahore Sofa & Carpet Cleaning On The Spot | Email sofacleaninglahore@gmail.com + WhatsApp 0323 4000093 | Emailed Dec 23 |
+| Wahdat Printing Press | Email wahdatprintingpress@yahoo.com + WhatsApp 0300 4007715 | Emailed Dec 23 |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 

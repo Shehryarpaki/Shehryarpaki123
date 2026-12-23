@@ -779,6 +779,10 @@ h2{font:400 clamp(36px,5.2vw,78px)/1 var(--disp);text-transform:uppercase;letter
   <a class="btn btn-red" href="tel:+923334957600">Call</a>
   <a class="btn btn-cream" href="https://wa.me/923334957600" target="_blank" rel="noopener">WhatsApp</a>
 </div>
+<script>
+/* phones: headlines fade as whole blocks instead of per-word masks (fewer layers/paint chunks while scrolling) */
+if(matchMedia('(pointer: coarse)').matches){document.querySelectorAll('[data-split]').forEach(function(el){el.removeAttribute('data-split');el.setAttribute('data-reveal','');});}
+</script>
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}
@@ -1198,6 +1202,11 @@ h2{font:400 clamp(36px,5.2vw,78px)/1 var(--disp);text-transform:uppercase;letter
 (function(){
   var d=document,w=window;
   if(w.gsap) gsap.config({force3D:"auto"});
+  // phones: once a one-shot reveal finishes, drop its leftover translate3d so it stops being its own compositor layer
+  if(w.gsap&&matchMedia('(pointer: coarse)').matches){gsap.globalTimeline.getChildren(true,true,false).forEach(function(t){
+    var st=t.scrollTrigger;if(st&&st.vars.scrub)return;if(t.repeat&&t.repeat())return;
+    var tg=t.targets().filter(function(x){return x&&x.nodeType===1&&!x.closest('[data-hscroll],[data-zoom]');});if(!tg.length)return;
+    var prev=t.eventCallback('onComplete');t.eventCallback('onComplete',function(){if(prev)prev.apply(this,arguments);gsap.set(tg,{clearProps:'transform'});});});}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, coarse=matchMedia('(pointer: coarse)').matches;
 
   // bulb string along the hero wire
@@ -1256,6 +1265,7 @@ h2{font:400 clamp(36px,5.2vw,78px)/1 var(--disp);text-transform:uppercase;letter
   [df,bf].forEach(function(f){f.addEventListener('input',function(e){var fl=e.target.closest('.field');if(fl)fl.classList.remove('bad');});});
 })();
 </script>
+
 <script type="application/json" id="qz-config">{"kicker": "Plan & price it", "title": "Put your function together.", "sub": "Pick a menu for your guest list, add a daig or two, then the decor and lights. The sample estimate fills in as you go, and one slide sends the whole plan to us on WhatsApp.", "merchant": "Lahore Catering & Decor Co.", "merchantSub": "Johar Town · Lahore", "whatsapp": "923334957600", "currency": "Rs", "chartBy": "tab", "tabs": [{"label": "Menus", "items": [{"name": "Saada menu", "price": 1350, "unit": "per head", "step": 25, "min": 0, "max": 1500}, {"name": "Shaadi menu", "price": 2100, "unit": "per head", "qty": 200, "step": 25, "min": 0, "max": 1500}, {"name": "Shahi menu", "price": 3200, "unit": "per head", "step": 25, "min": 0, "max": 1500}, {"name": "Live BBQ counter", "price": 220, "unit": "per head", "step": 25, "min": 0, "max": 1500}]}, {"label": "Daig", "items": [{"name": "Chicken biryani daig", "price": 26000, "unit": "full daig", "min": 0, "max": 10}, {"name": "Chicken qorma daig", "price": 30000, "unit": "full daig", "min": 0, "max": 10}, {"name": "Haleem daig", "price": 24000, "unit": "full daig", "min": 0, "max": 10}, {"name": "Kheer daig", "price": 16000, "unit": "full daig", "min": 0, "max": 10}]}, {"label": "Decor & lights", "items": [{"name": "Ghar ki mehndi setup", "price": 85000, "unit": "per event", "min": 0, "max": 2}, {"name": "Hall stage", "price": 140000, "unit": "per event", "qty": 1, "min": 0, "max": 2}, {"name": "Shamiana + qanat", "price": 45000, "unit": "per day", "min": 0, "max": 4}, {"name": "Fairy & bulb lights", "price": 25000, "unit": "per house", "qty": 1, "min": 0, "max": 4}]}], "note": "All prices here are samples for this concept page. We confirm the real quote after a call, tasting or visit.", "waIntro": "Assalam o Alaikum! I am planning a function and would like a quote for:", "thanks": "Shukriya! One team, one call"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):

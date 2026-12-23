@@ -209,6 +209,10 @@ a{color:inherit}
 .beam i{position:absolute;width:110px;aspect-ratio:1;background:linear-gradient(to left,var(--amber),var(--mat2),transparent);
   offset-path:rect(0 auto auto 0 round 110px);animation:beam 7s linear infinite}
 @keyframes beam{from{offset-distance:0%}to{offset-distance:100%}}
+/* touch: offset-distance animates on the main thread and repaints the masked ring every frame; spin a conic sweep with transform instead (compositor-only) */
+@media (pointer:coarse){.beam i{offset-path:none;left:50%;top:50%;width:250%;margin:-125% 0 0 -125%;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 78%,var(--mat2) 88%,var(--amber) 96%,transparent 97%);animation:beamspin 7s linear infinite}}
+@keyframes beamspin{to{transform:rotate(1turn)}}
 .fee .tag{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .fee .tag .sample{margin-top:0;white-space:nowrap}
 .fee .amt{font:700 clamp(68px,9vw,140px)/.85 var(--disp);letter-spacing:-.04em;margin:22px 0 6px;font-variant-numeric:tabular-nums}
@@ -437,7 +441,7 @@ html .qz-name{font-family:var(--disp);letter-spacing:.01em}
         <div class="suits"><b>Suits</b>A good first martial art. Anyone who wants quick hands, better stamina and a clear head.</div></div>
     </article>
     <article class="dcard" style="--i:2">
-      <figure class="cool"><img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1200&q=80" width="1200" height="800" loading="lazy" alt="A martial artist holding a low stance at sunset"><figcaption>Photo placeholder</figcaption></figure>
+      <figure class="cool"><img src="https://images.pexels.com/photos/6724208/pexels-photo-6724208.jpeg?auto=compress&cs=tinysrgb&w=1200" width="1200" height="800" loading="lazy" alt="A line of wushu students in matching uniforms holding a deep bow stance, fists extended" style="object-position:45% 40%"><figcaption>Photo placeholder</figcaption></figure>
       <div class="dbody"><div class="dtop"><span class="dnum tnum">03 / 06</span><span class="dstripe" style="--c:#f08a2b"></span></div>
         <h3 class="dname">Wushu</h3>
         <p>The Chinese martial art: deep stances, fast kicks, forms and flexibility. It builds balance and control you can see.</p>
@@ -686,6 +690,21 @@ html .qz-name{font-family:var(--disp);letter-spacing:.01em}
   <a class="btn btn-amber" href="https://wa.me/923236050350?text=Assalam%20o%20alaikum%2C%20I%20want%20to%20join%20a%20trial%20class." target="_blank" rel="noopener">WhatsApp trial</a>
 </div>
 
+<style>.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}</style>
+<script>
+/* phones: below-the-fold reveals as compositor-only CSS transitions (one block, not per word), instead of per-frame GSAP tweens */
+(function(){var w=window,d=document;if(!w.IntersectionObserver||!matchMedia('(pointer: coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var vh=w.innerHeight,els=[];
+  function add(el,dl){el.classList.add('rv');if(dl)el.style.transitionDelay=dl.toFixed(2)+'s';els.push(el);}
+  d.querySelectorAll('[data-split],[data-reveal],[data-stagger]').forEach(function(el){
+    if(el.getBoundingClientRect().top<vh)return;
+    if(el.hasAttribute('data-stagger')){el.removeAttribute('data-stagger');[].forEach.call(el.children,function(c,i){add(c,Math.min(i,5)*.07);});}
+    else{var dl=parseFloat(el.getAttribute('data-reveal'))||0;el.removeAttribute('data-split');el.removeAttribute('data-reveal');add(el,dl);}
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}
