@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec contact\" id=\"contact\"","_style":"--qz-bg:#111733;--qz-ink:#f3f1ea;--qz-muted:#aeb5cc;--qz-line:rgba(243,241,234,.16);--qz-card:#0c1020;--qz-accent:#ffb43b;--qz-accent-ink:#1a1300;--qz-paper:#fbf8f1;--qz-display:'Chakra Petch',system-ui,sans-serif",
+"kicker":"Plan your month","title":"Price your training","sub":"Pick the classes and the people training, and one slide sends the whole plan to the club on WhatsApp for a real quote.",
+"merchant":"Lahore Martial Arts Club","merchantSub":"C Block Park, Faisal Town · Lahore","whatsapp":"923236050350","currency":"Rs","chartBy":"item",
+"tabs":[
+ {"label":"Monthly","items":[{"name":"Adult, monthly fee","price":3000,"unit":"per month","qty":1,"max":4},{"name":"Teen, monthly fee","price":3000,"unit":"per month","max":4},{"name":"Child, monthly fee","price":3000,"unit":"per month","max":4}]},
+ {"label":"Extra","items":[{"name":"Single drop-in class","price":500,"unit":"per class","qty":1,"max":8},{"name":"Private session, 1 hour","price":2000,"unit":"per session","max":8}]},
+ {"label":"Gear","items":[{"name":"Hand wraps","price":800,"unit":"per pair","max":4},{"name":"Boxing gloves","price":4500,"unit":"per pair","max":3},{"name":"Shin guards","price":3500,"unit":"per pair","max":3},{"name":"Mouth guard","price":600,"unit":"each","max":4}]}
+],
+"note":"Sample prices for this concept. Listings say about Rs 3,000 a month; the club confirms fees, and whether it sells gear, on WhatsApp.",
+"waIntro":"Assalam o alaikum Lahore Martial Arts Club, here is our plan:","thanks":"Shabash! Send this on WhatsApp"}

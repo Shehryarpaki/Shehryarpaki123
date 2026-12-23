@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec contact\" id=\"contact\"","_style":"--qz-bg:#ece5d6;--qz-ink:#141210;--qz-muted:#5d564c;--qz-line:rgba(20,18,16,.18);--qz-card:#f5f1e8;--qz-accent:#c8361f;--qz-accent-ink:#ffffff;--qz-paper:#fbf9f4;--qz-display:'Shippori Mincho',Georgia,serif",
+"kicker":"Fee slip · Price it","title":"Work out the monthly fee.","sub":"Add children, adults and the kit they need. Watch the total add up, then send the slip to the club on WhatsApp.",
+"merchant":"Shito Ryu Karate Club","merchantSub":"Sector B, IEP Town · Lahore","whatsapp":"923008874149","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Kids","items":[{"name":"Kids monthly fee","price":3000,"unit":"per child / month","qty":1,"max":6},{"name":"Admission (one time)","price":2000,"unit":"per child","qty":1,"max":6},{"name":"Kids karate gi","price":2500,"unit":"each","max":6},{"name":"Kids grading fee","price":1500,"unit":"per grading","max":6}]},
+ {"label":"Adults","items":[{"name":"Adult monthly fee","price":4000,"unit":"per person / month","max":4},{"name":"Admission (one time)","price":2000,"unit":"per person","max":4},{"name":"Adult karate gi","price":3500,"unit":"each","max":4},{"name":"Adult grading fee","price":2000,"unit":"per grading","max":4}]},
+ {"label":"Gear & extras","items":[{"name":"Sparring mitts","price":1800,"unit":"pair","max":6},{"name":"Shin guards","price":2200,"unit":"pair","max":6},{"name":"Mouth guard","price":600,"unit":"each","max":6},{"name":"Private lesson","price":2500,"unit":"per hour","max":10}]}
+],
+"note":"Sample prices for this concept. The club confirms real fees and the trial class on WhatsApp.",
+"slideLabel":"Slide to send the fee slip","thanks":"Shukriya. Send this on WhatsApp"}

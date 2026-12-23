@@ -1,0 +1,11 @@
+{"_before":"<section class=\"book dark\" id=\"book\"","_style":"--qz-bg:#FBF8F2;--qz-ink:#2A1626;--qz-muted:#5E4657;--qz-line:#E4D6C6;--qz-card:#FFFFFF;--qz-accent:#3A1F33;--qz-accent-ink:#FBF8F2;--qz-paper:#FFFDF8;--qz-display:'Italiana',Didot,Georgia,serif",
+"kicker":"Plan your shoot","title":"Build your booking","sub":"Pick the days, shoots and extras you need, see roughly what it comes to, then send the whole plan to Umair on WhatsApp.",
+"merchant":"Umair's Studio","merchantSub":"Johar Town · Lahore","whatsapp":"923206216685","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Wedding","items":[{"name":"Wedding day coverage","price":80000,"unit":"per day","qty":1,"min":0,"max":5},{"name":"Mehndi evening","price":60000,"unit":"per event","min":0,"max":2},{"name":"Nikkah only","price":45000,"unit":"per event","min":0,"max":2},{"name":"Couple portrait session","price":25000,"unit":"per session","min":0,"max":2}]},
+ {"label":"Fashion","items":[{"name":"Studio half day","price":40000,"unit":"per half day","min":0,"max":4},{"name":"Studio full day","price":70000,"unit":"per day","min":0,"max":4},{"name":"Location day, Lahore","price":85000,"unit":"per day","min":0,"max":3},{"name":"Extra retouched look","price":2500,"unit":"per look","min":0,"max":40,"step":1}]},
+ {"label":"Product","items":[{"name":"Product on white","price":1500,"unit":"per product","qty":0,"min":0,"max":200,"step":5},{"name":"Styled flat lay","price":3500,"unit":"per setup","min":0,"max":50},{"name":"Jewellery on glass","price":2500,"unit":"per piece","min":0,"max":100,"step":5}]},
+ {"label":"Extras","items":[{"name":"Printed album","price":30000,"unit":"per album","min":0,"max":3},{"name":"Large framed print","price":6000,"unit":"per print","min":0,"max":10},{"name":"Same-week sneak peeks","price":8000,"unit":"per event","min":0,"max":5}]}
+],
+"note":"Sample prices for this concept, except the PKR 80,000 per day wedding rate. Umair confirms the final quote on WhatsApp.",
+"thanks":"Shukriya! See you on set"}

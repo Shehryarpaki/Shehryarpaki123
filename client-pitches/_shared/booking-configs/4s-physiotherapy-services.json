@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec book\" id=\"book\"","_style":"--qz-bg:#f3ece0;--qz-ink:#123c3a;--qz-muted:#55635f;--qz-line:rgba(18,60,58,.18);--qz-card:#fffaf2;--qz-accent:#e0683a;--qz-accent-ink:#0a1f1e;--qz-paper:#fffaf2;--qz-display:'Besley',Georgia,serif",
+"kicker":"Plan your visits","title":"Sketch your treatment plan","sub":"Pick roughly what you think you need and see a sample total. Send it to Dr. Nadeem on WhatsApp; he sets the real plan after your assessment.",
+"merchant":"4S Physiotherapy","merchantSub":"Dr. Nadeem Akhtar · Johar Town","whatsapp":"923214300018","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Clinic visits","items":[{"name":"First assessment","price":2500,"unit":"per visit, about 45 min","qty":1,"min":0,"max":1},{"name":"Physio session","price":2000,"unit":"per session","qty":3,"min":0,"max":20},{"name":"Review visit","price":1500,"unit":"per visit","min":0,"max":5}]},
+ {"label":"Chiropractic","items":[{"name":"Chiropractic adjustment","price":3000,"unit":"per session","min":0,"max":12},{"name":"Adjustment + physio","price":4000,"unit":"per session","min":0,"max":12},{"name":"Posture check","price":1500,"unit":"per visit","min":0,"max":3}]},
+ {"label":"Rehab","items":[{"name":"Post-surgery rehab","price":2500,"unit":"per session","min":0,"max":20},{"name":"Sports injury session","price":2200,"unit":"per session","min":0,"max":20},{"name":"Kinesio taping","price":800,"unit":"per application","min":0,"max":10},{"name":"Exercise band set","price":1200,"unit":"per set","min":0,"max":3}]}
+],
+"note":"Sample prices for this concept only. Dr. Nadeem confirms real fees and your plan on WhatsApp.",
+"waIntro":"Assalam o Alaikum Dr. Nadeem, this is the rough plan I'm thinking of:","thanks":"Get well soon. Call to confirm location"}

@@ -1,0 +1,35 @@
+{
+ "_before": "<section class=\"sec how\" id=\"how\"",
+ "_style": "--qz-bg:#fbf3e4;--qz-ink:#2a1916;--qz-muted:#6a4d45;--qz-line:rgba(42,25,22,.16);--qz-card:#fffaf1;--qz-accent:#b8323f;--qz-accent-ink:#fbf3e4;--qz-paper:#fffaf1;--qz-display:'Yeseva One',Georgia,serif",
+ "kicker": "Plan it, see a rough cost",
+ "title": "Price your khana",
+ "sub": "Add plates for the family, a dish for guests or freezer packs. The estimate fills in as you go, then one slide sends the whole list to us on WhatsApp.",
+ "merchant": "Jannat Cuisine",
+ "merchantSub": "Home kitchen · Lahore",
+ "whatsapp": "923184711400",
+ "currency": "Rs",
+ "chartBy": "tab",
+ "tabs": [
+  {"label": "Daily plates", "items": [
+   {"name": "Daal chawal plate", "price": 350, "unit": "per plate", "qty": 4, "step": 1, "max": 60},
+   {"name": "Aloo gosht + 2 roti", "price": 550, "unit": "per plate", "step": 1, "max": 60},
+   {"name": "Sabzi + 2 roti", "price": 300, "unit": "per plate", "qty": 2, "step": 1, "max": 60},
+   {"name": "Office plan (5 days)", "price": 2200, "unit": "per person", "step": 1, "max": 40}
+  ]},
+  {"label": "For guests", "items": [
+   {"name": "Chicken karahi", "price": 1900, "unit": "per kg", "step": 1, "max": 20},
+   {"name": "Chicken biryani", "price": 1600, "unit": "per kg", "step": 1, "max": 20},
+   {"name": "Pulao", "price": 1400, "unit": "per kg", "step": 1, "max": 20},
+   {"name": "Kheer", "price": 900, "unit": "per kg", "step": 1, "max": 10}
+  ]},
+  {"label": "Freezer packs", "items": [
+   {"name": "Salan pack (2 servings)", "price": 700, "unit": "per pack", "step": 1, "max": 20},
+   {"name": "Daal pack (2 servings)", "price": 400, "unit": "per pack", "step": 1, "max": 20},
+   {"name": "Parathas (pack of 5)", "price": 350, "unit": "per pack", "step": 1, "max": 20}
+  ]}
+ ],
+ "note": "Sample prices for this concept. Delivery and the final rate are confirmed on WhatsApp.",
+ "waIntro": "Assalam o Alaikum Jannat Cuisine! I would like to order:",
+ "slideLabel": "Slide to send on WhatsApp",
+ "thanks": "Shukriya! Send it to us"
+}

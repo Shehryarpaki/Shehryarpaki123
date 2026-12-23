@@ -1,0 +1,11 @@
+{"_before":"<section class=\"sec visit\" id=\"visit\"","_style":"--qz-bg:#f6f3ea;--qz-ink:#16130f;--qz-muted:#4a4338;--qz-line:#d9d2c0;--qz-card:#fffdf6;--qz-accent:#16130f;--qz-accent-ink:#f6f3ea;--qz-paper:#fffdf6;--qz-display:'Alfa Slab One',Rockwell,Georgia,serif",
+"kicker":"Rough cost of a job","title":"Price a print run","sub":"Pick what you need and how many, see roughly what it comes to, then send the whole list to Wahdat on WhatsApp for a real quote.",
+"merchant":"Wahdat Printing Press","merchantSub":"Urdu Bazar · Lahore","whatsapp":"923004007715","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Office","items":[{"name":"Visiting cards","price":2500,"unit":"per 1000","qty":1,"min":0,"max":20},{"name":"Letterheads A4","price":9000,"unit":"per 1000","min":0,"max":10},{"name":"Envelopes","price":8000,"unit":"per 1000","min":0,"max":10},{"name":"Bill books, duplicate","price":450,"unit":"per book","min":0,"max":200,"step":10}]},
+ {"label":"Registers & forms","items":[{"name":"Register, 200 pages","price":650,"unit":"per register","min":0,"max":500,"step":10},{"name":"A4 forms, 1 colour","price":5500,"unit":"per 1000","min":0,"max":20},{"name":"Receipt books, 100 leaves","price":350,"unit":"per book","min":0,"max":500,"step":10}]},
+ {"label":"Books","items":[{"name":"Book, 96 pages, b/w","price":95,"unit":"per copy","min":0,"max":5000,"step":100},{"name":"Colour cover","price":20,"unit":"per copy","min":0,"max":5000,"step":100},{"name":"Perfect binding","price":25,"unit":"per copy","min":0,"max":5000,"step":100}]},
+ {"label":"Calendars","items":[{"name":"Wall calendar, 1 sheet","price":120,"unit":"per piece","min":0,"max":5000,"step":50},{"name":"Wall calendar, 12 pages","price":350,"unit":"per piece","min":0,"max":2000,"step":50},{"name":"Desk calendar","price":450,"unit":"per piece","min":0,"max":2000,"step":50}]}
+],
+"note":"Sample prices for this concept only. Paper rates change often; Wahdat confirms the real price on WhatsApp or on the landline.",
+"thanks":"Shukriya! Send your file next"}
