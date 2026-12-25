@@ -12,7 +12,7 @@ header{background:var(--em);color:#04140d;padding:22px 16px 0}
 .wrap{max-width:760px;margin:0 auto}
 h1{font-size:clamp(32px,9vw,48px);line-height:1.02;margin:0 0 6px;font-weight:800}
 .sub{margin:0 0 16px;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid #04140d}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid #04140d}
 .stats div{padding:10px 8px;border-right:2px solid #04140d}.stats div:last-child{border:0}
 .stats b{display:block;font-size:28px;line-height:1;font-weight:800}.stats span{font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;overflow-x:auto}
@@ -832,7 +832,9 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};try{S=JSON.parse(localStorage.getItem('calllist')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('calllist',JSON.stringify(S))}catch(e){}};
-const TABS=[['call','Call now'],['first','New: call first'],['new','Just emailed'],['visit','Visit / Instagram'],['all',`All ${D.length} sites`]];
+const TABS=[['call','Call now'],['first','New: call first'],['new','Just emailed'],['visit','Visit / Instagram'],['done','Done'],['all',`All ${D.length} sites`]];
+const isDone=r=>['wa','yes','no'].includes(S[r.no]);
+const inTab=(r,g)=>g=='all'||(g=='done'?isDone(r):r.grp==g&&!isDone(r));
 let tab='call';try{tab=localStorage.getItem('calllist-tab')||'call'}catch(e){}
 const price={};
 const short=n=>n.replace(/ (Lahore|Salon & Spa|Salons|Salon|Banquet Hall|Hall|Bakers|Caterers|Production|Travel and Tours)$/,'').replace(/^The /,'').replace(/ &$/,'');
@@ -859,11 +861,11 @@ function card(r){
 }
 function draw(){
   document.getElementById('hs').textContent=`All ${D.length} websites are built. Call first, WhatsApp if they don't pick up.`;
-  const c=g=>D.filter(r=>g=='all'||r.grp==g).length;
-  document.getElementById('stats').innerHTML=[[D.length,'sites built'],[c('first'),'call first'],[c('call'),'to call'],[c('new'),'just emailed']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const c=g=>D.filter(r=>inTab(r,g)).length;
+  document.getElementById('stats').innerHTML=[[D.length,'sites built'],[c('first')+c('call')+c('new'),'left to call'],[c('done'),'done']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   document.getElementById('tabs').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${t[0]==tab}" data-t="${t[0]}">${t[1]} (${c(t[0])})</button>`).join('');
-  const notes={first:'Never contacted, no email went out. Call first: say who you are and offer the free sample website. No answer? Tap WhatsApp, the first pitch is already typed. Attach the video from the follow-ups folder. Stitch n Fit and Z Body Tech are from old listings, so check they are still open.',call:'These got your pitch already (the Emailed Dec 22 ones are batch 6). Call each one. No answer? Tap WhatsApp, the message is already typed. Attach the video from the follow-ups folder.',new:'Batch 8. These got the pitch email on Dec 23: give them a day or two, then call. Jannat Cuisine and Shito Ryu were not emailed, so for them the call and the WhatsApp message are the first pitch. Wahdat\'s number is from a 2013 listing and 4S Physiotherapy has other numbers listed elsewhere, so confirm them on the call.',visit:'No phone number for these. Visit or message their Instagram.',all:'Every brand with a finished concept website.'};
-  let rows=D.filter(r=>tab=='all'||r.grp==tab);
+  const notes={first:'Never contacted, no email went out. Call first: say who you are and offer the free sample website. No answer? Tap WhatsApp, the first pitch is already typed. Attach the video from the follow-ups folder. Stitch n Fit and Z Body Tech are from old listings, so check they are still open.',call:'These got your pitch already (the Emailed Dec 22 ones are batch 6). Call each one. No answer? Tap WhatsApp, the message is already typed. Attach the video from the follow-ups folder.',new:'Batch 8. These got the pitch email on Dec 23: give them a day or two, then call. Jannat Cuisine and Shito Ryu were not emailed, so for them the call and the WhatsApp message are the first pitch. Wahdat\'s number is from a 2013 listing and 4S Physiotherapy has other numbers listed elsewhere, so confirm them on the call.',done:'Brands you marked WhatsApped, Interested or Not interested. They are hidden from the other tabs. Tap the mark again to undo and bring one back. Didn\'t pick up keeps a brand in its tab so you can try again.',visit:'No phone number for these. Visit or message their Instagram.',all:'Every brand with a finished concept website.'};
+  let rows=D.filter(r=>inTab(r,tab));
   rows=rows.slice().sort((a,b)=>((S[a.no]=='no')-(S[b.no]=='no'))||a.no-b.no);
   document.getElementById('list').innerHTML=`<p class="note">${notes[tab]}</p>`+rows.map(card).join('');
 }
