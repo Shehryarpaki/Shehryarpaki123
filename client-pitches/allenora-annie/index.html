@@ -684,6 +684,7 @@ footer .logo-t span{color:var(--gold-lt)}
 
 
 
+
 <script type="application/json" id="qz-config">{"kicker": "Bridal planner", "title": "Build your bridal look", "sub": "Pick your functions and extras, see what it comes to, then send the plan to the salon on WhatsApp.", "merchant": "Alle'nora Annie's Salons", "merchantSub": "Gulberg III · Lahore", "whatsapp": "923214003123", "currency": "Rs", "chartBy": "item", "tabs": [{"label": "Bridal", "items": [{"name": "Single function look", "price": 60000, "unit": "per look", "qty": 1, "min": 0, "max": 3}, {"name": "Barat + Walima", "price": 110000, "unit": "per package", "min": 0, "max": 3}, {"name": "Complete Bride", "price": 175000, "unit": "per package", "min": 0, "max": 3}, {"name": "Trial look", "price": 10000, "unit": "per trial", "qty": 1, "min": 0, "max": 3}]}, {"label": "Party & hair", "items": [{"name": "Party makeup", "price": 12000, "unit": "per person", "qty": 2, "min": 0, "max": 10}, {"name": "Hair styling", "price": 3000, "unit": "per person", "min": 0, "max": 10}, {"name": "Hair colour", "price": 8000, "unit": "per service", "min": 0, "max": 5}]}, {"label": "Skin & nails", "items": [{"name": "Facial", "price": 5000, "unit": "per session", "min": 0, "max": 6}, {"name": "Mani + pedi", "price": 2500, "unit": "per session", "min": 0, "max": 6}, {"name": "Pre-bridal programme", "price": 25000, "unit": "per programme", "min": 0, "max": 1}]}], "note": "Sample prices for this concept. The salon confirms your final quote on WhatsApp.", "thanks": "Shukriya! See you in the chair"}</script>
 <!-- ==== BOOKING KIT v1 (Shehryar) ====
   Plan & price-it section. Ports, written in plain JS (no React, no GSAP needed):
@@ -772,6 +773,10 @@ footer .logo-t span{color:var(--gold-lt)}
 .qz-bars i{background:#1f1d1a;display:block}
 .qz-tearhint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:11px;color:var(--qz-muted);opacity:0;transition:opacity .4s}
 .qz-mouth.qz-done .qz-tearhint{opacity:1}
+/* Get a quote button */
+.qz-quote{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 22px;border-radius:999px;background:var(--qz-accent);color:var(--qz-accent-ink);font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s,filter .2s}
+.qz-quote:hover{filter:brightness(1.08)}.qz-quote:active{transform:scale(.98)}.qz-quote svg{width:20px;height:20px}
+.qz-quote:focus-visible{outline:3px solid var(--qz-accent);outline-offset:3px}
 /* Kokonut Slide to Confirm */
 .qz-slide{position:relative;height:62px;border-radius:999px;background:var(--qz-accent);color:var(--qz-accent-ink);overflow:hidden;user-select:none;-webkit-user-select:none}
 .qz-slide-fill{position:absolute;inset:0;width:62px;border-radius:999px;background:rgba(255,255,255,.16)}
@@ -831,18 +836,16 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
   var active=0;
   root.innerHTML=
    '<div class="qz-wrap"><header class="qz-head"><p class="qz-kicker">'+esc(C.kicker||'Plan it')+'</p>'+
-   '<h2 class="qz-title">'+esc(C.title||'Price it in a minute')+'</h2><p class="qz-sub">'+esc(C.sub||'Pick what you need. The estimate, chart and receipt update as you go, then slide to send it on WhatsApp.')+'</p></header>'+
+   '<h2 class="qz-title">'+esc(C.title||'Price it in a minute')+'</h2><p class="qz-sub">'+esc(C.sub||'Pick what you need and the estimate updates as you go. Then get the real quote on WhatsApp in one tap.')+'</p></header>'+
    '<div class="qz-grid"><div class="qz-panel"><div class="qz-tabs" role="tablist" aria-label="Categories"><span class="qz-pill" aria-hidden="true"></span>'+
    C.tabs.map(function(t,i){return '<button class="qz-tab" role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+esc(t.label)+'</button>'}).join('')+
    '</div><ul class="qz-items"></ul></div>'+
    '<div class="qz-side"><div class="qz-card qz-chartcard"><div class="qz-chart" aria-hidden="true"></div><div><p class="qz-totlabel">'+esc(C.totalLabel||'Your estimate')+'</p><p class="qz-total" aria-live="polite">'+fmt(0)+'</p><ul class="qz-legend"></ul></div></div>'+
-   '<div class="qz-card qz-printer"><div class="qz-ptop"><p>Receipt</p><button class="qz-print" type="button">Print estimate</button></div><div class="qz-slot"></div>'+
-   '<div class="qz-mouth"><div class="qz-receipt" role="img" aria-label="Estimate receipt"></div><span class="qz-tearhint">drag the receipt down to tear it off</span></div></div>'+
-   '<div><div class="qz-slide" role="button" tabindex="0" aria-label="'+esc(C.slideLabel||'Slide to send on WhatsApp')+'"><div class="qz-slide-fill"></div><div class="qz-slide-label">'+esc(C.slideLabel||'Slide to send on WhatsApp')+'</div><div class="qz-thumb">'+ico.a+'</div></div>'+
+   '<div><a class="qz-quote" href="#" role="button">'+esc(C.quoteLabel||'Get a quote on WhatsApp')+' '+ico.a+'</a><span class="qz-thumb" style="display:none"></span>'+
    '<p class="qz-note">'+esc(C.note||'Sample prices for this concept. The final quote comes on WhatsApp.')+'</p></div></div></div></div>';
   var $=function(s){return root.querySelector(s)};
   var tabsEl=$('.qz-tabs'),pill=$('.qz-pill'),list=$('.qz-items'),totalEl=$('.qz-total'),legend=$('.qz-legend'),chartEl=$('.qz-chart');
-  var receipt=$('.qz-receipt'),mouth=$('.qz-mouth'),printBtn=$('.qz-print'),slide=$('.qz-slide'),thumb=$('.qz-thumb'),fill=$('.qz-slide-fill');
+  var quoteBtn=$('.qz-quote'),thumb=$('.qz-thumb');
 
   /* ---- Fluid tabs ---- */
   function movePill(){var b=tabsEl.querySelectorAll('.qz-tab')[active];pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'}
@@ -879,73 +882,33 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
     if(g.length>6){var rest=g.slice(5).reduce(function(s,x){return s+x.value},0);g=g.slice(0,5).concat([{name:'Other',value:rest}])}return g}
   /* palette from theme accent */
   function rgb(c){var m=String(c).match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[0,0,0]}
-  function palette(){if(C.colors)return C.colors;var a=rgb(getComputedStyle(slide).backgroundColor),b=rgb(getComputedStyle(root).backgroundColor);
+  function palette(){if(C.colors)return C.colors;var cs=getComputedStyle(root),a=rgb(cs.getPropertyValue('--qz-accent')?getComputedStyle(thumb).color:'#000'),b=rgb(cs.backgroundColor);
     return [0,.28,.5,.66,.8,.9].map(function(t){return 'rgb('+a.map(function(x,i){return Math.round(x+(b[i]-x)*t)}).join(',')+')'})}
   var chart=null,pal=null,dirty=true,rp=0;
   function update(){var ls=lines(),tot=ls.reduce(function(s,l){return s+l.sum},0);countTo(tot);dirty=true;
     var g=groups();pal=pal||palette();
     legend.innerHTML=g.map(function(x,i){return '<li><i style="background:'+pal[i%pal.length]+'"></i><span>'+esc(x.name)+'</span><b>'+Math.round(x.value/(tot||1)*100)+'%</b></li>'}).join('')||'<li><span>Nothing picked yet</span></li>';
-    if(chart)drawChart(g);
-    if(printed){printBtn.textContent='Reprint estimate';printBtn.classList.add('qz-nudge');clearTimeout(rp);rp=setTimeout(function(){if(!printing&&printed)print()},1100)}}
+    if(chart)drawChart(g);}
   function drawChart(g){chart.setOption({animationDurationUpdate:500,animationEasingUpdate:'cubicOut',series:[{type:'pie',radius:['58%','92%'],padAngle:g.length>1?3:0,
     itemStyle:{borderRadius:6},label:{show:false},silent:true,data:g.length?g.map(function(x,i){return{name:x.name,value:x.value,itemStyle:{color:pal[i%pal.length]}}}):[{name:'-',value:1,itemStyle:{color:'rgba(127,127,127,.15)'}}]}]})}
   function loadChart(){if(chart)return;var src=document.getElementById('qz-echarts');if(!window.echarts&&src){var s=document.createElement('script');s.textContent=src.textContent;document.head.appendChild(s)}
     if(!window.echarts)return;chart=echarts.init(chartEl,null,{renderer:'canvas',devicePixelRatio:Math.min(2,devicePixelRatio||1)});drawChart(groups());
     addEventListener('resize',function(){chart.resize()})}
 
-  /* ---- Kokonut receipt printer ---- */
-  var printed=false,printing=false,printAnim=null;
-  function pad(s,n){s=String(s);return s.length>n?s.slice(0,n-1)+'…':s}
-  function buildReceipt(){var ls=lines(),tot=ls.reduce(function(s,l){return s+l.sum},0),d=new Date();
-    var bars=[2,1,1,3,1,2,2,1,3,1,1,2,1,1,2,3,1,2,1,1,3,2,1,1,2,1,3,1,1,2,2,1,1,3,1,2];
-    receipt.innerHTML='<p class="qz-c">'+esc((C.merchant||document.title.split(/[|\-–]/)[0]).trim().toUpperCase())+'</p><p class="qz-c" style="font-weight:400">'+esc(C.merchantSub||'Estimate')+'</p>'+
-      '<p><span>'+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+'</span><span>#'+String(1000+Math.floor(Math.random()*9000))+'</span></p><p class="qz-dash">'+'- '.repeat(40)+'</p>'+
-      (ls.length?ls.map(function(l){return '<p><span>'+l.qty+' × '+esc(pad(l.name,24))+'</span><span>'+Math.round(l.sum).toLocaleString('en-PK')+'</span></p>'}).join(''):'<p><span>Nothing picked yet</span></p>')+
-      '<p class="qz-dash">'+'- '.repeat(40)+'</p><p class="qz-tot"><span>TOTAL</span><span>'+fmt(tot)+'</span></p><p class="qz-c" style="font-weight:400;margin-top:6px">'+esc(C.thanks||'Shukriya! Send this on WhatsApp')+'</p>'+
-      '<div class="qz-bars">'+bars.map(function(w){return '<i style="width:'+w+'px"></i>'}).join('')+'</div>'}
-  function print(){if(printing)return;printing=true;printed=true;printBtn.classList.remove('qz-nudge');printBtn.textContent='Printing…';mouth.classList.remove('qz-done');
-    buildReceipt();receipt.style.transition='none';receipt.style.opacity=1;var h=receipt.offsetHeight;mouth.style.height=(h+18)+'px';
-    var rows=receipt.querySelectorAll('p,.qz-bars').length,ts=[],y=-h;
-    // line-by-line feed: steps of one line with a short pause each (FEED + LINE_PAUSE + jitter)
-    var kf=[{transform:'translateY('+(-h)+'px)'}],per=h/rows;for(var i=1;i<=rows;i++){kf.push({transform:'translateY('+(-h+per*i-per*.7)+'px)',offset:(i-.55)/rows});kf.push({transform:'translateY('+(-h+per*i)+'px)',offset:i/rows})}
-    if(printAnim)printAnim.cancel();
-    printAnim=receipt.animate(kf,{duration:reduce?1:Math.min(2600,rows*140),easing:'linear',fill:'forwards'});
-    printAnim.onfinish=function(){printAnim.commitStyles&&printAnim.commitStyles();printAnim.cancel();receipt.style.transform='translateY(0)';printing=false;printBtn.textContent='Reprint estimate';mouth.classList.add('qz-done')}}
-  printBtn.addEventListener('click',print);
-  /* drag down to tear */
-  (function(){var y0=0,dy=0,drag=false;
-    receipt.addEventListener('pointerdown',function(e){if(printing||!printed)return;drag=true;y0=e.clientY;dy=0;receipt.setPointerCapture(e.pointerId);receipt.style.transition='none'});
-    receipt.addEventListener('pointermove',function(e){if(!drag)return;dy=Math.max(0,e.clientY-y0);var d=18*(1-Math.exp(-dy/18));receipt.style.transform='translateY('+d+'px) rotate('+(d*.08)+'deg)'});
-    function up(){if(!drag)return;drag=false;
-      if(dy>72){mouth.style.overflow='visible';receipt.style.transition='transform .9s cubic-bezier(.5,0,.8,.4),opacity .9s';receipt.style.transform='translateY(140%) rotate(9deg)';receipt.style.opacity=0;
-        if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
-        setTimeout(function(){mouth.style.overflow='';receipt.style.transition='none';receipt.style.transform='translateY(-101%)';receipt.style.opacity=1;mouth.classList.remove('qz-done');printBtn.textContent='Print again';printed=false},950)}
-      else{receipt.style.transition='transform .5s cubic-bezier(.3,1.6,.5,1)';receipt.style.transform='translateY(0)'}}
-    receipt.addEventListener('pointerup',up);receipt.addEventListener('pointercancel',up)})();
-
-  /* ---- Kokonut slide to confirm -> WhatsApp ---- */
+  /* ---- Get a quote on WhatsApp ---- */
   function waText(){var ls=lines(),tot=ls.reduce(function(s,l){return s+l.sum},0);
     return (C.waIntro||'Assalam o Alaikum! I would like a quote for:')+'\n'+(ls.length?ls.map(function(l){return '• '+l.qty+' × '+l.name+(l.unit?' ('+l.unit+')':'')+' = '+fmt(l.sum)}).join('\n'):'• (not sure yet, please guide me)')+
       '\n\nWebsite estimate: '+fmt(tot)+'\n'+(C.waOutro||'Please confirm availability and the final price.')}
   function send(){var url='https://wa.me/'+String(C.whatsapp||'').replace(/\D/g,'')+'?text='+encodeURIComponent(waText());window.open(url,'_blank','noopener')}
-  (function(){var x0=0,x=0,max=0,drag=false,done=false;
-    function set(v,t){thumb.style.transition=fill.style.transition=t?'transform .45s cubic-bezier(.3,1.5,.5,1),width .45s cubic-bezier(.3,1.5,.5,1)':'none';thumb.style.transform='translateX('+v+'px)';fill.style.width=(62+v)+'px'}
-    function finish(){done=true;slide.classList.add('qz-ok');slide.querySelector('.qz-slide-label').textContent=C.sentLabel||'Opening WhatsApp…';thumb.innerHTML=ico.ok;
-      if(navigator.vibrate)try{navigator.vibrate([10,40,18])}catch(_){}send();
-      setTimeout(function(){done=false;slide.classList.remove('qz-ok');slide.querySelector('.qz-slide-label').textContent=C.slideLabel||'Slide to send on WhatsApp';thumb.innerHTML=ico.a;set(0,true)},2200)}
-    thumb.addEventListener('pointerdown',function(e){if(done)return;drag=true;max=slide.clientWidth-62;x0=e.clientX-x;thumb.setPointerCapture(e.pointerId)});
-    thumb.addEventListener('pointermove',function(e){if(!drag)return;x=Math.max(0,Math.min(max,e.clientX-x0));set(x)});
-    function up(){if(!drag)return;drag=false;if(x>max*.86){set(max,true);x=0;finish()}else{x=0;set(0,true)}}
-    thumb.addEventListener('pointerup',up);thumb.addEventListener('pointercancel',up);
-    slide.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(slide.clientWidth-62,true);finish()}})})();
+  quoteBtn.addEventListener('click',function(e){e.preventDefault();send()});
 
   /* ---- React Bits Click Spark ---- */
   (function(){var cv=null,ctx,sp=[],run=false,col='#000';
     function tick(t){ctx.clearRect(0,0,cv.width,cv.height);sp=sp.filter(function(s){var p=(t-s.t)/420;if(p>=1)return false;var e=p*(2-p),d=e*22*s.k,l=12*(1-e)*s.k;
       ctx.strokeStyle=col;ctx.lineWidth=2*s.k;ctx.beginPath();ctx.moveTo((s.x+d*Math.cos(s.a))*s.k,(s.y+d*Math.sin(s.a))*s.k);ctx.lineTo((s.x+(d+l)*Math.cos(s.a))*s.k,(s.y+(d+l)*Math.sin(s.a))*s.k);ctx.stroke();return true});
       if(sp.length)requestAnimationFrame(tick);else{run=false;cv.remove();cv=null}}
-    root.addEventListener('pointerdown',function(e){if(reduce||!e.target.closest('.qz-btn,.qz-tab,.qz-print,.qz-thumb'))return;
-      if(!cv){cv=document.createElement('canvas');cv.id='qz-spark';var k=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*k;cv.height=innerHeight*k;ctx=cv.getContext('2d');document.body.appendChild(cv);col=getComputedStyle(slide).backgroundColor}
+    root.addEventListener('pointerdown',function(e){if(reduce||!e.target.closest('.qz-btn,.qz-tab,.qz-quote'))return;
+      if(!cv){cv=document.createElement('canvas');cv.id='qz-spark';var k=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*k;cv.height=innerHeight*k;ctx=cv.getContext('2d');document.body.appendChild(cv);col=getComputedStyle(thumb).backgroundColor==='rgba(0, 0, 0, 0)'?'#000':getComputedStyle(quoteBtn).backgroundColor}
       var k2=cv.width/innerWidth,t=performance.now();for(var i=0;i<8;i++)sp.push({x:e.clientX,y:e.clientY,a:i/8*Math.PI*2,t:t,k:k2});if(!run){run=true;requestAnimationFrame(tick)}},{passive:true})})();
 
   /* ---- boot ---- */
@@ -960,7 +923,6 @@ yyyy`);var i=pt(e),n=r?"getUTC":"get",a=i[n+"FullYear"](),o=i[n+"Month"]()+1,s=i
   root.addEventListener('pointerdown',function(){loadChart()},{once:true,passive:true});
   io.observe(root);
   new IntersectionObserver(function(es){root.classList.toggle('qz-vis',es[0].isIntersecting)}).observe(root);
-  var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!printed)print();io2.disconnect()}},{threshold:.6});io2.observe($('.qz-printer'));
 })();
 </script>
 <!-- ==== /BOOKING KIT ==== -->
