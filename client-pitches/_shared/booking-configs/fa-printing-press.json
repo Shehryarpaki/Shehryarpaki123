@@ -1,0 +1,11 @@
+{"_before":"<section class=\"sec\" id=\"faq\"","_style":"--qz-bg:#ffffff;--qz-ink:#0b0b0b;--qz-muted:#3d3d3d;--qz-line:#0b0b0b;--qz-card:#ffffff;--qz-accent:#0047ba;--qz-accent-ink:#ffffff;--qz-paper:#ffffff;--qz-display:'Dela Gothic One','Arial Black',Impact,sans-serif",
+"kicker":"Rough cost of a job","title":"Price your print job.","sub":"Add what you need, see roughly what it comes to, then send the whole list to F.A Printing Press on WhatsApp for the real quote.",
+"merchant":"F.A Printing Press","merchantSub":"Shop 59-F · Ichra · Lahore","whatsapp":"923338286781","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Flex","items":[{"name":"Shop board 4x8 ft, standard","price":1440,"unit":"per board","qty":1,"min":0,"max":20},{"name":"Banner 3x6 ft, standard","price":810,"unit":"per banner","min":0,"max":50},{"name":"Backlit flex 4x8 ft","price":2880,"unit":"per board","min":0,"max":20},{"name":"Stage backdrop 6x10 ft","price":2700,"unit":"per backdrop","min":0,"max":10}]},
+ {"label":"Cards","items":[{"name":"Visiting cards, 1 side","price":2800,"unit":"per 1000","min":0,"max":20},{"name":"Visiting cards, 2 sides","price":4200,"unit":"per 1000","min":0,"max":20},{"name":"Wedding cards + envelope","price":6500,"unit":"per 100","min":0,"max":20}]},
+ {"label":"Offset","items":[{"name":"Letterheads A4","price":9500,"unit":"per 1000","min":0,"max":10},{"name":"Bill books, duplicate","price":450,"unit":"per book","min":0,"max":200,"step":10},{"name":"Pamphlets A5, 1 side","price":5500,"unit":"per 1000","min":0,"max":20},{"name":"Envelopes","price":8000,"unit":"per 1000","min":0,"max":10}]},
+ {"label":"Stickers","items":[{"name":"Vinyl sticker","price":110,"unit":"per sq ft","min":0,"max":200,"step":5},{"name":"Product labels","price":2500,"unit":"per 1000","min":0,"max":20},{"name":"One-way vision","price":130,"unit":"per sq ft","min":0,"max":200,"step":5}]}
+],
+"note":"Sample prices for this concept only. Paper and flex rates change; F.A Printing Press confirms the real price on WhatsApp or by phone.",
+"waIntro":"Assalam o Alaikum F.A Printing Press! Rough list for a quote:"}

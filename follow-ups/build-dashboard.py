@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
 md = open(os.path.join(ROOT, 'FOLLOW-UPS.md'), encoding='utf8').read()
 
-SECTIONS = [['5', 'Batch 6: first message'], ['6', 'Batch 7: call first'], ['7', 'Batch 8: emailed Dec 23'], ['1', 'Follow up now'], ['2', 'First pitch'], ['4', 'New (emailed Dec 10)'], ['3', 'Instagram / visit']]
+SECTIONS = [['5', 'Batch 6: first message'], ['6', 'Batch 7: call first'], ['7', 'Batch 8: emailed Dec 23'], ['8', 'Batch 9: emailed Dec 26'], ['1', 'Follow up now'], ['2', 'First pitch'], ['4', 'New (emailed Dec 10)'], ['3', 'Instagram / visit']]
 brands, sec = [], None
 for line in md.split('\n'):
     m = re.match(r'## (\d)\.', line)

@@ -1,0 +1,11 @@
+{"_before":"<section class=\"sec cream find\" id=\"find\"","_style":"--qz-bg:#1c2350;--qz-ink:#fff3dc;--qz-muted:#c3c8e2;--qz-line:rgba(233,246,255,.18);--qz-card:#262e63;--qz-accent:#e3a33b;--qz-accent-ink:#4a2414;--qz-paper:#fff3dc;--qz-display:'Titan One','Arial Rounded MT Bold',sans-serif",
+"kicker":"Plan your dessert run","title":"Build tonight's order","sub":"Add waffles, scoops, shakes or a family tray, see a rough total, then send the whole list to AB Waffles on WhatsApp for the real price.",
+"merchant":"AB Waffles Icecream","merchantSub":"Tokay Wala Chowk · Shadbagh","whatsapp":"923484286230","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Waffles","items":[{"name":"Nutella waffle","price":750,"unit":"each","qty":1,"min":0,"max":12},{"name":"Lotus Biscoff waffle","price":850,"unit":"each","min":0,"max":12},{"name":"Chocolate fudge waffle","price":700,"unit":"each","min":0,"max":12},{"name":"Fruit waffle","price":800,"unit":"each","min":0,"max":12}]},
+ {"label":"Scoops","items":[{"name":"Single scoop","price":250,"unit":"cup or cone","qty":2,"min":0,"max":20},{"name":"Double scoop","price":450,"unit":"cup or cone","min":0,"max":20},{"name":"Hot fudge sundae","price":650,"unit":"each","min":0,"max":10},{"name":"Brownie sundae","price":750,"unit":"each","min":0,"max":10}]},
+ {"label":"Shakes","items":[{"name":"Oreo shake","price":650,"unit":"glass","min":0,"max":12},{"name":"Nutella shake","price":750,"unit":"glass","qty":1,"min":0,"max":12},{"name":"Mango shake","price":600,"unit":"glass, in season","min":0,"max":12}]},
+ {"label":"Trays","items":[{"name":"Family tray for 4","price":3200,"unit":"per tray","min":0,"max":4},{"name":"Extra scoop on a waffle","price":200,"unit":"each","min":0,"max":12},{"name":"Extra sauce","price":100,"unit":"each","min":0,"max":12}]}
+],
+"note":"Sample prices for this concept. AB Waffles sends the real price on WhatsApp.",
+"thanks":"Shukriya! See you tonight"}

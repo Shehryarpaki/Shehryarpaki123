@@ -1,0 +1,24 @@
+{"_before":"<section class=\"sec\" id=\"contact\"","_style":"--qz-bg:#ebe4d7;--qz-ink:#2b2a28;--qz-muted:#5d5952;--qz-line:rgba(43,42,40,.16);--qz-card:#faf7f1;--qz-accent:#535d3a;--qz-accent-ink:#ffffff;--qz-paper:#faf7f1;--qz-display:'Gowun Batang',Georgia,serif",
+"kicker":"Rough figure first, real quote after",
+"title":"Price your kitchen or room",
+"sub":"Pick what you're thinking about and the estimate fills in as you go. Then send it to Design Shed on WhatsApp and get a proper quote after they see your plan.",
+"merchant":"Design Shed","merchantSub":"Interiors · Lahore","whatsapp":"923215919956","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Kitchen","items":[
+  {"name":"Site visit + consult","price":5000,"unit":"per visit","qty":1,"step":1,"min":0,"max":3},
+  {"name":"Kitchen layout + 3D","price":45000,"unit":"per kitchen","qty":1,"step":1,"min":0,"max":4},
+  {"name":"Cabinets, oak finish","price":32000,"unit":"per running ft","qty":12,"step":1,"min":0,"max":40},
+  {"name":"Quartz / stone top","price":9000,"unit":"per running ft","step":1,"min":0,"max":40}]},
+ {"label":"Rooms","items":[
+  {"name":"Room design + 3D","price":35000,"unit":"per room","step":1,"min":0,"max":8},
+  {"name":"Built-in wardrobe","price":14000,"unit":"per running ft","step":1,"min":0,"max":30},
+  {"name":"TV / storage wall","price":120000,"unit":"each","step":1,"min":0,"max":4},
+  {"name":"Sheer curtains","price":4500,"unit":"per window","step":1,"min":0,"max":20}]},
+ {"label":"On site","items":[
+  {"name":"Site supervision visit","price":6000,"unit":"per visit","step":1,"min":0,"max":30},
+  {"name":"Lighting plan","price":15000,"unit":"per home","step":1,"min":0,"max":2},
+  {"name":"Material sourcing day","price":10000,"unit":"per day","step":1,"min":0,"max":10}]}
+],
+"note":"Sample prices for this concept. Design Shed confirms the real quote on WhatsApp after seeing your plan.",
+"waIntro":"Assalam o Alaikum Design Shed! I'd like a quote for:",
+"thanks":"Shukriya! Send it to Design Shed"}

@@ -1,0 +1,25 @@
+{"_before":"<section class=\"sec concrete\" id=\"contact\"","_style":"--qz-bg:#2b2545;--qz-ink:#ffffff;--qz-muted:#c3bfd6;--qz-line:rgba(255,255,255,.16);--qz-card:#363057;--qz-accent:#ffb35c;--qz-accent-ink:#2b2545;--qz-paper:#ffffff;--qz-display:'Krona One','Arial Black',sans-serif",
+"kicker":"Rough figure first, real quote after",
+"title":"Add up your drawings.",
+"sub":"Pick what you need for your house and a rough total adds up as you go. Then send the list to Dreamz Designerz on WhatsApp for a proper quote for your plot.",
+"merchant":"Dreamz Designerz","merchantSub":"Architecture + Interiors · Lahore","whatsapp":"923147977635","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Drawings","items":[
+  {"name":"Floor plan","price":15000,"unit":"per floor","qty":2,"step":1,"min":0,"max":5},
+  {"name":"Front elevation (2D)","price":12000,"unit":"per house","qty":1,"step":1,"min":0,"max":3},
+  {"name":"Working drawings set","price":35000,"unit":"per house","step":1,"min":0,"max":2},
+  {"name":"Site visit","price":5000,"unit":"per visit","step":1,"min":0,"max":6}]},
+ {"label":"3D renders","items":[
+  {"name":"Exterior render, day","price":10000,"unit":"per view","qty":1,"step":1,"min":0,"max":6},
+  {"name":"Exterior render, dusk","price":12000,"unit":"per view","step":1,"min":0,"max":6},
+  {"name":"Interior render","price":6000,"unit":"per view","step":1,"min":0,"max":20},
+  {"name":"Walkthrough video","price":30000,"unit":"per minute","step":1,"min":0,"max":5}]},
+ {"label":"Interiors","items":[
+  {"name":"Room design + layout","price":20000,"unit":"per room","step":1,"min":0,"max":10},
+  {"name":"Kitchen design","price":25000,"unit":"per kitchen","step":1,"min":0,"max":3},
+  {"name":"Ceiling + lighting plan","price":15000,"unit":"per floor","step":1,"min":0,"max":5},
+  {"name":"Wardrobe / TV wall design","price":8000,"unit":"each","step":1,"min":0,"max":12}]}
+],
+"note":"Sample prices for this concept. Dreamz Designerz confirms the real quote on WhatsApp after hearing about your plot.",
+"waIntro":"Assalam o Alaikum Dreamz Designerz! I'd like a quote for:",
+"thanks":"Shukriya! Send it to Dreamz Designerz"}

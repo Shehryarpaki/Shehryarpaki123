@@ -72,6 +72,26 @@ labelled as such on the page.
 | 4S Physiotherapy Services (Dr. Nadeem Akhtar) | Email nadeemam12869@gmail.com + WhatsApp 0321 4300018 | Emailed Dec 23 |
 | Lahore Sofa & Carpet Cleaning On The Spot | Email sofacleaninglahore@gmail.com + WhatsApp 0323 4000093 | Emailed Dec 23 |
 | Wahdat Printing Press | Email wahdatprintingpress@yahoo.com + WhatsApp 0300 4007715 | Emailed Dec 23 |
+| Transformers Gym & Fitness Center | Email transformersgf@gmail.com + WhatsApp 0333 8470700 | Emailed Dec 26 |
+| KB Fitness | Email kb4510098@gmail.com + WhatsApp 0321 4510098 | Emailed Dec 26 |
+| Heera Photo Studio | Email heerastudio.998@gmail.com + WhatsApp 0321 4772978 | Emailed Dec 26 |
+| SA Studio | Email sastudio10@gmail.com + WhatsApp 0306 4452499 | Emailed Dec 26 |
+| Advance Auto Detailing & Car Wash | Email bilal_live95@yahoo.com + WhatsApp 0302 5350819 | Emailed Dec 26 |
+| SK Printing Press | Email skprintingpress262@gmail.com + WhatsApp 0320 4175669 | Emailed Dec 26 |
+| F.A Printing Press | Email faprintersf59@gmail.com + WhatsApp 0333 8286781 | Emailed Dec 26 |
+| Cosmo Dental Clinic | Email salahuddin.jathol190@gmail.com + WhatsApp 0306 1760740 | Emailed Dec 26 |
+| Dreamz Designerz | Email dreamzdesigner9@gmail.com + WhatsApp 0314 7977635 | Emailed Dec 26 |
+| Ali Gents Tailor | Email kashifaslam6585@gmail.com + WhatsApp 0312 6585143 | Emailed Dec 26 |
+| The Grill Spot, Wapda Town | Email thegrillspot92@gmail.com + WhatsApp 0331 9874833 | Emailed Dec 26 |
+| AB Waffles Icecream | Email abwafflesicecream@gmail.com + WhatsApp 0348 4286230 | Emailed Dec 26 |
+| CVC & Waffles | Email cvcandwaffles@gmail.com + WhatsApp 0321 4152558 | Emailed Dec 26 |
+| PET CARE Clinic | Email pclinic700@gmail.com + WhatsApp 0301 6515957 | Emailed Dec 26 |
+| Physio Wellness Center | Email phstherapist@gmail.com + WhatsApp 0332 4027932 | Emailed Dec 26 |
+| Noor's Beauty Salon & Institute | Email noorsbeautysalon@gmail.com + WhatsApp 0305 7523634 | Not emailed: check first (may be home-run) |
+| Shakes and Fries | Email shakesandfriesofficial@gmail.com + WhatsApp 0336 0473143 | Emailed Dec 26 |
+| Design Shed | Email designshed.interiors@gmail.com + WhatsApp 0321 5919956 | Emailed Dec 26 |
+| M.M Furniture & Sofa Craft | Email wafab4076@gmail.com + WhatsApp 0307 1717172 | Emailed Dec 26 |
+| Bhola Sweets & Bakers | Email bholasweets786@gmail.com + WhatsApp 0306 2700555 | Not emailed: check first (may be a chain) |
 
 Note: Gmail blocks the demo .html files from batches 3-4 as a 'virus' (false alarm from the built-in animation code), so those emails only carry screenshots. Send the demo on WhatsApp instead: `<brand>/<brand>-website-demo.html`.
 

@@ -1,0 +1,10 @@
+{"_before":"<section class=\"sec dark\" id=\"contact\"","_style":"--qz-bg:#f9eeec;--qz-ink:#101713;--qz-muted:#48504b;--qz-line:#e3cbc6;--qz-card:#fffaf9;--qz-accent:#101713;--qz-accent-ink:#f3dfdc;--qz-paper:#fffaf9;--qz-display:'Gilda Display',Didot,Georgia,serif",
+"kicker":"Plan and price it","title":"Build your wedding cover","sub":"Add the functions, film and extras you want, see a rough total, then send the whole plan to Heera on WhatsApp for a real quote.",
+"merchant":"Heera Photo Studio","merchantSub":"Johar Town · Lahore","whatsapp":"923214772978","currency":"Rs","chartBy":"tab",
+"tabs":[
+ {"label":"Photo","items":[{"name":"Mehndi photography","price":60000,"unit":"per event","qty":1,"min":0,"max":3},{"name":"Nikkah photography","price":40000,"unit":"per event","min":0,"max":2},{"name":"Baraat photography","price":70000,"unit":"per event","qty":1,"min":0,"max":2},{"name":"Walima photography","price":60000,"unit":"per event","min":0,"max":2}]},
+ {"label":"Film","items":[{"name":"Event film coverage","price":75000,"unit":"per event","min":0,"max":4},{"name":"Highlight film edit","price":25000,"unit":"per film","min":0,"max":3},{"name":"Instagram vertical cut","price":8000,"unit":"per cut","min":0,"max":6}]},
+ {"label":"Extras","items":[{"name":"Lay-flat album, 30 pages","price":35000,"unit":"per album","min":0,"max":3},{"name":"Second photographer","price":20000,"unit":"per event","min":0,"max":4},{"name":"Couple portrait session","price":25000,"unit":"per session","min":0,"max":2},{"name":"Large framed print","price":6000,"unit":"per print","min":0,"max":10}]}
+],
+"note":"Sample prices for this concept. Heera sends the real quote on WhatsApp.",
+"thanks":"Shukriya! Talk soon"}

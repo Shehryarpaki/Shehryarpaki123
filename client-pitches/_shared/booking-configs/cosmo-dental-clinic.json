@@ -1,0 +1,107 @@
+{
+ "_before": "<section class=\"sec book\" id=\"book\"",
+ "_style": "--qz-bg:#fbfaf6;--qz-ink:#1d2b35;--qz-muted:#52626c;--qz-line:rgba(29,43,53,.14);--qz-card:#f2f0e8;--qz-accent:#1d2b35;--qz-accent-ink:#3ccf9e;--qz-paper:#ffffff;--qz-display:'Urbanist',system-ui,sans-serif",
+ "kicker": "Rough cost, before you come",
+ "title": "Add up your visit",
+ "sub": "Pick what you think you need, see a rough total, then send it to the clinic on WhatsApp. The doctor confirms the real plan after the checkup.",
+ "merchant": "Cosmo Dental Clinic",
+ "merchantSub": "Military Accounts Society · Lahore",
+ "whatsapp": "923061760740",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {
+   "label": "Checkup",
+   "items": [
+    {
+     "name": "Checkup & consultation",
+     "price": 1500,
+     "unit": "per visit",
+     "qty": 1,
+     "max": 6
+    },
+    {
+     "name": "Single tooth X-ray",
+     "price": 1000,
+     "unit": "per film",
+     "max": 6
+    },
+    {
+     "name": "Scaling & polish",
+     "price": 4000,
+     "unit": "full mouth",
+     "max": 2
+    }
+   ]
+  },
+  {
+   "label": "Fix a tooth",
+   "items": [
+    {
+     "name": "Tooth-coloured filling",
+     "price": 4000,
+     "unit": "per tooth",
+     "max": 10
+    },
+    {
+     "name": "Root canal, front tooth",
+     "price": 12000,
+     "unit": "per tooth",
+     "max": 6
+    },
+    {
+     "name": "Root canal, molar",
+     "price": 18000,
+     "unit": "per tooth",
+     "max": 6
+    },
+    {
+     "name": "Crown (PFM)",
+     "price": 18000,
+     "unit": "per tooth",
+     "max": 6
+    }
+   ]
+  },
+  {
+   "label": "Removal & smile",
+   "items": [
+    {
+     "name": "Simple extraction",
+     "price": 3000,
+     "unit": "per tooth",
+     "max": 8
+    },
+    {
+     "name": "Wisdom tooth removal",
+     "price": 8000,
+     "unit": "per tooth",
+     "max": 4
+    },
+    {
+     "name": "Braces consultation",
+     "price": 2000,
+     "unit": "per visit",
+     "max": 2
+    },
+    {
+     "name": "Whitening (in clinic)",
+     "price": 20000,
+     "unit": "per session",
+     "max": 2
+    }
+   ]
+  }
+ ],
+ "note": "Sample prices for this concept page, not the clinic's real fees. The clinic tells you the actual cost after the checkup.",
+ "waIntro": "Assalam o Alaikum Cosmo Dental Clinic! I'd like a quote for:",
+ "thanks": "Shukriya! We'll reply soon",
+ "colors": [
+  "#1d2b35",
+  "#3ccf9e",
+  "#8a9aa3",
+  "#a6ecd3",
+  "#52626c",
+  "#d7dcd9"
+ ]
+}

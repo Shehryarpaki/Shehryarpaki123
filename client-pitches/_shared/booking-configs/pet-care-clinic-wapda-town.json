@@ -1,0 +1,9 @@
+{"_before":"<section class=\"sec book\" id=\"book\"","_style":"--qz-bg:#f2e2c4;--qz-ink:#25303b;--qz-muted:#3b4855;--qz-line:rgba(37,48,59,.22);--qz-card:#ffffff;--qz-accent:#25303b;--qz-accent-ink:#8cc63f;--qz-paper:#fffdf6;--qz-display:'Rammetto One','Arial Rounded MT Bold',sans-serif",
+"kicker":"Plan the visit","title":"Rough cost before you come","sub":"Pick what your pet needs, see a rough total, then send it to the clinic on WhatsApp. They'll confirm the real price and give you a time.",
+"merchant":"PET CARE Clinic","merchantSub":"J-1 Market · WAPDA Town","whatsapp":"923016515957","currency":"Rs","chartBy":"tab","colors":["#25303b","#8cc63f","#c9a96e","#5d8f1f"],
+"tabs":[
+ {"label":"Puppy & kitten","items":[{"name":"First check-up","price":1500,"unit":"per visit","qty":1,"max":4},{"name":"Core vaccine dose","price":2500,"unit":"per dose","qty":1,"max":4},{"name":"Rabies vaccine","price":1500,"unit":"per dose","max":3},{"name":"Deworming","price":500,"unit":"per dose","qty":1,"max":4}]},
+ {"label":"Check-ups","items":[{"name":"General check-up","price":1500,"unit":"per visit","max":4},{"name":"Follow-up visit","price":800,"unit":"per visit","max":4},{"name":"Yearly booster","price":2500,"unit":"per dose","max":4},{"name":"Bird check-up","price":1200,"unit":"per visit","max":4}]},
+ {"label":"Care","items":[{"name":"Nail trim","price":500,"unit":"per pet","max":4},{"name":"Ear cleaning","price":800,"unit":"per pet","max":4},{"name":"Wound dressing","price":1200,"unit":"per visit","max":4},{"name":"Flea and tick treatment","price":1500,"unit":"per pet","max":4}]}
+],
+"note":"Sample prices for this concept. The clinic confirms the real price on WhatsApp.","thanks":"Shukriya! Send on WhatsApp"}

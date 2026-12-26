@@ -1,0 +1,41 @@
+{
+ "_before": "<section class=\"sec\" id=\"contact\"",
+ "_style": "--qz-bg:#f7f0e4;--qz-ink:#1d1530;--qz-muted:#58544f;--qz-line:rgba(29,21,48,.16);--qz-card:#fcf8f0;--qz-accent:#4b2c8f;--qz-accent-ink:#f7f0e4;--qz-paper:#fcf8f0;--qz-display:'Chonburi',Georgia,serif",
+ "kicker": "Price your print job",
+ "title": "Work out a rough price",
+ "sub": "Pick what you need and how many. The total updates as you go, and one tap sends the whole list to the shop on WhatsApp for a real quote.",
+ "merchant": "SK Printing Press",
+ "merchantSub": "243 B-I Township · Lahore",
+ "whatsapp": "923204175669",
+ "currency": "Rs",
+ "chartBy": "item",
+ "tabs": [
+  {"label": "Wedding cards", "items": [
+   {"name": "Nikkah card + envelope", "price": 70, "unit": "per card", "qty": 200, "step": 50, "min": 0, "max": 2000},
+   {"name": "Mehndi card + envelope", "price": 55, "unit": "per card", "step": 50, "min": 0, "max": 2000},
+   {"name": "Walima card + envelope", "price": 60, "unit": "per card", "step": 50, "min": 0, "max": 2000},
+   {"name": "Gold foil names", "price": 25, "unit": "per card, add-on", "step": 50, "min": 0, "max": 2000}
+  ]},
+  {"label": "Business", "items": [
+   {"name": "Business cards, matte", "price": 2200, "unit": "per 1,000", "qty": 1, "max": 20},
+   {"name": "Business cards, gold foil", "price": 5500, "unit": "per 1,000", "max": 20},
+   {"name": "A4 tri-fold brochure", "price": 18, "unit": "per copy", "step": 100, "max": 10000},
+   {"name": "A5 flyer", "price": 7, "unit": "per copy", "step": 500, "max": 20000}
+  ]},
+  {"label": "Stamps", "items": [
+   {"name": "Rubber stamp, wooden", "price": 600, "unit": "each", "qty": 1, "max": 20},
+   {"name": "Self-inking stamp", "price": 1200, "unit": "each", "max": 20},
+   {"name": "Round company seal", "price": 1800, "unit": "each", "max": 10},
+   {"name": "Spare ink pad", "price": 250, "unit": "each", "max": 20}
+  ]},
+  {"label": "Design", "items": [
+   {"name": "Business card design", "price": 1500, "unit": "per design", "max": 5},
+   {"name": "Wedding card design", "price": 2500, "unit": "per design", "max": 5},
+   {"name": "Brochure layout", "price": 3500, "unit": "per design", "max": 5}
+  ]}
+ ],
+ "note": "Every price here is a sample for this concept page. SK Printing Press sends the real quote on WhatsApp after seeing your design, paper and quantity.",
+ "waIntro": "Assalam o Alaikum SK Printing Press! I would like a quote for:",
+ "slideLabel": "Get a quote on WhatsApp",
+ "thanks": "Shukriya! Proof aayega WhatsApp par"
+}
