@@ -647,6 +647,19 @@ footer{background:var(--ink);color:var(--paper);padding:clamp(56px,7vw,100px) va
   </div>
   <div class="ft-credit mono"><span>Concept designed by Shehryar - 0321 0077442</span><span>Photos are placeholders</span><span>© Prime Padel Haus</span></div>
 </footer>
+<style>
+/* phones: no pinned sections (they made the page jump around the departures board) */
+.touch-flat.night .mk-track{height:auto;min-height:0;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;will-change:auto}
+.touch-flat.night .mk-track::-webkit-scrollbar{display:none}
+.touch-flat.night .panel{scroll-snap-align:start;flex:0 0 86vw;min-height:78svh}
+.touch-flat.zoomsec .mk-zoom-frame{height:78svh;will-change:auto}
+.touch-flat.zoomsec .mk-zoom-in{opacity:1}
+</style>
+<script>
+(function(){if(!matchMedia('(pointer:coarse)').matches)return;
+  document.querySelectorAll('[data-hscroll],[data-zoom]').forEach(function(s){s.classList.add('touch-flat');s.removeAttribute('data-hscroll');s.removeAttribute('data-zoom');});
+  var k=document.querySelector('.night .panel.first .mono:last-child');if(k)k.textContent='Four stops. Swipe →';})();
+</script>
 <!-- motion-kit: GSAP 3 + ScrollTrigger + SplitText + Lenis (inlined, no CDN) + effects. See hooks at top of last script. -->
 <style>
 .mk-w{display:inline-block;will-change:transform}
